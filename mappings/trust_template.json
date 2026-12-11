@@ -1,0 +1,140 @@
+{
+    "name": "TRUST_NAME_HERE",
+    "description": "Copy this file, then set each right-hand value to the column name in YOUR trust's extract. Use null when the trust does not supply that field (optional fields only). Left-hand names are the pipeline's canonical names: do not change them. The example right-hand values follow common SUS / Outpatient CDS naming.",
+    "csv": {
+        "delimiter": ",",
+        "encoding": "utf-8-sig"
+    },
+    "date_formats": [
+        "%d/%m/%Y",
+        "%Y-%m-%d",
+        "%Y%m%d"
+    ],
+    "datetime_formats": [
+        "%d/%m/%Y %H:%M:%S",
+        "%d/%m/%Y %H:%M",
+        "%Y-%m-%d %H:%M:%S"
+    ],
+    "sources": {
+        "patients": {
+            "file": "pas_patients.csv",
+            "required": true,
+            "columns": {
+                "local_patient_id": "LOCAL_PATIENT_IDENTIFIER",
+                "nhs_number": "NHS_NUMBER",
+                "date_of_birth": "PERSON_BIRTH_DATE",
+                "sex": "PERSON_STATED_GENDER_CODE",
+                "postcode": "POSTCODE_OF_USUAL_ADDRESS",
+                "deprivation_decile": "IMD_DECILE",
+                "ethnic_category": "ETHNIC_CATEGORY",
+                "has_mobile": null,
+                "distance_km": null
+            }
+        },
+        "clinics": {
+            "file": "pas_clinics.csv",
+            "required": true,
+            "columns": {
+                "clinic_code": "CLINIC_CODE",
+                "clinic_name": "CLINIC_NAME",
+                "treatment_function_code": "TREATMENT_FUNCTION_CODE",
+                "specialty_name": "TREATMENT_FUNCTION_DESC",
+                "site_code": "SITE_CODE_OF_TREATMENT",
+                "site_name": "SITE_NAME",
+                "slot_minutes": "SLOT_LENGTH_MINS"
+            }
+        },
+        "sites": {
+            "file": "sites.csv",
+            "required": false,
+            "columns": {
+                "site_code": "SITE_CODE",
+                "site_name": "SITE_NAME",
+                "postcode": "SITE_POSTCODE"
+            }
+        },
+        "appointments": {
+            "file": "pas_outpatient_appointments.csv",
+            "required": true,
+            "columns": {
+                "appointment_id": "APPOINTMENT_ID",
+                "local_patient_id": "LOCAL_PATIENT_IDENTIFIER",
+                "nhs_number": "NHS_NUMBER",
+                "clinic_code": "CLINIC_CODE",
+                "appointment_date": "APPOINTMENT_DATE",
+                "appointment_time": "APPOINTMENT_TIME",
+                "booking_date": "APPOINTMENT_BOOKED_DATE",
+                "attendance_status": "ATTENDED_OR_DID_NOT_ATTEND",
+                "first_attendance": "FIRST_ATTENDANCE",
+                "consultation_medium": "CONSULTATION_MEDIUM_USED",
+                "cancellation_date": "CANCELLATION_DATE",
+                "extract_timestamp": "EXTRACT_DATETIME"
+            }
+        },
+        "reminders": {
+            "file": "reminder_messages.csv",
+            "required": false,
+            "columns": {
+                "appointment_id": "APPOINTMENT_ID",
+                "sent_datetime": "SENT_DATETIME",
+                "channel": "CHANNEL",
+                "delivery_status": "STATUS"
+            }
+        }
+    },
+    "value_maps": {
+        "attendance_status": {
+            "attended": "5",
+            "dna": "3",
+            "did not attend": "3",
+            "cancelled by patient": "2",
+            "cancelled by hospital": "4"
+        },
+        "sex": {
+            "1": "M",
+            "2": "F",
+            "9": "U",
+            "0": "U",
+            "x": "U"
+        },
+        "consultation_medium": {
+            "01": "Face to face",
+            "1": "Face to face",
+            "02": "Telephone",
+            "2": "Telephone",
+            "face to face": "Face to face",
+            "telephone": "Telephone",
+            "video": "Video"
+        },
+        "has_mobile": {
+            "y": 1,
+            "n": 0
+        },
+        "first_attendance": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 0
+        },
+        "ethnic_category": {
+            "not stated": "Z",
+            "not known": "Z",
+            "prefer not to say": "Z"
+        }
+    },
+    "notes": [
+        "Check every code list against the trust's own PAS (e.g. consultation medium codes vary by system version).",
+        "If deprivation_decile is not in the extract, derive it from postcode via the ONS postcode directory (IMD for England, SIMD for Scotland) before loading.",
+        "distance_km can be derived from patient postcode to site postcode centroids."
+    ],
+    "geo": {
+        "postcode_lookup": "C:/DNA/reference/ONSPD_latest.csv",
+        "travel_times": null,
+        "fill_deprivation_from_postcode": true,
+        "_notes": [
+            "postcode_lookup: the ONS Postcode Directory (ONSPD) CSV, downloaded free from the ONS Open Geography Portal and kept on trust storage. A path relative to the extract folder or absolute. Columns used: pcds, lat, long, ctry, imd, lsoa21 (or lsoa11).",
+            "sites file: one row per hospital site with its postcode. Without it, distance falls back to distance_km from the extract.",
+            "travel_times (optional): CSV with postcode_district, site_code, drive_minutes, public_transport_minutes, for example from the DfT journey time statistics or the trust's routing tool. Without it, drive time is estimated from distance."
+        ]
+    }
+}

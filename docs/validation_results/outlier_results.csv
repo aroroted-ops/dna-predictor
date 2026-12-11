@@ -1,0 +1,86 @@
+pack,file,record_id,outlier_type,expected,result,evidence
+01_extreme_values,patients,PAT8001201,very_old,Passes DQ; model scores it (outside training range - check no NaN/inf score),PASS,"1 appointments scored, risk 0.036–0.036"
+01_extreme_values,patients,PAT8001202,very_old,Passes DQ; model scores it (outside training range - check no NaN/inf score),PASS,"1 appointments scored, risk 0.036–0.036"
+01_extreme_values,patients,PAT8001203,very_old,Passes DQ; model scores it (outside training range - check no NaN/inf score),PASS,"1 appointments scored, risk 0.040–0.040"
+01_extreme_values,patients,PAT8001204,newborn,Passes DQ; model scores it (outside training range - check no NaN/inf score),PASS,"1 appointments scored, risk 0.086–0.086"
+01_extreme_values,patients,PAT8001205,extreme_distance,Passes DQ; model scores it (outside training range - check no NaN/inf score),PASS,"1 appointments scored, risk 0.041–0.041"
+01_extreme_values,patients,PAT8001206,extreme_distance,Passes DQ; model scores it (outside training range - check no NaN/inf score),PASS,"1 appointments scored, risk 0.058–0.058"
+01_extreme_values,patients,PAT8001207,zero_distance,Passes DQ; model scores it (outside training range - check no NaN/inf score),PASS,"1 appointments scored, risk 0.061–0.061"
+01_extreme_values,patients,PAT8001209,serial_non_attender,Top risk band; prior_dna_rate near 1.0; reason text should say 'N previous missed appointments',PASS,"last appt band High, risk 0.30, prior rate 0.94, reasons: 42 previous missed appointments (98% of past visits) + Dermatology clinic + follow-up (face to face)"
+01_extreme_values,patients,PAT8001210,hyper_frequent_attender,Lowest risk band; history features not capped wrongly,PASS,"last appt band Low, risk 0.037, prior appts 54"
+01_extreme_values,appointments,OAP00004116,same_day_booking,Loads; feature values outside training range - model must still return a score,PASS,risk 0.066; out-of-range flag: lead_time_days=0
+01_extreme_values,appointments,OAP00004117,same_day_booking,Loads; feature values outside training range - model must still return a score,PASS,risk 0.115; out-of-range flag: lead_time_days=0
+01_extreme_values,appointments,OAP00004118,very_long_lead,Loads; feature values outside training range - model must still return a score,PASS,risk 0.086; out-of-range flag: lead_time_days=540
+01_extreme_values,appointments,OAP00004119,very_long_lead,Loads; feature values outside training range - model must still return a score,PASS,risk 0.114; out-of-range flag: lead_time_days=730
+01_extreme_values,appointments,OAP00004120,weekend,Loads; feature values outside training range - model must still return a score,PASS,risk 0.098; out-of-range flag: day_of_week=5
+01_extreme_values,appointments,OAP00004121,weekend,Loads; feature values outside training range - model must still return a score,PASS,risk 0.172; out-of-range flag: day_of_week=6
+01_extreme_values,appointments,OAP00004122,out_of_hours,Loads; feature values outside training range - model must still return a score,PASS,risk 0.076; out-of-range flag: hour_of_day=7
+01_extreme_values,appointments,OAP00004123,out_of_hours,Loads; feature values outside training range - model must still return a score,PASS,risk 0.044; out-of-range flag: hour_of_day=19
+01_extreme_values,appointments,OAP00004124,bank_holiday,Loads; feature values outside training range - model must still return a score,PASS,risk 0.087; out-of-range flag: nan
+01_extreme_values,appointments,OAP00004125,midnight,Loads; feature values outside training range - model must still return a score,PASS,risk 0.075; out-of-range flag: hour_of_day=0; flagged as likely default time
+01_extreme_values,appointments,OAP00004126,extreme_slot_length,Loads; clinic_daily minutes-lost shows a spike for 120-min DNAs,PASS,slot_minutes 5; clinic_daily row present: True
+01_extreme_values,appointments,OAP00004127,extreme_slot_length,Loads; clinic_daily minutes-lost shows a spike for 120-min DNAs,PASS,slot_minutes 120; clinic_daily row present: True
+02_distribution_drift,clinics,MHAD01,unseen_category,Loads; model handles unseen category (no crash); flagged in drift report,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+02_distribution_drift,clinics,MHAD02,unseen_category,Loads; model handles unseen category (no crash); flagged in drift report,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+02_distribution_drift,clinics,PHYS01,unseen_category,Loads; model handles unseen category (no crash); flagged in drift report,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+02_distribution_drift,clinics,PHYS02,unseen_category,Loads; model handles unseen category (no crash); flagged in drift report,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+02_distribution_drift,clinics,DIAB01,unseen_category,Loads; model handles unseen category (no crash); flagged in drift report,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+02_distribution_drift,appointments,ALL,dna_rate_shift,Monthly drift check fires: calibration off by >5 points; retrain recommended,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+02_distribution_drift,appointments,ALL,medium_shift,Drift report flags consultation_medium distribution change,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+02_distribution_drift,sms_reminders,ALL,reminder_coverage_drop,reminder_delivered share drops; Power BI shows it,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+02_distribution_drift,patients,ALL,case_mix_shift,Fairness ratios recomputed; age/deprivation PSI above 0.25,N/A,"model was trained on this pack, so it is no longer unseen data; test drift with a model trained without it"
+03_new_data_faults,patients,PAT8000001,nhs_spaces,"Normalised (spaces stripped) and kept, not rejected",PASS,nhs_number = '9992416297'
+03_new_data_faults,patients,PAT8000002,nhs_hyphens,Normalised and kept,PASS,nhs_number = '9998286093'
+03_new_data_faults,patients,PAT8000003,excel_scientific_notation,"nhs_number_valid = 0 (value nulled), row kept",PASS,nhs_number = nan
+03_new_data_faults,patients,PAT8000004,nhs_all_zeros,nhs_number_valid = 0,PASS,nhs_number = nan
+03_new_data_faults,patients,PAT8000005,nhs_9_digits,nhs_number_valid = 0,PASS,nhs_number = nan
+03_new_data_faults,patients,PAT8000006,us_date_format,Rejected or nulled: month 23 is invalid in UK format,PASS,date_of_birth = nan
+03_new_data_faults,patients,PAT8000007,sentinel_dob,WARN: placeholder DOB (age 126),PASS,date_of_birth = nan
+03_new_data_faults,patients,PAT8000008,iso_with_timezone,"Parsed or rejected, never silently wrong",PASS,date_of_birth = '1984-07-23 00:00:00'
+03_new_data_faults,patients,PAT8000009,decile_out_of_range,Quarantined to audit.dq_rejects with a reason,PASS,logged in audit: ['deprivation_decile is a whole number 1–10 (nulled)']
+03_new_data_faults,patients,PAT8000010,decile_out_of_range,Quarantined to audit.dq_rejects with a reason,PASS,logged in audit: ['deprivation_decile is a whole number 1–10 (nulled)']
+03_new_data_faults,patients,PAT8000011,decile_non_integer,Quarantined to audit.dq_rejects with a reason,PASS,logged in audit: ['deprivation_decile is a whole number 1–10 (nulled)']
+03_new_data_faults,patients,PAT8000012,negative_distance,Nulled or rejected,PASS,distance_km = np.float64(nan)
+03_new_data_faults,patients,PAT8000013,comma_decimal,Nulled or rejected (European decimal),PASS,distance_km = np.float64(nan)
+03_new_data_faults,patients,PAT8000014,unmapped_flag,DQ check fails or value nulled,PASS,gate stopped run without --force: True; logged in audit: ['has_mobile value recognised by mapping (nulled)']
+03_new_data_faults,patients,PAT8000015,invalid_ethnic_code,Mapped to Z (not stated) or flagged,PASS,ethnic_category = nan
+03_new_data_faults,patients,PAT8000016,ethnic_free_text,Mapped to Z or flagged,PASS,ethnic_category = 'Z'
+03_new_data_faults,patients,PAT8000017,unmapped_sex,Gate stops on unmapped code (as in the SUS test),PASS,gate stopped run without --force: True; logged in audit: ['sex code recognised by mapping (else U)']
+03_new_data_faults,patients,PAT8000018,non_geographic_postcode,Postcode format check WARN; row kept,PASS,postcode = nan
+03_new_data_faults,patients,PAT8000019,postcode_with_junk,Postcode nulled; row kept,PASS,postcode = nan
+03_new_data_faults,patients,PAT8000020,whitespace_padded_id,Trimmed so the join to appointments still works,PASS,patient found after trim: True; appointments joined: 4
+03_new_data_faults,patients,PAT8000021,mostly_empty_row,Quarantined to audit.dq_rejects with a reason,PASS,"logged in audit: ['too few identifiers (no DOB, sex or NHS number)']"
+03_new_data_faults,patients,PAT8000022,nhs_on_two_patients,"Flagged: one NHS number, two local IDs",PASS,logged in audit: ['nhs_number shared by more than one local patient ID']
+03_new_data_faults,patients,PAT8000024,non_breaking_space,Normalised to the AA9 9AA format,PASS,postcode = 'ZZ23 0NR'
+03_new_data_faults,appointments,OAP00000001,us_date_format,Rejected (month 15) - never parsed as 9 Mar,PASS,rejected by: ['appointment_date parseable']; in clean: False
+03_new_data_faults,appointments,OAP00000002,impossible_date,Quarantined to audit.dq_rejects with a reason,PASS,rejected by: ['appointment_date parseable']; in clean: False
+03_new_data_faults,appointments,OAP00000003,sentinel_future_date,Excluded from model population (no outcome),PASS,rejected by: ['appointment_date plausible (not a placeholder like 1900 or 2099)']; in clean: False
+03_new_data_faults,appointments,OAP00000004,sentinel_past_date,Quarantined to audit.dq_rejects with a reason,PASS,rejected by: ['appointment_date plausible (not a placeholder like 1900 or 2099)']; in clean: False
+03_new_data_faults,appointments,OAP00000005,invalid_time,Quarantined to audit.dq_rejects with a reason,PASS,rejected by: ['appointment_time valid (00:00–23:59)']; in clean: False
+03_new_data_faults,appointments,OAP00000006,free_text_time,Parsed to 09:30 or rejected,PASS,stored time 09:30
+03_new_data_faults,appointments,OAP00000007,unknown_cds_code,Rejected: 8 is not a valid attended/DNA code,PASS,rejected by: ['attendance_status valid CDS code']; in clean: False
+03_new_data_faults,appointments,OAP00000008,not_yet_happened_code,Excluded from model population (code 0),PASS,rejected by: ['code 0 (future) on an appointment that has already happened']; in clean: False
+03_new_data_faults,appointments,OAP00000009,not_known_code,Excluded from model population,PASS,rejected by: ['attendance_status valid CDS code']; in clean: False
+03_new_data_faults,appointments,OAP00000010,free_text_status,Unmapped -> gate stops or reject,PASS,rejected by: ['attendance_status valid CDS code']; in clean: False
+03_new_data_faults,appointments,OAP00000011,invalid_first_attendance,Quarantined to audit.dq_rejects with a reason,PASS,rejected by: ['first_attendance code recognised']; in clean: False
+03_new_data_faults,appointments,OAP00000012,ambiguous_medium,Unmapped value flagged,PASS,logged in audit: ['consultation_medium recognised by mapping (else Unknown)']
+03_new_data_faults,appointments,OAP00000013,cancel_before_booking,Consistency check flags it,PASS,"logged in audit: ['cancellation_date before booking_date', 'cancellation_date on an attended or DNA appointment (ignored)']"
+03_new_data_faults,appointments,OAP00000014,cancel_on_attended,Flagged: cancellation date on an attended/DNA appointment,PASS,logged in audit: ['cancellation_date on an attended or DNA appointment (ignored)']
+03_new_data_faults,appointments,OAP00000015,invalid_timestamp,Quarantined to audit.dq_rejects with a reason,PASS,rejected by: ['extract_timestamp parseable']; in clean: False
+03_new_data_faults,appointments,OAP00000016,lowercase_clinic_code,"Upper-cased and matched, or rejected as orphan",PASS,clinic_code GSUR01
+03_new_data_faults,appointments,OAP00000017,nhs_mismatch_with_master,Consistency check: NHS number does not match patient master,PASS,logged in audit: ['nhs_number matches patient master']
+03_new_data_faults,appointments,OAP00000018,missing_booking_date,Quarantined to audit.dq_rejects with a reason,PASS,rejected by: ['booking_date present and parseable']; in clean: False
+03_new_data_faults,appointments,OAP00000019,missing_patient_id,Quarantined to audit.dq_rejects with a reason,PASS,rejected by: ['patient exists in patients']; in clean: False
+03_new_data_faults,appointments,OAP00000020,conflicting_duplicate_id,Both rows rejected or flagged - cannot tell which is right,PASS,in clean: False; rejected copies: 2
+03_new_data_faults,appointments,date=2026-09-14,day_delivered_twice,Exact-duplicate check removes them,PASS,duplicates removed: 32; IDs unique: True
+03_new_data_faults,appointments,OAP00000021,outcome_before_event,Flagged: attendance recorded in an extract taken before the appointment,PASS,rejected by: ['outcome recorded in an extract taken before the appointment']; in clean: False
+03_new_data_faults,sms_reminders,OAP99999999,orphan_reminder,Referential check,PASS,logged in audit: ['appointment exists']
+03_new_data_faults,sms_reminders,OAP00000101,reminder_after_appointment,Not counted as reminder_delivered,PASS,appointment not in features
+03_new_data_faults,sms_reminders,OAP00000002,unknown_channel,Flagged,PASS,logged in audit: ['channel recognised']
+03_new_data_faults,sms_reminders,OAP00000003,unknown_delivery_status,Flagged,PASS,logged in audit: ['delivery status is a final status (Delivered / Failed)']
+04_operational_shocks,appointments,date=2026-11-24,snow_day,clinic_daily spike; should NOT be learned as patient behaviour - exclude or flag the day before retraining,PASS,incident logged: True; day excluded from training: True
+04_operational_shocks,appointments,date=2026-10-14,it_outage_no_outcomes,Excluded from model population; DQ completeness WARN for that day,PASS,DQ names the day: True; incident logged: True
+04_operational_shocks,appointments,dates=2026-09-21..23,industrial_action,Zero DNAs those days; capacity chart dips,PASS,DNAs on strike days 0; incident logged: True
+04_operational_shocks,clinics,CARD02,clinic_closed_for_month,Clinic shows 0 attended / 0 DNA in October,PASS,CARD02 Oct attended+DNA 0; incident logged: True
+04_operational_shocks,appointments,DERM01 2026-08-19,booking_surge,clinic_daily outlier; plausibility on slots per session,PASS,incident logged: True
+04_operational_shocks,sms_reminders,2026-10-26..31,reminders_sent_at_3am,Reminders still count as delivered; worth a WARN on send-time distribution,PASS,send-time WARN: True

@@ -1,0 +1,16 @@
+# keep the build context small and free of data/secrets
+data/
+models/
+reports/
+powerbi/
+outlier_datasets/
+docs/
+tests/
+deploy/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.env
+*.env
+.git/
+*.zip

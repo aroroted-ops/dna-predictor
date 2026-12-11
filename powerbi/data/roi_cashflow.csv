@@ -1,0 +1,25 @@
+trust,scenario,year,cash_flow_gbp,cumulative_gbp
+synthetic trust,conservative,0,-45000.0,-45000.0
+synthetic trust,conservative,1,-22739.47516981132,-67739.47516981133
+synthetic trust,conservative,2,-22739.47516981132,-90478.95033962265
+synthetic trust,conservative,3,-22739.47516981132,-113218.42550943398
+synthetic trust,central,0,-30000.0,-30000.0
+synthetic trust,central,1,-961.4962075471631,-30961.496207547163
+synthetic trust,central,2,-961.4962075471631,-31922.992415094326
+synthetic trust,central,3,-961.4962075471631,-32884.48862264149
+synthetic trust,optimistic,0,-20000.0,-20000.0
+synthetic trust,optimistic,1,85383.34920754714,65383.349207547144
+synthetic trust,optimistic,2,85383.34920754714,150766.6984150943
+synthetic trust,optimistic,3,85383.34920754714,236150.04762264143
+typical trust,conservative,0,-45000.0,-45000.0
+typical trust,conservative,1,27832.54627118644,-17167.45372881356
+typical trust,conservative,2,27832.54627118644,10665.092542372877
+typical trust,conservative,3,27832.54627118644,38497.638813559315
+typical trust,central,0,-30000.0,-30000.0
+typical trust,central,1,161733.26904661016,131733.26904661016
+typical trust,central,2,161733.26904661016,293466.5380932203
+typical trust,central,3,161733.26904661016,455199.8071398305
+typical trust,optimistic,0,-20000.0,-20000.0
+typical trust,optimistic,1,819031.1205932203,799031.1205932203
+typical trust,optimistic,2,819031.1205932203,1618062.2411864407
+typical trust,optimistic,3,819031.1205932203,2437093.361779661

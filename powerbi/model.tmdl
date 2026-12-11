@@ -1,0 +1,1788 @@
+createOrReplace
+
+	expression DataFolder = "C:\DNA\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+		lineageTag: 34a76d1f-1223-4b7c-95e3-8967cc896832
+
+	table dim_clinic
+		lineageTag: 54c4f689-4f40-40d0-b491-1501538584b8
+
+		column clinic_code
+			dataType: string
+			lineageTag: 23daab5d-dc03-46ae-91df-4e8ee3ddfa21
+			summarizeBy: none
+			sourceColumn: clinic_code
+
+		column clinic_name
+			dataType: string
+			lineageTag: 5b4dfc83-e1bc-492a-91df-fc0b7003ef1c
+			summarizeBy: none
+			sourceColumn: clinic_name
+
+		column treatment_function_code
+			dataType: string
+			lineageTag: 0661787a-63e1-4edd-944f-597bdf0fc717
+			summarizeBy: none
+			sourceColumn: treatment_function_code
+
+		column specialty
+			dataType: string
+			lineageTag: c4edc7a5-d8dd-4dc8-b5fa-6e9dd46159f9
+			summarizeBy: none
+			sourceColumn: specialty
+
+		column site_code
+			dataType: string
+			lineageTag: 744bd69e-71db-49d7-ba52-8464f792213a
+			summarizeBy: none
+			sourceColumn: site_code
+
+		column site_name
+			dataType: string
+			lineageTag: 2101bbec-624c-4e1d-a19a-3f7e28efec41
+			summarizeBy: none
+			sourceColumn: site_name
+
+		column slot_minutes
+			dataType: int64
+			formatString: #,0
+			lineageTag: 4455c122-d70a-4016-b24a-dfa060a3030c
+			summarizeBy: none
+			sourceColumn: slot_minutes
+
+		partition dim_clinic = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_clinic.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"clinic_code", type text}, {"clinic_name", type text}, {"treatment_function_code", type text}, {"specialty", type text}, {"site_code", type text}, {"site_name", type text}, {"slot_minutes", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	table dim_date
+		lineageTag: 78e1e151-8a12-4278-9a8a-49ab7a583508
+		dataCategory: Time
+
+		column calendar_date
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: e5dd7898-cec2-4958-bc23-da14cf574e12
+			summarizeBy: none
+			sourceColumn: calendar_date
+			isKey
+
+		column year
+			dataType: int64
+			formatString: #,0
+			lineageTag: 27dcdd15-b182-415d-bd60-85268cfdeeff
+			summarizeBy: none
+			sourceColumn: year
+
+		column month_number
+			dataType: int64
+			formatString: #,0
+			lineageTag: e6f5619b-8bcc-4656-8428-adcf7881e5e3
+			summarizeBy: none
+			sourceColumn: month_number
+
+		column month
+			dataType: string
+			lineageTag: f7a147b7-04c4-44fe-a1a5-6628cc7bd798
+			summarizeBy: none
+			sourceColumn: month
+
+		column month_start
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: 31d9f9c6-08c8-46f3-aa2e-520850f55a25
+			summarizeBy: none
+			sourceColumn: month_start
+
+		column week_start
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: 1162ef24-1ecc-4ef3-bf6b-b243dd130c84
+			summarizeBy: none
+			sourceColumn: week_start
+
+		column weekday
+			dataType: string
+			lineageTag: e4714a67-25f4-46fb-a406-c76dc7e75eb1
+			summarizeBy: none
+			sourceColumn: weekday
+
+		column weekday_number
+			dataType: int64
+			formatString: #,0
+			lineageTag: 63b5c8ca-3b48-4e0a-9344-9a25cf374f4e
+			summarizeBy: none
+			sourceColumn: weekday_number
+
+		column is_weekend
+			dataType: int64
+			formatString: #,0
+			lineageTag: cdf756ae-01a4-4287-886b-22844e604219
+			summarizeBy: none
+			sourceColumn: is_weekend
+
+		column financial_year
+			dataType: string
+			lineageTag: 947a4e8a-2e5e-49c6-a911-22b720034e22
+			summarizeBy: none
+			sourceColumn: financial_year
+
+		partition dim_date = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"calendar_date", type date}, {"year", Int64.Type}, {"month_number", Int64.Type}, {"month", type text}, {"month_start", type date}, {"week_start", type date}, {"weekday", type text}, {"weekday_number", Int64.Type}, {"is_weekend", Int64.Type}, {"financial_year", type text}}, "en-GB")
+				in
+				    Typed
+
+	table dim_site
+		lineageTag: 465c3456-8636-461b-9e04-8baf186aeb59
+
+		column site_code
+			dataType: string
+			lineageTag: f89d7a96-19b9-4140-86e6-6b98ff55ff82
+			summarizeBy: none
+			sourceColumn: site_code
+
+		column site_name
+			dataType: string
+			lineageTag: 2630573d-bf67-4b1e-a605-08a470da62c3
+			summarizeBy: none
+			sourceColumn: site_name
+
+		column postcode
+			dataType: string
+			lineageTag: b2d22c15-f8c9-477f-af3d-61872cc42fb2
+			summarizeBy: none
+			sourceColumn: postcode
+
+		column latitude
+			dataType: double
+			lineageTag: 34bc6f02-a345-4507-8776-09bad7d032a9
+			summarizeBy: none
+			sourceColumn: latitude
+
+		column longitude
+			dataType: double
+			lineageTag: d0466892-e6ad-48c4-909b-9ae3f7a580ae
+			summarizeBy: none
+			sourceColumn: longitude
+
+		partition dim_site = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_site.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"site_code", type text}, {"site_name", type text}, {"postcode", type text}, {"latitude", type number}, {"longitude", type number}}, "en-GB")
+				in
+				    Typed
+
+	table fact_actions
+		lineageTag: b869c8e8-923d-4cd2-bbd5-ca35538addec
+
+		column appointment_id
+			dataType: string
+			lineageTag: 7d8c96ad-230a-463a-9122-d0401f6057cc
+			summarizeBy: none
+			sourceColumn: appointment_id
+			isHidden
+
+		column action_type
+			dataType: string
+			lineageTag: 21227c72-f5c1-4f9d-bea0-22e6e358960b
+			summarizeBy: none
+			sourceColumn: action_type
+
+		column performed_at
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: a9f31b0c-3389-4043-9ab8-cee13dd486d8
+			summarizeBy: none
+			sourceColumn: performed_at
+
+		column simulated
+			dataType: int64
+			formatString: #,0
+			lineageTag: b8baeb79-f2d3-40f7-8afa-565a709c6368
+			summarizeBy: none
+			sourceColumn: simulated
+
+		partition fact_actions = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_actions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"appointment_id", type text}, {"action_type", type text}, {"performed_at", type date}, {"simulated", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	table fact_appointment
+		lineageTag: d095039c-79c0-4edc-a120-2256108cb398
+
+		column appointment_id
+			dataType: string
+			lineageTag: ee5883a6-2568-49be-aa41-4418aec3a8ee
+			summarizeBy: none
+			sourceColumn: appointment_id
+			isHidden
+
+		column appointment_date
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: bcb99476-ff43-4c59-aad0-e0756ff11164
+			summarizeBy: none
+			sourceColumn: appointment_date
+
+		column hour_of_day
+			dataType: int64
+			formatString: #,0
+			lineageTag: e6c75336-b2e4-4c47-b965-6efef137b323
+			summarizeBy: none
+			sourceColumn: hour_of_day
+
+		column clinic_code
+			dataType: string
+			lineageTag: 9a404f6c-3175-422d-9e33-bc79b77222c3
+			summarizeBy: none
+			sourceColumn: clinic_code
+
+		column dataset_split
+			dataType: string
+			lineageTag: 590fa14a-e9ab-4001-8d69-f8195cfadd15
+			summarizeBy: none
+			sourceColumn: dataset_split
+
+		column held_out
+			dataType: int64
+			formatString: #,0
+			lineageTag: d237f0f5-e532-40e6-b331-948db1a6af38
+			summarizeBy: none
+			sourceColumn: held_out
+
+		column risk_score
+			dataType: double
+			lineageTag: 8dcd83cf-c7af-436f-ba80-f7a3a02fc184
+			summarizeBy: none
+			sourceColumn: risk_score
+
+		column risk_band
+			dataType: string
+			lineageTag: a72d1937-abd0-4a6d-a313-25e24b362b1f
+			summarizeBy: none
+			sourceColumn: risk_band
+
+		column actual_dna
+			dataType: int64
+			formatString: #,0
+			lineageTag: b87f99b2-99e0-4084-a57a-c7b3daff3e01
+			summarizeBy: none
+			sourceColumn: actual_dna
+
+		column attended
+			dataType: int64
+			formatString: #,0
+			lineageTag: 3ee97957-7351-454f-a6cd-2637bb3faa18
+			summarizeBy: none
+			sourceColumn: attended
+
+		column age_band
+			dataType: string
+			lineageTag: 35ed7573-dd39-4254-8dcf-66fc5f246e64
+			summarizeBy: none
+			sourceColumn: age_band
+
+		column deprivation_quintile
+			dataType: string
+			lineageTag: c847635e-a139-4b0e-b0f1-421728c4a7a0
+			summarizeBy: none
+			sourceColumn: deprivation_quintile
+
+		column sex_group
+			dataType: string
+			lineageTag: 7fe1b7a2-948b-49e1-8931-c97e16824b24
+			summarizeBy: none
+			sourceColumn: sex_group
+
+		column ethnic_group
+			dataType: string
+			lineageTag: 47ccc1ea-c5b4-4827-961b-6b98adc2a403
+			summarizeBy: none
+			sourceColumn: ethnic_group
+
+		column slot_minutes
+			dataType: int64
+			formatString: #,0
+			lineageTag: f87eda1e-be46-4834-8706-c3c412a8fc78
+			summarizeBy: none
+			sourceColumn: slot_minutes
+
+		column lead_time_days
+			dataType: int64
+			formatString: #,0
+			lineageTag: 87c5b35c-620a-4527-9656-1792ed4cc4e5
+			summarizeBy: none
+			sourceColumn: lead_time_days
+
+		column is_first_attendance
+			dataType: int64
+			formatString: #,0
+			lineageTag: 5ef77d54-ddb2-403b-a900-4ca555422321
+			summarizeBy: none
+			sourceColumn: is_first_attendance
+
+		column consultation_medium
+			dataType: string
+			lineageTag: 52f0d8e7-8c45-4598-bc05-c4e6a8899914
+			summarizeBy: none
+			sourceColumn: consultation_medium
+
+		column has_mobile
+			dataType: int64
+			formatString: #,0
+			lineageTag: 468db811-2b68-4b57-8098-43a034e17446
+			summarizeBy: none
+			sourceColumn: has_mobile
+
+		column reminder_delivered
+			dataType: int64
+			formatString: #,0
+			lineageTag: bd41245a-65e3-4c8f-9367-cdd8271a012a
+			summarizeBy: none
+			sourceColumn: reminder_delivered
+
+		column prior_dnas
+			dataType: int64
+			formatString: #,0
+			lineageTag: 37d9a0fb-c4e0-4940-9024-9f4ebd4b0599
+			summarizeBy: none
+			sourceColumn: prior_dnas
+
+		column excluded_incident_day
+			dataType: int64
+			formatString: #,0
+			lineageTag: 76e7b3c4-b825-470b-8ed0-539ad42b75d8
+			summarizeBy: none
+			sourceColumn: excluded_incident_day
+
+		column distance_band
+			dataType: string
+			lineageTag: 43ae3b78-0e7b-40b9-9d1f-908e845ca3f9
+			summarizeBy: none
+			sourceColumn: distance_band
+
+		column site_code
+			dataType: string
+			lineageTag: 445ed541-bd68-4b3b-ac84-6904e26da417
+			summarizeBy: none
+			sourceColumn: site_code
+
+		column model_version
+			dataType: string
+			lineageTag: a5954ebe-2f40-40d0-a67d-584d17ad47cb
+			summarizeBy: none
+			sourceColumn: model_version
+
+		partition fact_appointment = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_appointment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"appointment_id", type text}, {"appointment_date", type date}, {"hour_of_day", Int64.Type}, {"clinic_code", type text}, {"dataset_split", type text}, {"held_out", Int64.Type}, {"risk_score", type number}, {"risk_band", type text}, {"actual_dna", Int64.Type}, {"attended", Int64.Type}, {"age_band", type text}, {"deprivation_quintile", type text}, {"sex_group", type text}, {"ethnic_group", type text}, {"slot_minutes", Int64.Type}, {"lead_time_days", Int64.Type}, {"is_first_attendance", Int64.Type}, {"consultation_medium", type text}, {"has_mobile", Int64.Type}, {"reminder_delivered", Int64.Type}, {"prior_dnas", Int64.Type}, {"excluded_incident_day", Int64.Type}, {"distance_band", type text}, {"site_code", type text}, {"model_version", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_area
+		lineageTag: 271248ac-5e2f-4ded-a559-746ea4d7d5f1
+
+		column postcode_district
+			dataType: string
+			lineageTag: c92263ab-c552-4195-a351-7a21264ff14f
+			summarizeBy: none
+			sourceColumn: postcode_district
+
+		column site_code
+			dataType: string
+			lineageTag: e5cbb100-b9bc-4f92-837c-35dc97e1be58
+			summarizeBy: none
+			sourceColumn: site_code
+
+		column appointments
+			dataType: int64
+			formatString: #,0
+			lineageTag: a2bbb273-96d7-4603-9778-ed2145ebe9c4
+			summarizeBy: none
+			sourceColumn: appointments
+
+		column dnas
+			dataType: double
+			lineageTag: f2e172cf-e1ad-4ba2-b833-1c5d797b38c1
+			summarizeBy: none
+			sourceColumn: dnas
+
+		column dna_rate
+			dataType: double
+			lineageTag: 76bf22e6-c2ec-4b77-b6bc-8d00903db11f
+			summarizeBy: none
+			sourceColumn: dna_rate
+
+		column median_distance_km
+			dataType: double
+			lineageTag: 43db9642-4611-4b57-b3ac-5c5b8f0222c1
+			summarizeBy: none
+			sourceColumn: median_distance_km
+
+		column median_travel_minutes
+			dataType: double
+			lineageTag: ded949d8-349f-45f1-a489-a00dfbeb5bb5
+			summarizeBy: none
+			sourceColumn: median_travel_minutes
+
+		column latitude
+			dataType: double
+			lineageTag: ed930eaa-fec6-45c1-8fb6-428c80d0df01
+			summarizeBy: none
+			sourceColumn: latitude
+
+		column longitude
+			dataType: double
+			lineageTag: 3a120a81-368d-43c8-9897-6de16d725f1e
+			summarizeBy: none
+			sourceColumn: longitude
+
+		column suppressed
+			dataType: int64
+			formatString: #,0
+			lineageTag: 76a8d32d-b701-4d8e-897b-a43ba6e95386
+			summarizeBy: none
+			sourceColumn: suppressed
+
+		partition fact_area = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_area.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"postcode_district", type text}, {"site_code", type text}, {"appointments", Int64.Type}, {"dnas", type number}, {"dna_rate", type number}, {"median_distance_km", type number}, {"median_travel_minutes", type number}, {"latitude", type number}, {"longitude", type number}, {"suppressed", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	table fact_clinic_daily
+		lineageTag: 362ec834-7718-4bfa-8b7b-357a8d30175b
+
+		column clinic_code
+			dataType: string
+			lineageTag: 8d6ca366-ab47-49d9-b91b-752559908101
+			summarizeBy: none
+			sourceColumn: clinic_code
+
+		column clinic_date
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: 971e0b03-e8e0-43b2-b1dc-367536cb923f
+			summarizeBy: none
+			sourceColumn: clinic_date
+
+		column treatment_function_code
+			dataType: string
+			lineageTag: 5156ebd0-169f-4950-b701-408f307c8327
+			summarizeBy: none
+			sourceColumn: treatment_function_code
+
+		column site_code
+			dataType: string
+			lineageTag: 59e960c0-1c29-4a49-894a-a03405f11572
+			summarizeBy: none
+			sourceColumn: site_code
+
+		column booked
+			dataType: int64
+			formatString: #,0
+			lineageTag: 07808c2a-cbd9-452d-b8ac-363e8d3b07f6
+			summarizeBy: none
+			sourceColumn: booked
+
+		column attended
+			dataType: int64
+			formatString: #,0
+			lineageTag: 8eec85d9-c83b-4030-9dc9-34bbb9a81297
+			summarizeBy: none
+			sourceColumn: attended
+
+		column dna
+			dataType: int64
+			formatString: #,0
+			lineageTag: 7b8303f7-97a1-4e72-b7a7-077908f6f5e7
+			summarizeBy: none
+			sourceColumn: dna
+
+		column cancelled_patient
+			dataType: int64
+			formatString: #,0
+			lineageTag: d6a2d804-bca9-4057-926f-ff2576147900
+			summarizeBy: none
+			sourceColumn: cancelled_patient
+
+		column cancelled_provider
+			dataType: int64
+			formatString: #,0
+			lineageTag: 2b079a1e-6a73-4fc0-8d12-19019fca40a7
+			summarizeBy: none
+			sourceColumn: cancelled_provider
+
+		column dna_rate
+			dataType: double
+			lineageTag: bb06ca87-976c-47e8-a1f0-96ebdc1e8a6e
+			summarizeBy: none
+			sourceColumn: dna_rate
+
+		column dna_minutes_lost
+			dataType: int64
+			formatString: #,0
+			lineageTag: 854b78ba-c2ef-476d-b529-6ce23b919c06
+			summarizeBy: none
+			sourceColumn: dna_minutes_lost
+
+		column dna_cost_gbp
+			dataType: double
+			lineageTag: 7fe7bac5-3810-4119-9ccd-d1e4cd7236c5
+			summarizeBy: none
+			sourceColumn: dna_cost_gbp
+
+		partition fact_clinic_daily = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_clinic_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"clinic_code", type text}, {"clinic_date", type date}, {"treatment_function_code", type text}, {"site_code", type text}, {"booked", Int64.Type}, {"attended", Int64.Type}, {"dna", Int64.Type}, {"cancelled_patient", Int64.Type}, {"cancelled_provider", Int64.Type}, {"dna_rate", type number}, {"dna_minutes_lost", Int64.Type}, {"dna_cost_gbp", type number}}, "en-GB")
+				in
+				    Typed
+
+	table fact_fairness
+		lineageTag: ad9be35b-108d-40f3-b973-bdcd5bec862a
+
+		column model_version
+			dataType: string
+			lineageTag: 2b2d30a5-3e09-43d7-b07f-6597850dd5d9
+			summarizeBy: none
+			sourceColumn: model_version
+
+		column dimension
+			dataType: string
+			lineageTag: 14a8510e-5f60-43c5-8cf3-7bce19406674
+			summarizeBy: none
+			sourceColumn: dimension
+
+		column group_name
+			dataType: string
+			lineageTag: a3f8406a-c610-44e4-b39b-36f5eacf71df
+			summarizeBy: none
+			sourceColumn: group_name
+
+		column n
+			dataType: int64
+			formatString: #,0
+			lineageTag: cae782f5-1822-465a-a2e8-fcff9bb8d1ce
+			summarizeBy: none
+			sourceColumn: n
+
+		column dnas
+			dataType: int64
+			formatString: #,0
+			lineageTag: ea833a91-6393-4bc8-b51c-b788859276dc
+			summarizeBy: none
+			sourceColumn: dnas
+
+		column dna_rate
+			dataType: double
+			lineageTag: 001e9c9b-cec7-48d4-acd7-cadbca7a2389
+			summarizeBy: none
+			sourceColumn: dna_rate
+
+		column mean_risk
+			dataType: double
+			lineageTag: 1ee32e31-bb14-4be9-8ea2-6a8654cf500a
+			summarizeBy: none
+			sourceColumn: mean_risk
+
+		column flag_rate
+			dataType: double
+			lineageTag: 79ca214c-313f-493e-bb97-74a9fea8a25e
+			summarizeBy: none
+			sourceColumn: flag_rate
+
+		column recall
+			dataType: double
+			lineageTag: e981f305-6b69-4b20-989f-ad957c88e91a
+			summarizeBy: none
+			sourceColumn: recall
+
+		column fpr
+			dataType: double
+			lineageTag: 2f88a915-f57c-4ca2-bc3b-4ed6875314de
+			summarizeBy: none
+			sourceColumn: fpr
+
+		column precision
+			dataType: double
+			lineageTag: a153387c-9b15-4773-9657-232be27a11c1
+			summarizeBy: none
+			sourceColumn: precision
+
+		column auc
+			dataType: double
+			lineageTag: cb760413-cb7a-4e8f-b323-bdb0e82988c2
+			summarizeBy: none
+			sourceColumn: auc
+
+		column calib_ratio
+			dataType: double
+			lineageTag: acd16d2a-240e-4190-b91f-36fa62e24fb8
+			summarizeBy: none
+			sourceColumn: calib_ratio
+
+		column recall_ratio
+			dataType: double
+			lineageTag: efa0bc9e-3ef8-4b73-a8d4-48d50d85f18a
+			summarizeBy: none
+			sourceColumn: recall_ratio
+
+		column fpr_ratio
+			dataType: double
+			lineageTag: 8eedda30-a71b-4e31-ae34-a48435072f54
+			summarizeBy: none
+			sourceColumn: fpr_ratio
+
+		column reference_group
+			dataType: string
+			lineageTag: 387daa1a-85ca-487d-b318-1c762dbfda71
+			summarizeBy: none
+			sourceColumn: reference_group
+
+		column status
+			dataType: string
+			lineageTag: 12728afc-3983-4686-9e58-04baf228526e
+			summarizeBy: none
+			sourceColumn: status
+
+		partition fact_fairness = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_fairness.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model_version", type text}, {"dimension", type text}, {"group_name", type text}, {"n", Int64.Type}, {"dnas", Int64.Type}, {"dna_rate", type number}, {"mean_risk", type number}, {"flag_rate", type number}, {"recall", type number}, {"fpr", type number}, {"precision", type number}, {"auc", type number}, {"calib_ratio", type number}, {"recall_ratio", type number}, {"fpr_ratio", type number}, {"reference_group", type text}, {"status", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_incidents
+		lineageTag: 695816ce-6aae-45e1-a642-94b5e64fdb4b
+
+		column incident_date
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: 5fcfe1c8-df46-4397-891e-4a25177fcbdc
+			summarizeBy: none
+			sourceColumn: incident_date
+
+		column clinic_code
+			dataType: string
+			lineageTag: 4ff58af9-8397-4a6a-af53-0570a15731ea
+			summarizeBy: none
+			sourceColumn: clinic_code
+
+		column incident_type
+			dataType: string
+			lineageTag: 6c2a5ad8-d4e7-460d-82df-cf6c0f8916cb
+			summarizeBy: none
+			sourceColumn: incident_type
+
+		column metric
+			dataType: string
+			lineageTag: 83b4176a-d1d1-450a-b49e-a798b0b16850
+			summarizeBy: none
+			sourceColumn: metric
+
+		column value
+			dataType: string
+			lineageTag: 7ab35197-532e-459f-bee6-95b4860cf927
+			summarizeBy: none
+			sourceColumn: value
+
+		column baseline
+			dataType: string
+			lineageTag: 8a4fb53b-89f4-4a45-82c7-eec21ae7a121
+			summarizeBy: none
+			sourceColumn: baseline
+
+		column appointments
+			dataType: string
+			lineageTag: 9ccd51e5-1e50-4d1a-a035-4ae5fa43ceca
+			summarizeBy: none
+			sourceColumn: appointments
+
+		column excludes_from_training
+			dataType: string
+			lineageTag: 2efbb838-8620-4940-aef6-d7f9faa396bd
+			summarizeBy: none
+			sourceColumn: excludes_from_training
+
+		column source
+			dataType: string
+			lineageTag: 37367564-fb35-47a7-9996-0f0c2c7c7bd3
+			summarizeBy: none
+			sourceColumn: source
+
+		column detail
+			dataType: string
+			lineageTag: 9fece6f4-e4e6-4ad6-b53b-c139b1ef1085
+			summarizeBy: none
+			sourceColumn: detail
+
+		partition fact_incidents = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_incidents.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"incident_date", type date}, {"clinic_code", type text}, {"incident_type", type text}, {"metric", type text}, {"value", type text}, {"baseline", type text}, {"appointments", type text}, {"excludes_from_training", type text}, {"source", type text}, {"detail", type text}}, "en-GB")
+				in
+				    Typed
+
+	table fact_reminders
+		lineageTag: d952e3db-11c6-48f5-b69a-92714f05cefb
+
+		column appointment_id
+			dataType: string
+			lineageTag: 0b790352-64fd-4a6b-b51a-6cbf2a4649b9
+			summarizeBy: none
+			sourceColumn: appointment_id
+			isHidden
+
+		column template_key
+			dataType: string
+			lineageTag: a6c84f1f-730b-4b5b-9e4b-d3c84107fac1
+			summarizeBy: none
+			sourceColumn: template_key
+
+		column status
+			dataType: string
+			lineageTag: a167701d-1250-4d0b-ae38-b2261699b44a
+			summarizeBy: none
+			sourceColumn: status
+
+		column requested_at
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: fde9e7c3-2c5e-4cbc-afca-d9ef86b4f67d
+			summarizeBy: none
+			sourceColumn: requested_at
+
+		column simulated
+			dataType: int64
+			formatString: #,0
+			lineageTag: fdc6cb1f-74e7-4091-837b-a63a6fe9e9b4
+			summarizeBy: none
+			sourceColumn: simulated
+
+		partition fact_reminders = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_reminders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"appointment_id", type text}, {"template_key", type text}, {"status", type text}, {"requested_at", type date}, {"simulated", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	table fact_upcoming
+		lineageTag: 5241cbbe-223b-4e10-8f56-bbc68f00dc19
+
+		column appointment_id
+			dataType: string
+			lineageTag: c72ebee4-b772-47c8-a6de-c87245e6486f
+			summarizeBy: none
+			sourceColumn: appointment_id
+			isHidden
+
+		column as_of
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: eb7a6959-3855-4ca7-8680-b6bafa7ae3ee
+			summarizeBy: none
+			sourceColumn: as_of
+
+		column appointment_date
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: bfe9ab3d-dc39-4c6f-94bd-c5a5aa6b97f1
+			summarizeBy: none
+			sourceColumn: appointment_date
+
+		column clinic_code
+			dataType: string
+			lineageTag: 9999f041-c041-45cf-bc08-0c35d24f01de
+			summarizeBy: none
+			sourceColumn: clinic_code
+
+		column risk_score
+			dataType: double
+			lineageTag: a58c710f-0834-4038-b4bd-c83bb4a9d2d0
+			summarizeBy: none
+			sourceColumn: risk_score
+
+		column risk_band
+			dataType: string
+			lineageTag: 55fbc978-7109-41ee-bff3-2d8691d40413
+			summarizeBy: none
+			sourceColumn: risk_band
+
+		column suggested_action
+			dataType: string
+			lineageTag: 37d0232e-a3d1-4752-be53-e3784da78ad1
+			summarizeBy: none
+			sourceColumn: suggested_action
+
+		column reason_text
+			dataType: string
+			lineageTag: 54df85b9-336d-4341-9cd4-a439493a820c
+			summarizeBy: none
+			sourceColumn: reason_text
+
+		column distance_km
+			dataType: double
+			lineageTag: 17f69e84-32ac-4f45-9011-5ab04bf2ad55
+			summarizeBy: none
+			sourceColumn: distance_km
+
+		column travel_minutes
+			dataType: double
+			lineageTag: 98bb06e4-553a-45df-9585-1ab7f3277502
+			summarizeBy: none
+			sourceColumn: travel_minutes
+
+		column model_version
+			dataType: string
+			lineageTag: f3d80d0b-6e71-437a-91d6-973c036c9734
+			summarizeBy: none
+			sourceColumn: model_version
+
+		partition fact_upcoming = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_upcoming.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"appointment_id", type text}, {"as_of", type date}, {"appointment_date", type date}, {"clinic_code", type text}, {"risk_score", type number}, {"risk_band", type text}, {"suggested_action", type text}, {"reason_text", type text}, {"distance_km", type number}, {"travel_minutes", type number}, {"model_version", type text}}, "en-GB")
+				in
+				    Typed
+
+	table model_runs
+		lineageTag: 0fd91964-13e5-4863-b9b0-1545fa6a018b
+
+		column model_version
+			dataType: string
+			lineageTag: def8f8f3-c268-4d41-8ad7-f95fe29c3574
+			summarizeBy: none
+			sourceColumn: model_version
+
+		column trained_at
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			lineageTag: 17272bf0-1f53-493e-a3a1-c1825b01e5a6
+			summarizeBy: none
+			sourceColumn: trained_at
+
+		column algorithm
+			dataType: string
+			lineageTag: fc5be870-4ea8-457e-bb84-9a45a04ecc77
+			summarizeBy: none
+			sourceColumn: algorithm
+
+		column threshold
+			dataType: double
+			lineageTag: f8a2e74c-449c-4af9-99f5-1107b9aecabb
+			summarizeBy: none
+			sourceColumn: threshold
+
+		column flag_share
+			dataType: double
+			lineageTag: 94e8220c-9c1f-442b-bfdf-f4b240891ddf
+			summarizeBy: none
+			sourceColumn: flag_share
+
+		column test_roc_auc
+			dataType: double
+			lineageTag: 7af7a1c0-a763-452c-83a5-e710872277df
+			summarizeBy: none
+			sourceColumn: test_roc_auc
+
+		column test_pr_auc
+			dataType: double
+			lineageTag: 651308c3-39c9-4a9b-a1bf-164f23c968f5
+			summarizeBy: none
+			sourceColumn: test_pr_auc
+
+		column test_brier
+			dataType: double
+			lineageTag: 115f02d1-c9a9-4934-a5cd-cb82c411f9ac
+			summarizeBy: none
+			sourceColumn: test_brier
+
+		column test_recall
+			dataType: double
+			lineageTag: fcac7343-47ff-4735-ad8d-98e4df6605e6
+			summarizeBy: none
+			sourceColumn: test_recall
+
+		column test_precision
+			dataType: double
+			lineageTag: 9475d0f8-8c19-4691-afc6-b9b06a3ed619
+			summarizeBy: none
+			sourceColumn: test_precision
+
+		column baseline_roc_auc
+			dataType: double
+			lineageTag: 0a6a22bd-e773-44a3-91f0-1defc9d8a3fa
+			summarizeBy: none
+			sourceColumn: baseline_roc_auc
+
+		column fairness_review_count
+			dataType: int64
+			formatString: #,0
+			lineageTag: bcdfc30f-a660-4fdc-84cc-0fccf0f3a91e
+			summarizeBy: none
+			sourceColumn: fairness_review_count
+
+		column artifact_path
+			dataType: string
+			lineageTag: fe57d0c9-28dc-4027-952a-529441c02d83
+			summarizeBy: none
+			sourceColumn: artifact_path
+
+		partition model_runs = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_runs.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model_version", type text}, {"trained_at", type date}, {"algorithm", type text}, {"threshold", type number}, {"flag_share", type number}, {"test_roc_auc", type number}, {"test_pr_auc", type number}, {"test_brier", type number}, {"test_recall", type number}, {"test_precision", type number}, {"baseline_roc_auc", type number}, {"fairness_review_count", Int64.Type}, {"artifact_path", type text}}, "en-GB")
+				in
+				    Typed
+
+	table roi_assumptions
+		lineageTag: bde486f9-86d8-480c-a6f0-090f9c09a833
+
+		column key
+			dataType: string
+			lineageTag: d6d663cf-08e6-496b-8033-bb8217000428
+			summarizeBy: none
+			sourceColumn: key
+
+		column label
+			dataType: string
+			lineageTag: 2c8facae-8921-4a97-8102-c690109c59d2
+			summarizeBy: none
+			sourceColumn: label
+
+		column conservative
+			dataType: double
+			lineageTag: f4d4d680-f3a7-4b48-9ea3-26a139bfd278
+			summarizeBy: none
+			sourceColumn: conservative
+
+		column central
+			dataType: double
+			lineageTag: 55ce5d32-92e0-404b-8522-3b027e487c7b
+			summarizeBy: none
+			sourceColumn: central
+
+		column optimistic
+			dataType: double
+			lineageTag: d2be77e5-13ee-4667-8384-6931e9d23e7b
+			summarizeBy: none
+			sourceColumn: optimistic
+
+		column unit
+			dataType: string
+			lineageTag: dee3d07a-06fc-45fe-b0e7-f0dd091d5a43
+			summarizeBy: none
+			sourceColumn: unit
+
+		column source
+			dataType: string
+			lineageTag: 4b914742-2a15-4c94-8563-eebfbd251ee7
+			summarizeBy: none
+			sourceColumn: source
+
+		partition roi_assumptions = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "roi_assumptions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"key", type text}, {"label", type text}, {"conservative", type number}, {"central", type number}, {"optimistic", type number}, {"unit", type text}, {"source", type text}}, "en-GB")
+				in
+				    Typed
+
+	table roi_cashflow
+		lineageTag: 530d8b0e-5c3b-4f10-88a8-eacbdd494e8d
+
+		column trust
+			dataType: string
+			lineageTag: a7b1aa5c-1116-4486-893e-a8d13a572623
+			summarizeBy: none
+			sourceColumn: trust
+
+		column scenario
+			dataType: string
+			lineageTag: f74d5d01-3edf-4fdf-b3ba-8a5932154cc8
+			summarizeBy: none
+			sourceColumn: scenario
+
+		column year
+			dataType: int64
+			formatString: #,0
+			lineageTag: 65778dd6-5bc3-4c20-bae6-065148bc9796
+			summarizeBy: none
+			sourceColumn: year
+
+		column cash_flow_gbp
+			dataType: double
+			lineageTag: c68a98e0-2fd6-4ff8-8b24-5bc27e613ed4
+			summarizeBy: none
+			sourceColumn: cash_flow_gbp
+
+		column cumulative_gbp
+			dataType: double
+			lineageTag: c891f4cd-9537-4071-b5db-957d90f57bd6
+			summarizeBy: none
+			sourceColumn: cumulative_gbp
+
+		partition roi_cashflow = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "roi_cashflow.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"trust", type text}, {"scenario", type text}, {"year", Int64.Type}, {"cash_flow_gbp", type number}, {"cumulative_gbp", type number}}, "en-GB")
+				in
+				    Typed
+
+	table roi_scenarios
+		lineageTag: 01566c1d-2e12-439e-853d-f5456179636d
+
+		column trust
+			dataType: string
+			lineageTag: f1431ebd-4172-47fb-8ac3-655d4570230b
+			summarizeBy: none
+			sourceColumn: trust
+
+		column policy
+			dataType: string
+			lineageTag: 41593915-4a0c-4bd4-a601-2dde7fd9b940
+			summarizeBy: none
+			sourceColumn: policy
+
+		column scenario
+			dataType: string
+			lineageTag: 93a1a55e-a961-4e71-a300-cad763a311d4
+			summarizeBy: none
+			sourceColumn: scenario
+
+		column metric
+			dataType: string
+			lineageTag: 6b54ed5f-02ce-4476-885d-9985994f8143
+			summarizeBy: none
+			sourceColumn: metric
+
+		column value
+			dataType: double
+			lineageTag: 87fe134e-99f2-4e8c-b9bb-ae38176eaefd
+			summarizeBy: none
+			sourceColumn: value
+
+		partition roi_scenarios = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "roi_scenarios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"trust", type text}, {"policy", type text}, {"scenario", type text}, {"metric", type text}, {"value", type number}}, "en-GB")
+				in
+				    Typed
+
+	table roi_sensitivity
+		lineageTag: 711151d0-a0fe-43f6-9700-c94687dad9b9
+
+		column assumption
+			dataType: string
+			lineageTag: ed8aefb5-7bf4-4f7b-a350-b1de0080eb24
+			summarizeBy: none
+			sourceColumn: assumption
+
+		column key
+			dataType: string
+			lineageTag: d470c090-2171-4eb0-b6c6-c9d59bfc262e
+			summarizeBy: none
+			sourceColumn: key
+
+		column conservative_value
+			dataType: double
+			lineageTag: 5953ed2b-94e8-4c24-8762-4cb8775d6f1b
+			summarizeBy: none
+			sourceColumn: conservative_value
+
+		column optimistic_value
+			dataType: double
+			lineageTag: f475e54e-e8f2-47a3-9179-9608a7470bee
+			summarizeBy: none
+			sourceColumn: optimistic_value
+
+		column npv_if_conservative
+			dataType: double
+			lineageTag: f664dec0-f823-4a43-96d8-ee7f596a42c9
+			summarizeBy: none
+			sourceColumn: npv_if_conservative
+
+		column npv_if_optimistic
+			dataType: double
+			lineageTag: 905ea292-7a86-4578-99cf-83c4d4be1721
+			summarizeBy: none
+			sourceColumn: npv_if_optimistic
+
+		column npv_central
+			dataType: double
+			lineageTag: 7daa0655-089f-4acf-8e76-ec6a73792005
+			summarizeBy: none
+			sourceColumn: npv_central
+
+		column swing
+			dataType: double
+			lineageTag: 7b94d534-a354-4fe0-85e5-591093122f90
+			summarizeBy: none
+			sourceColumn: swing
+
+		partition roi_sensitivity = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "roi_sensitivity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"assumption", type text}, {"key", type text}, {"conservative_value", type number}, {"optimistic_value", type number}, {"npv_if_conservative", type number}, {"npv_if_optimistic", type number}, {"npv_central", type number}, {"swing", type number}}, "en-GB")
+				in
+				    Typed
+
+	table 'Value per slot'
+		lineageTag: bbd0ea62-185d-4a1f-b215-11eb38284c2b
+
+		measure 'Value per slot Value' = SELECTEDVALUE('Value per slot'[Value per slot], 120)
+			formatString: £#,0
+			lineageTag: 6730870b-f841-4ac6-80b2-f3b481535b77
+
+		column 'Value per slot'
+			dataType: double
+			formatString: £#,0
+			lineageTag: ea66a8a4-7abf-419f-b71e-55744b5e3576
+			summarizeBy: none
+			sourceColumn: [Value per slot]
+
+		partition 'Value per slot' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(60, 200, 5), "Value per slot", [Value])
+
+	table 'Call effect'
+		lineageTag: 0c562a23-bfc0-41bd-bb34-ac918a55f723
+
+		measure 'Call effect Value' = SELECTEDVALUE('Call effect'[Call effect], 0.25)
+			formatString: 0%
+			lineageTag: 7e135f02-ad36-40fe-af77-518f18185ce2
+
+		column 'Call effect'
+			dataType: double
+			formatString: 0%
+			lineageTag: 6afaa817-5b48-4140-9309-11f8eafa0590
+			summarizeBy: none
+			sourceColumn: [Call effect]
+
+		partition 'Call effect' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 0.5, 0.01), "Call effect", [Value])
+
+	table 'Reach rate'
+		lineageTag: 2b19da38-9dd2-4b20-94fe-411ef80a37cc
+
+		measure 'Reach rate Value' = SELECTEDVALUE('Reach rate'[Reach rate], 0.65)
+			formatString: 0%
+			lineageTag: 6324c619-d11a-410d-8f91-e0f11fdbe985
+
+		column 'Reach rate'
+			dataType: double
+			formatString: 0%
+			lineageTag: abaf4508-1c4d-4129-b5ea-59cbc97f08ca
+			summarizeBy: none
+			sourceColumn: [Reach rate]
+
+		partition 'Reach rate' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0.3, 1, 0.05), "Reach rate", [Value])
+
+	table 'Extra text effect'
+		lineageTag: 15438783-0acc-46fc-8f6e-b60ef5a300de
+
+		measure 'Extra text effect Value' = SELECTEDVALUE('Extra text effect'[Extra text effect], 0.1)
+			formatString: 0%
+			lineageTag: 68b415ec-ccd5-4bef-8d42-4dddb67b0df7
+
+		column 'Extra text effect'
+			dataType: double
+			formatString: 0%
+			lineageTag: 4995b2c4-0718-4c38-b3f7-c0df13c954a7
+			summarizeBy: none
+			sourceColumn: [Extra text effect]
+
+		partition 'Extra text effect' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 0.3, 0.01), "Extra text effect", [Value])
+
+	table 'Slot refill rate'
+		lineageTag: 6574fc55-8ff1-44cb-bc7d-b36bec365663
+
+		measure 'Slot refill rate Value' = SELECTEDVALUE('Slot refill rate'[Slot refill rate], 0.6)
+			formatString: 0%
+			lineageTag: 7dfe6469-21c9-4b49-9ddb-ff3d22d4ec4b
+
+		column 'Slot refill rate'
+			dataType: double
+			formatString: 0%
+			lineageTag: 21c33463-4dda-4ecc-a52f-be01d493ca43
+			summarizeBy: none
+			sourceColumn: [Slot refill rate]
+
+		partition 'Slot refill rate' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 1, 0.05), "Slot refill rate", [Value])
+
+	table 'Attend share'
+		lineageTag: 8ba9fa0d-8c7e-4c0f-8dfe-1dffb979ef3a
+
+		measure 'Attend share Value' = SELECTEDVALUE('Attend share'[Attend share], 0.6)
+			formatString: 0%
+			lineageTag: 190417f2-b150-4b37-b304-266a61d5c531
+
+		column 'Attend share'
+			dataType: double
+			formatString: 0%
+			lineageTag: db6e07c6-8b16-4f0c-89fa-a90f3747c95c
+			summarizeBy: none
+			sourceColumn: [Attend share]
+
+		partition 'Attend share' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 1, 0.05), "Attend share", [Value])
+
+	table 'Minutes per call attempt'
+		lineageTag: 3e6f0d8b-63ad-4a3a-8622-55567633dbde
+
+		measure 'Minutes per call attempt Value' = SELECTEDVALUE('Minutes per call attempt'[Minutes per call attempt], 4)
+			formatString: 0.0
+			lineageTag: 418a99e1-22ac-41d4-890c-ceda5bcf8332
+
+		column 'Minutes per call attempt'
+			dataType: double
+			formatString: 0.0
+			lineageTag: e1330274-9c95-4221-bd06-9c01d77f48bb
+			summarizeBy: none
+			sourceColumn: [Minutes per call attempt]
+
+		partition 'Minutes per call attempt' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(2, 10, 0.5), "Minutes per call attempt", [Value])
+
+	table 'Call attempts'
+		lineageTag: a364ebf1-10e4-4458-8267-bdc2cb94b656
+
+		measure 'Call attempts Value' = SELECTEDVALUE('Call attempts'[Call attempts], 1.5)
+			formatString: 0.0
+			lineageTag: 5eaa0371-c404-415f-b20a-f5b977533787
+
+		column 'Call attempts'
+			dataType: double
+			formatString: 0.0
+			lineageTag: 30e2f423-0539-4f76-9f68-1a1000045b2c
+			summarizeBy: none
+			sourceColumn: [Call attempts]
+
+		partition 'Call attempts' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(1, 3, 0.1), "Call attempts", [Value])
+
+	table 'Staff cost per hour'
+		lineageTag: 09f3cdde-45e6-4822-bbf2-6e7c6efeecc8
+
+		measure 'Staff cost per hour Value' = SELECTEDVALUE('Staff cost per hour'[Staff cost per hour], 21.6)
+			formatString: £#,0.00
+			lineageTag: a5921a2d-6fc4-4bc8-a8da-aa0d4df7f416
+
+		column 'Staff cost per hour'
+			dataType: double
+			formatString: £#,0.00
+			lineageTag: 83b88265-e818-4dc7-acd1-6fe681888221
+			summarizeBy: none
+			sourceColumn: [Staff cost per hour]
+
+		partition 'Staff cost per hour' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(15, 35, 0.5), "Staff cost per hour", [Value])
+
+	table 'Annual licence'
+		lineageTag: a625a0f3-ba15-4407-b796-fdeb7541a124
+
+		measure 'Annual licence Value' = SELECTEDVALUE('Annual licence'[Annual licence], 24000)
+			formatString: £#,0
+			lineageTag: 75ff727e-b2b3-4595-ac9e-a81abc58279f
+
+		column 'Annual licence'
+			dataType: double
+			formatString: £#,0
+			lineageTag: 8046babc-e837-4c6b-8f2e-fc3224c5dc59
+			summarizeBy: none
+			sourceColumn: [Annual licence]
+
+		partition 'Annual licence' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 100000, 1000), "Annual licence", [Value])
+
+	table 'Implementation cost'
+		lineageTag: b3419e60-bf39-49c8-b425-11ac2055b593
+
+		measure 'Implementation cost Value' = SELECTEDVALUE('Implementation cost'[Implementation cost], 30000)
+			formatString: £#,0
+			lineageTag: b133dd9e-1644-4d75-9cb1-5c6ebf11d92f
+
+		column 'Implementation cost'
+			dataType: double
+			formatString: £#,0
+			lineageTag: 5198776f-cbb3-42a1-9f93-79b6407dbb1f
+			summarizeBy: none
+			sourceColumn: [Implementation cost]
+
+		partition 'Implementation cost' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 100000, 5000), "Implementation cost", [Value])
+
+	table 'Scale to DNAs per year'
+		lineageTag: ee395f04-9a78-4b0f-b29c-92e571335c5f
+
+		measure 'Scale to DNAs per year Value' = SELECTEDVALUE('Scale to DNAs per year'[Scale to DNAs per year], 0)
+			formatString: #,0
+			lineageTag: a637ef1b-9e2c-4875-9d74-294a1814ac8c
+
+		column 'Scale to DNAs per year'
+			dataType: double
+			formatString: #,0
+			lineageTag: ab68a673-4220-4957-be07-d7161a556c14
+			summarizeBy: none
+			sourceColumn: [Scale to DNAs per year]
+
+		partition 'Scale to DNAs per year' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 100000, 2500), "Scale to DNAs per year", [Value])
+
+	table _Measures
+		lineageTag: fbb87c39-d547-41ad-8f65-328352d0e2fc
+
+		measure Appointments = COUNTROWS(fact_appointment)
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: 51284562-2869-4221-aec6-543663ec4724
+
+		measure 'Actual DNAs' = SUM(fact_appointment[actual_dna])
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: 46949704-f067-413c-bd99-3a4e6e785db8
+
+		measure 'Predicted DNAs' = SUM(fact_appointment[risk_score])
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: fd5b348a-a3f0-440d-8cd3-646ff3be13b7
+
+		measure 'Actual DNA rate' = DIVIDE([Actual DNAs], [Appointments])
+			formatString: 0.0%
+			displayFolder: 1 Model
+			lineageTag: 04817b34-00ba-428a-b070-d2c5e31b7e7d
+
+		measure 'Predicted DNA rate' = DIVIDE([Predicted DNAs], [Appointments])
+			formatString: 0.0%
+			displayFolder: 1 Model
+			lineageTag: b747c5bd-5a36-4415-8c66-76e7fa8ccc4c
+
+		measure 'Calibration gap (pts)' = ([Predicted DNA rate] - [Actual DNA rate]) * 100
+			formatString: +0.0;-0.0;0.0
+			displayFolder: 1 Model
+			lineageTag: ae946c49-2eec-4eb6-aef5-6a9a96f67655
+
+		measure 'High-risk appointments' = CALCULATE([Appointments], fact_appointment[risk_band] = "High")
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: d86a504f-f661-43e8-a12e-f4ef5a0a6403
+
+		measure 'DNAs in High band' = CALCULATE([Actual DNAs], fact_appointment[risk_band] = "High")
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: 68a5b03c-5893-4610-96b7-15fd16c570a3
+
+		measure 'Share of DNAs flagged High' = DIVIDE([DNAs in High band], [Actual DNAs])
+			formatString: 0%
+			displayFolder: 1 Model
+			lineageTag: 9f6d453e-9d6e-41a5-ab67-fd8417b8defe
+
+		measure 'High band precision' = DIVIDE([DNAs in High band], [High-risk appointments])
+			formatString: 0%
+			displayFolder: 1 Model
+			lineageTag: 10994ef9-c09a-47a0-a154-c3148abb6309
+
+		measure 'Lift vs random' = DIVIDE([High band precision], [Actual DNA rate])
+			formatString: 0.0x
+			displayFolder: 1 Model
+			lineageTag: 2661403a-e9b1-4482-91ac-32324d694da4
+
+		measure 'Days in period' = DATEDIFF(MIN(fact_appointment[appointment_date]), MAX(fact_appointment[appointment_date]), DAY) + 1
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 88ce7953-da51-4eb7-87de-0779195d3e75
+
+		measure Annualise = DIVIDE(365, [Days in period])
+			formatString: 0.00
+			displayFolder: 2 Value
+			lineageTag: ce1057e7-da12-40a8-8c75-ef1b0217462e
+
+		measure 'Scale factor' =
+				VAR target = [Scale to DNAs per year Value]
+				VAR own = [Actual DNAs] * [Annualise]
+				RETURN IF(target > 0, DIVIDE(target, own), 1)
+			formatString: 0.00
+			displayFolder: 2 Value
+			lineageTag: 9135a4a1-e991-45d4-a0e2-3c3f11e6094a
+
+		measure 'Recovery share' = [Attend share Value] + (1 - [Attend share Value]) * [Slot refill rate Value]
+			formatString: 0%
+			displayFolder: 2 Value
+			lineageTag: 71a8bac6-d3f2-419f-a732-4dba7bbc3db6
+
+		measure 'Cost per call' = [Call attempts Value] * [Minutes per call attempt Value] / 60 * [Staff cost per hour Value]
+			formatString: £#,0.00
+			displayFolder: 2 Value
+			lineageTag: 3e79a2d8-d0ca-4f71-b6f4-c7a01e364244
+
+		measure 'Call effect on top of text' = [Reach rate Value] * [Call effect Value] * (1 - [Extra text effect Value])
+			formatString: 0.0%
+			displayFolder: 2 Value
+			lineageTag: 6ed83631-81d8-46cc-8200-f6b729e0373a
+
+		measure 'Break-even risk for a call' = DIVIDE([Cost per call], [Call effect on top of text] * [Recovery share] * [Value per slot Value])
+			formatString: 0.0%
+			displayFolder: 2 Value
+			lineageTag: 305a15d5-01e0-4988-b41a-1e4dfe4605e9
+
+		measure 'Appointments phoned' =
+				VAR be = [Break-even risk for a call]
+				RETURN CALCULATE(COUNTROWS(fact_appointment), fact_appointment[risk_band] = "High", fact_appointment[risk_score] >= be)
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 0eb38d1c-f2db-45af-a619-5ac9a4f506ab
+
+		measure 'DNAs among phoned' =
+				VAR be = [Break-even risk for a call]
+				RETURN CALCULATE(SUM(fact_appointment[actual_dna]), fact_appointment[risk_band] = "High", fact_appointment[risk_score] >= be)
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 5a7a19a2-6870-4517-b708-fcb84ee81c51
+
+		measure 'Appointments texted' = CALCULATE(COUNTROWS(fact_appointment), fact_appointment[risk_band] IN {"High", "Medium"}, fact_appointment[has_mobile] = 1)
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 3720649e-bceb-465d-ba74-bea6452954b0
+
+		measure 'DNAs among texted' = CALCULATE(SUM(fact_appointment[actual_dna]), fact_appointment[risk_band] IN {"High", "Medium"}, fact_appointment[has_mobile] = 1)
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: c6eb8ff5-77fe-464e-bf1a-ee7485f5bf16
+
+		measure 'DNAs averted (period)' = [DNAs among phoned] * [Call effect on top of text] + [DNAs among texted] * [Extra text effect Value]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 018b6ff7-aab0-462d-80d2-4bd5dfa17379
+
+		measure 'DNA rate after' = [Actual DNA rate] * (1 - DIVIDE([DNAs averted (period)], [Actual DNAs]))
+			formatString: 0.00%
+			displayFolder: 2 Value
+			lineageTag: 7eb66e93-a351-4571-ae43-4e407a2cc729
+
+		measure 'Annual DNAs' = [Actual DNAs] * [Annualise] * [Scale factor]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: a2af6008-518d-495c-96a7-f09e5fa267f6
+
+		measure 'Annual DNAs averted' = [DNAs averted (period)] * [Annualise] * [Scale factor]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 2aedaa26-3a2c-4d2d-bc38-6fdb9914b53e
+
+		measure 'Annual slots recovered' = [Annual DNAs averted] * [Recovery share]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 148265ce-f9eb-4e29-96b1-07dec9e2e400
+
+		measure 'Average DNA slot minutes' = CALCULATE(AVERAGE(fact_appointment[slot_minutes]), fact_appointment[actual_dna] = 1)
+			formatString: 0.0
+			displayFolder: 2 Value
+			lineageTag: 480d169e-9004-4ca7-8d79-c4041a29c26a
+
+		measure 'Annual clinic hours recovered' = [Annual slots recovered] * [Average DNA slot minutes] / 60
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 71c591fa-007c-438d-90a4-c69166847050
+
+		measure 'Annual value recovered' = [Annual slots recovered] * [Value per slot Value]
+			formatString: £#,0
+			displayFolder: 2 Value
+			lineageTag: de7693f0-1b7b-41ba-b119-d86604aff714
+
+		measure 'Annual calls' = [Appointments phoned] * [Annualise] * [Scale factor]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 8ee776a3-00a7-4f21-9b9a-5657e157f13b
+
+		measure 'Annual staff hours on calls' = [Annual calls] * [Call attempts Value] * [Minutes per call attempt Value] / 60
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 83681705-5485-46d3-8f63-d99bf82dd493
+
+		measure 'Annual call cost' = [Annual calls] * [Cost per call]
+			formatString: £#,0
+			displayFolder: 2 Value
+			lineageTag: d5b2f879-3bfa-47b3-bba2-7030b2082f9b
+
+		measure 'Annual texts' = [Appointments texted] * [Annualise] * [Scale factor]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: da52bd99-e2a7-42fc-a2cb-6cca4a3d1354
+
+		measure 'Annual text cost' = MAX(0, [Annual texts] - 5000) * 0.0288
+			formatString: £#,0
+			displayFolder: 2 Value
+			lineageTag: 67354adb-35bb-4778-92a1-cd8ca6c0a5c5
+
+		measure 'Annual running cost' = [Annual call cost] + [Annual text cost] + [Annual licence Value]
+			formatString: £#,0
+			displayFolder: 2 Value
+			lineageTag: ac3b99c8-479b-436c-83dc-a06ddaf672b0
+
+		measure 'Annual net benefit' = [Annual value recovered] - [Annual running cost]
+			formatString: £#,0;-£#,0
+			displayFolder: 2 Value
+			lineageTag: 2c076c0a-99a9-4193-8ebb-507ba2d02ebb
+
+		measure ROI = DIVIDE([Annual net benefit], [Annual running cost])
+			formatString: 0%;-0%
+			displayFolder: 2 Value
+			lineageTag: 388c781e-32a1-42fd-a9b7-ebe692aafb3a
+
+		measure 'Payback months' = IF([Annual net benefit] > 0, DIVIDE([Implementation cost Value], [Annual net benefit] / 12))
+			formatString: 0.0
+			displayFolder: 2 Value
+			lineageTag: 361ef8c6-ff3a-4a2d-8061-d64a59d2cd92
+
+		measure 'NPV 3 years' =
+				VAR n = [Annual net benefit]
+				RETURN -[Implementation cost Value] + n / 1.035 + n / 1.035 ^ 2 + n / 1.035 ^ 3
+			formatString: £#,0;-£#,0
+			displayFolder: 2 Value
+			lineageTag: 95e53f01-3317-4903-b365-fd166e236605
+
+		measure 'DNAs reached by random calls' = [Appointments phoned] * [Actual DNA rate]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 26e543f0-556e-4c8a-8830-3cbf0ba44c75
+
+		measure 'Upcoming appointments' = COUNTROWS(fact_upcoming)
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 526136a9-8c10-49f1-bfa0-d7c69976ac9e
+
+		measure 'Upcoming High' = CALCULATE(COUNTROWS(fact_upcoming), fact_upcoming[risk_band] = "High")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 4cc43bb0-19c4-49a2-b1f3-4a609ef3f653
+
+		measure 'Upcoming Medium' = CALCULATE(COUNTROWS(fact_upcoming), fact_upcoming[risk_band] = "Medium")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 7cb23dfe-c296-44d1-a90a-149fb095bfbf
+
+		measure 'Expected DNAs (upcoming)' = SUM(fact_upcoming[risk_score])
+			formatString: #,0.0
+			displayFolder: 3 Operations
+			lineageTag: 89c143e3-cf2e-44b0-8ea4-21ba61804bf7
+
+		measure 'Calls logged' = CALCULATE(COUNTROWS(fact_actions), LEFT(fact_actions[action_type], 5) = "call_")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 55ab33ae-b695-4950-8267-d635fbce4e08
+
+		measure 'Patients reached' = CALCULATE(COUNTROWS(fact_actions), LEFT(fact_actions[action_type], 5) = "call_", fact_actions[action_type] <> "call_no_answer")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 5c95f4a9-10ca-4137-b98f-223b5ee4f45c
+
+		measure 'Reach rate (actual)' = DIVIDE([Patients reached], [Calls logged])
+			formatString: 0%
+			displayFolder: 3 Operations
+			lineageTag: 00f27fc4-7540-4f8a-b670-54847fc6d85b
+
+		measure 'Slots released' = CALCULATE(COUNTROWS(fact_actions), fact_actions[action_type] IN {"call_rebooked", "call_cancelled"})
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 6813f011-9491-4770-a5bf-460d42e46fa5
+
+		measure 'Slots offered to waiting list' = CALCULATE(COUNTROWS(fact_actions), fact_actions[action_type] = "slot_offered")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 90842045-1aa8-4adc-904b-5a539394932e
+
+		measure 'Extra reminders sent' = COUNTROWS(fact_reminders)
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: fc1fc1f8-3f62-40a5-b6fe-9e12396ce76f
+
+		measure 'Reminder delivery rate' = DIVIDE(CALCULATE(COUNTROWS(fact_reminders), fact_reminders[status] = "delivered"), [Extra reminders sent])
+			formatString: 0%
+			displayFolder: 3 Operations
+			lineageTag: a2632dee-dad8-4524-9c30-7a5363476917
+
+		measure 'High-risk actioned' = DIVIDE(CALCULATE(DISTINCTCOUNT(fact_actions[appointment_id])), [Upcoming High])
+			formatString: 0%
+			displayFolder: 3 Operations
+			lineageTag: 60ada20b-e1a4-4acc-b4e6-ead125694030
+
+		measure 'Booked (daily)' = SUM(fact_clinic_daily[booked])
+			formatString: #,0
+			displayFolder: 4 Clinics
+			lineageTag: 5121784c-04f2-49bb-a457-e5cfbd2884eb
+
+		measure 'DNAs (daily)' = SUM(fact_clinic_daily[dna])
+			formatString: #,0
+			displayFolder: 4 Clinics
+			lineageTag: 8972fad6-7be9-4c17-9c03-9baf0003c5eb
+
+		measure 'DNA rate (daily)' = DIVIDE([DNAs (daily)], SUM(fact_clinic_daily[attended]) + [DNAs (daily)])
+			formatString: 0.0%
+			displayFolder: 4 Clinics
+			lineageTag: cbed2a90-60a8-4f5e-a6f3-85b467fb2be4
+
+		measure 'Clinic minutes lost' = SUM(fact_clinic_daily[dna_minutes_lost])
+			formatString: #,0
+			displayFolder: 4 Clinics
+			lineageTag: 58e9dd47-df2a-4bb6-8f22-feebba40c227
+
+		measure 'Clinic hours lost' = [Clinic minutes lost] / 60
+			formatString: #,0
+			displayFolder: 4 Clinics
+			lineageTag: ca6a4547-dd9a-47a4-841d-5d7a5085845c
+
+		measure 'Cost of DNAs' = [DNAs (daily)] * [Value per slot Value]
+			formatString: £#,0
+			displayFolder: 4 Clinics
+			lineageTag: 557a39a7-3ab0-4a28-9091-97cbb7ac2ad9
+
+		measure 'Area appointments' = SUM(fact_area[appointments])
+			formatString: #,0
+			displayFolder: 7 Location
+			lineageTag: c201b857-bd65-42f6-8f5a-833edafb41b4
+
+		measure 'Area DNAs (unsuppressed cells)' = SUM(fact_area[dnas])
+			formatString: #,0
+			displayFolder: 7 Location
+			lineageTag: da86369c-3470-4d35-a656-980308a20eed
+
+		measure 'Area DNA rate' = DIVIDE([Area DNAs (unsuppressed cells)], CALCULATE(SUM(fact_area[appointments]), fact_area[suppressed] = 0))
+			formatString: 0.0%
+			displayFolder: 7 Location
+			lineageTag: 90b1fe5a-be82-4026-bda3-afce3b0ccb00
+
+		measure 'Median distance (km)' = MEDIAN(fact_area[median_distance_km])
+			formatString: 0.0
+			displayFolder: 7 Location
+			lineageTag: 6f8d286d-dddc-4c1e-9b58-66d396188f43
+
+		measure 'Suppressed area cells' = SUM(fact_area[suppressed])
+			formatString: #,0
+			displayFolder: 7 Location
+			lineageTag: 440e8f33-8bf7-49b4-959c-317082716bfd
+
+		measure 'DNA rate by distance band' = [Actual DNA rate]
+			formatString: 0.0%
+			displayFolder: 7 Location
+			lineageTag: 0a311aa9-2e11-4a53-b53c-38eaac3fd071
+
+		measure 'Scenario value' = SUM(roi_scenarios[value])
+			formatString: #,0.00
+			displayFolder: 5 Value case
+			lineageTag: 5156ef53-d394-441c-86e7-99cbc8553720
+
+		column Placeholder
+			dataType: string
+			isHidden
+			lineageTag: d77024ef-450c-41a3-ad95-ea2f8bfe2915
+			summarizeBy: none
+			sourceColumn: [Placeholder]
+
+		partition _Measures = calculated
+			mode: import
+			source = ROW("Placeholder", BLANK())
+
+	relationship 299b8511-a25f-4ee8-a684-40070be64761
+		fromColumn: fact_appointment.appointment_date
+		toColumn: dim_date.calendar_date
+
+	relationship 6ce9f1cf-fa7d-4200-8521-343d7565b02e
+		fromColumn: fact_appointment.clinic_code
+		toColumn: dim_clinic.clinic_code
+
+	relationship afc1839b-fd8f-4e9b-b47e-a1268c2921d8
+		fromColumn: fact_clinic_daily.clinic_date
+		toColumn: dim_date.calendar_date
+
+	relationship 71614e60-684f-4527-b443-98189cc6dc71
+		fromColumn: fact_clinic_daily.clinic_code
+		toColumn: dim_clinic.clinic_code
+
+	relationship 879b8fca-053d-449c-a105-d88797068f66
+		fromColumn: fact_upcoming.appointment_date
+		toColumn: dim_date.calendar_date
+
+	relationship 62e2339d-f58e-4752-8398-205d572bb1e6
+		fromColumn: fact_upcoming.clinic_code
+		toColumn: dim_clinic.clinic_code
+
+	relationship 54266d11-9193-44f8-9498-959cf6256359
+		fromColumn: fact_actions.appointment_id
+		toColumn: fact_upcoming.appointment_id
+
+	relationship 0b22ed3b-f624-45b2-b0cd-7b38bc746104
+		fromColumn: fact_reminders.appointment_id
+		toColumn: fact_upcoming.appointment_id
+
+	relationship e5d3ceab-c562-48a8-aa03-58b359753ad2
+		fromColumn: fact_area.site_code
+		toColumn: dim_site.site_code

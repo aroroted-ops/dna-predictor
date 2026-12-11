@@ -1,0 +1,26 @@
+{
+  "exported_from": "sqlite:///data/dna_warehouse.db",
+  "tables": {
+    "fact_appointment": 176071,
+    "dim_clinic": 45,
+    "dim_site": 3,
+    "fact_area": 90,
+    "fact_clinic_daily": 23406,
+    "fact_upcoming": 4232,
+    "fact_actions": 291,
+    "fact_reminders": 880,
+    "fact_fairness": 21,
+    "fact_incidents": 0,
+    "model_runs": 5,
+    "roi_assumptions": 14,
+    "roi_scenarios": 384,
+    "roi_cashflow": 24,
+    "roi_sensitivity": 11,
+    "dim_date": 745
+  },
+  "held_out_period": [
+    "2026-03-17",
+    "2026-06-30"
+  ],
+  "simulated_actions": true
+}

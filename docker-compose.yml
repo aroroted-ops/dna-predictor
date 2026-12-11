@@ -1,0 +1,17 @@
+# Local run of the demonstrator.   DNA_API_KEY=$(openssl rand -hex 24) docker compose up --build
+services:
+  dna:
+    build: .
+    image: dna-predictor:local
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DNA_API_KEY: ${DNA_API_KEY:?Set DNA_API_KEY (at least 24 characters)}
+      DNA_ENABLE_DOCS: ${DNA_ENABLE_DOCS:-0}
+    read_only: true
+    tmpfs: ["/tmp"]
+    volumes: ["dna-data:/app/data"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  dna-data:

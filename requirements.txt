@@ -1,0 +1,23 @@
+# Python 3.10 or newer (tested on 3.13 and 3.15.2).  Install with:  pip install -r requirements.txt
+# The Docker image uses the pinned versions in requirements-runtime.txt instead.
+pandas>=2.1
+numpy>=1.26
+sqlalchemy>=2.0
+scikit-learn>=1.3
+lightgbm>=4.0
+matplotlib>=3.7
+joblib>=1.3
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.5
+httpx>=0.27          # API tests
+httpx2>=2.0          # API tests with newer Starlette (it prefers httpx2)
+pytest>=7.4
+# Security checks run in CI (optional locally):
+bandit>=1.7
+pip-audit>=2.7
+# Only when switching reminders to GOV.UK Notify:
+notifications-python-client>=10.0
+# Only if you point the pipeline at SQL Server or PostgreSQL:
+pyodbc>=5.0          # SQL Server (also install "ODBC Driver 18 for SQL Server")
+psycopg2-binary>=2.9 # PostgreSQL

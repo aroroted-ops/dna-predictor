@@ -1,0 +1,385 @@
+trust,policy,scenario,metric,value
+This trust,Recommended,conservative,appointments_per_year,90940.09433962264
+This trust,Recommended,conservative,dnas_per_year,6501.132075471698
+This trust,Recommended,conservative,high_band_appointments,0.0
+This trust,Recommended,conservative,dnas_in_high_band,0.0
+This trust,Recommended,conservative,medium_texts,15026.98113207547
+This trust,Recommended,conservative,share_of_dnas_in_high_band,0.0
+This trust,Recommended,conservative,dnas_averted,99.85849056603774
+This trust,Recommended,conservative,dnas_averted_by_calls,0.0
+This trust,Recommended,conservative,dnas_averted_by_texts,99.85849056603774
+This trust,Recommended,conservative,dna_rate_before,0.07148807269973495
+This trust,Recommended,conservative,dna_rate_after,0.07039000378644453
+This trust,Recommended,conservative,slots_recovered,69.90094339622641
+This trust,Recommended,conservative,clinic_hours_recovered,26.070929188652595
+This trust,Recommended,conservative,benefit_gbp,7549.301886792452
+This trust,Recommended,conservative,call_staff_cost_gbp,0.0
+This trust,Recommended,conservative,sms_cost_gbp,288.77705660377353
+This trust,Recommended,conservative,licence_gbp,30000.0
+This trust,Recommended,conservative,running_cost_gbp,30288.777056603773
+This trust,Recommended,conservative,implementation_gbp,45000.0
+This trust,Recommended,conservative,net_benefit_per_year_gbp,-22739.47516981132
+This trust,Recommended,conservative,year1_net_gbp,-67739.47516981133
+This trust,Recommended,conservative,roi_steady_state,-0.7507558039506088
+This trust,Recommended,conservative,roi_year1,-0.8997287221026751
+This trust,Recommended,conservative,benefit_cost_ratio,0.2492441960493912
+This trust,Recommended,conservative,payback_months,
+This trust,Recommended,conservative,npv_3yr_gbp,-108707.75456231115
+This trust,Recommended,conservative,staff_hours_on_calls,0.0
+This trust,Recommended,conservative,model_lift_vs_random,
+This trust,Recommended,conservative,random_targeting_benefit_gbp,0.0
+This trust,Recommended,conservative,benefit_from_targeting_gbp,0.0
+This trust,Recommended,conservative,max_affordable_licence_gbp,7260.524830188679
+This trust,Recommended,conservative,break_even_risk,0.9282465422816301
+This trust,Recommended,central,appointments_per_year,90940.09433962264
+This trust,Recommended,central,dnas_per_year,6501.132075471698
+This trust,Recommended,central,high_band_appointments,5547.311320754717
+This trust,Recommended,central,dnas_in_high_band,1029.5754716981132
+This trust,Recommended,central,medium_texts,15026.98113207547
+This trust,Recommended,central,share_of_dnas_in_high_band,0.1583686440677966
+This trust,Recommended,central,dnas_averted,350.2923938679246
+This trust,Recommended,central,dnas_averted_by_calls,150.57541273584908
+This trust,Recommended,central,dnas_averted_by_texts,199.7169811320755
+This trust,Recommended,central,dna_rate_before,0.07148807269973495
+This trust,Recommended,central,dna_rate_after,0.06763617001135934
+This trust,Recommended,central,slots_recovered,294.2456108490567
+This trust,Recommended,central,clinic_hours_recovered,109.7446774220749
+This trust,Recommended,central,benefit_gbp,35309.4733018868
+This trust,Recommended,central,call_staff_cost_gbp,11982.19245283019
+This trust,Recommended,central,sms_cost_gbp,288.77705660377353
+This trust,Recommended,central,licence_gbp,24000.0
+This trust,Recommended,central,running_cost_gbp,36270.96950943396
+This trust,Recommended,central,implementation_gbp,30000.0
+This trust,Recommended,central,net_benefit_per_year_gbp,-961.4962075471631
+This trust,Recommended,central,year1_net_gbp,-30961.496207547163
+This trust,Recommended,central,roi_steady_state,-0.0265086988451489
+This trust,Recommended,central,roi_year1,-0.46719546185512895
+This trust,Recommended,central,benefit_cost_ratio,0.973491301154851
+This trust,Recommended,central,payback_months,
+This trust,Recommended,central,npv_3yr_gbp,-32693.763332072358
+This trust,Recommended,central,staff_hours_on_calls,554.7311320754717
+This trust,Recommended,central,model_lift_vs_random,2.596223395301371
+This trust,Recommended,central,random_targeting_benefit_gbp,5846.184743286206
+This trust,Recommended,central,benefit_from_targeting_gbp,9331.816860487386
+This trust,Recommended,central,max_affordable_licence_gbp,23038.503792452837
+This trust,Recommended,central,break_even_risk,0.14652014652014653
+This trust,Recommended,optimistic,appointments_per_year,90940.09433962264
+This trust,Recommended,optimistic,dnas_per_year,6501.132075471698
+This trust,Recommended,optimistic,high_band_appointments,7926.698113207547
+This trust,Recommended,optimistic,dnas_in_high_band,1370.4716981132074
+This trust,Recommended,optimistic,medium_texts,15026.98113207547
+This trust,Recommended,optimistic,share_of_dnas_in_high_band,0.21080508474576268
+This trust,Recommended,optimistic,dnas_averted,741.5036981132075
+This trust,Recommended,optimistic,dnas_averted_by_calls,342.0697358490566
+This trust,Recommended,optimistic,dnas_averted_by_texts,399.433962264151
+This trust,Recommended,optimistic,dna_rate_before,0.07148807269973495
+This trust,Recommended,optimistic,dna_rate_after,0.06333431276031806
+This trust,Recommended,optimistic,slots_recovered,704.4285132075471
+This trust,Recommended,optimistic,clinic_hours_recovered,262.7304438825818
+This trust,Recommended,optimistic,benefit_gbp,112708.56211320753
+This trust,Recommended,optimistic,call_staff_cost_gbp,9036.435849056605
+This trust,Recommended,optimistic,sms_cost_gbp,288.77705660377353
+This trust,Recommended,optimistic,licence_gbp,18000.0
+This trust,Recommended,optimistic,running_cost_gbp,27325.21290566038
+This trust,Recommended,optimistic,implementation_gbp,20000.0
+This trust,Recommended,optimistic,net_benefit_per_year_gbp,85383.34920754714
+This trust,Recommended,optimistic,year1_net_gbp,65383.349207547144
+This trust,Recommended,optimistic,roi_steady_state,3.1247093847843397
+This trust,Recommended,optimistic,roi_year1,1.381575384306975
+This trust,Recommended,optimistic,benefit_cost_ratio,4.12470938478434
+This trust,Recommended,optimistic,payback_months,2.8108524932257644
+This trust,Recommended,optimistic,npv_3yr_gbp,219213.1486941285
+This trust,Recommended,optimistic,staff_hours_on_calls,475.60188679245283
+This trust,Recommended,optimistic,model_lift_vs_random,2.41848926504587
+This trust,Recommended,optimistic,random_targeting_benefit_gbp,21498.79290370572
+This trust,Recommended,optimistic,benefit_from_targeting_gbp,30495.806945350872
+This trust,Recommended,optimistic,max_affordable_licence_gbp,103383.34920754714
+This trust,Recommended,optimistic,break_even_risk,0.030048076923076913
+Typical trust,Recommended,conservative,appointments_per_year,737185.9110169492
+Typical trust,Recommended,conservative,dnas_per_year,52700.00000000001
+Typical trust,Recommended,conservative,high_band_appointments,0.0
+Typical trust,Recommended,conservative,dnas_in_high_band,0.0
+Typical trust,Recommended,conservative,medium_texts,121812.92372881356
+Typical trust,Recommended,conservative,share_of_dnas_in_high_band,0.0
+Typical trust,Recommended,conservative,dnas_averted,809.4809322033899
+Typical trust,Recommended,conservative,dnas_averted_by_calls,0.0
+Typical trust,Recommended,conservative,dnas_averted_by_texts,809.4809322033899
+Typical trust,Recommended,conservative,dna_rate_before,0.07148807269973495
+Typical trust,Recommended,conservative,dna_rate_after,0.07039000378644453
+Typical trust,Recommended,conservative,slots_recovered,566.6366525423729
+Typical trust,Recommended,conservative,clinic_hours_recovered,211.33826421182252
+Typical trust,Recommended,conservative,benefit_gbp,61196.75847457627
+Typical trust,Recommended,conservative,call_staff_cost_gbp,0.0
+Typical trust,Recommended,conservative,sms_cost_gbp,3364.2122033898304
+Typical trust,Recommended,conservative,licence_gbp,30000.0
+Typical trust,Recommended,conservative,running_cost_gbp,33364.212203389834
+Typical trust,Recommended,conservative,implementation_gbp,45000.0
+Typical trust,Recommended,conservative,net_benefit_per_year_gbp,27832.54627118644
+Typical trust,Recommended,conservative,year1_net_gbp,-17167.45372881356
+Typical trust,Recommended,conservative,roi_steady_state,0.8342036101892023
+Typical trust,Recommended,conservative,roi_year1,-0.21907262570644387
+Typical trust,Recommended,conservative,benefit_cost_ratio,1.8342036101892023
+Typical trust,Recommended,conservative,payback_months,19.401746241199405
+Typical trust,Recommended,conservative,npv_3yr_gbp,32976.69090634631
+Typical trust,Recommended,conservative,staff_hours_on_calls,0.0
+Typical trust,Recommended,conservative,model_lift_vs_random,
+Typical trust,Recommended,conservative,random_targeting_benefit_gbp,0.0
+Typical trust,Recommended,conservative,benefit_from_targeting_gbp,0.0
+Typical trust,Recommended,conservative,max_affordable_licence_gbp,57832.54627118644
+Typical trust,Recommended,conservative,break_even_risk,0.9282465422816301
+Typical trust,Recommended,central,appointments_per_year,737185.9110169492
+Typical trust,Recommended,central,dnas_per_year,52700.00000000001
+Typical trust,Recommended,central,high_band_appointments,44968.06144067797
+Typical trust,Recommended,central,dnas_in_high_band,8346.027542372882
+Typical trust,Recommended,central,medium_texts,121812.92372881356
+Typical trust,Recommended,central,share_of_dnas_in_high_band,0.1583686440677966
+Typical trust,Recommended,central,dnas_averted,2839.5683924788136
+Typical trust,Recommended,central,dnas_averted_by_calls,1220.606528072034
+Typical trust,Recommended,central,dnas_averted_by_texts,1618.9618644067798
+Typical trust,Recommended,central,dna_rate_before,0.07148807269973495
+Typical trust,Recommended,central,dna_rate_after,0.06763617001135934
+Typical trust,Recommended,central,slots_recovered,2385.2374496822035
+Typical trust,Recommended,central,clinic_hours_recovered,889.6211356733148
+Typical trust,Recommended,central,benefit_gbp,286228.49396186444
+Typical trust,Recommended,central,call_staff_cost_gbp,97131.01271186443
+Typical trust,Recommended,central,sms_cost_gbp,3364.2122033898304
+Typical trust,Recommended,central,licence_gbp,24000.0
+Typical trust,Recommended,central,running_cost_gbp,124495.22491525426
+Typical trust,Recommended,central,implementation_gbp,30000.0
+Typical trust,Recommended,central,net_benefit_per_year_gbp,161733.26904661016
+Typical trust,Recommended,central,year1_net_gbp,131733.26904661016
+Typical trust,Recommended,central,roi_steady_state,1.2991122282537695
+Typical trust,Recommended,central,roi_year1,0.8526688712798095
+Typical trust,Recommended,central,benefit_cost_ratio,2.2991122282537697
+Typical trust,Recommended,central,payback_months,2.225887117240245
+Typical trust,Recommended,central,npv_3yr_gbp,423117.9076050404
+Typical trust,Recommended,central,staff_hours_on_calls,4496.8061440677975
+Typical trust,Recommended,central,model_lift_vs_random,2.596223395301371
+Typical trust,Recommended,central,random_targeting_benefit_gbp,47390.81322983719
+Typical trust,Recommended,central,benefit_from_targeting_gbp,75646.32479982387
+Typical trust,Recommended,central,max_affordable_licence_gbp,185733.2690466102
+Typical trust,Recommended,central,break_even_risk,0.14652014652014653
+Typical trust,Recommended,optimistic,appointments_per_year,737185.9110169492
+Typical trust,Recommended,optimistic,dnas_per_year,52700.00000000001
+Typical trust,Recommended,optimistic,high_band_appointments,64256.038135593226
+Typical trust,Recommended,optimistic,dnas_in_high_band,11109.427966101695
+Typical trust,Recommended,optimistic,medium_texts,121812.92372881356
+Typical trust,Recommended,optimistic,share_of_dnas_in_high_band,0.21080508474576268
+Typical trust,Recommended,optimistic,dnas_averted,6010.836949152543
+Typical trust,Recommended,optimistic,dnas_averted_by_calls,2772.9132203389836
+Typical trust,Recommended,optimistic,dnas_averted_by_texts,3237.9237288135596
+Typical trust,Recommended,optimistic,dna_rate_before,0.07148807269973495
+Typical trust,Recommended,optimistic,dna_rate_after,0.06333431276031806
+Typical trust,Recommended,optimistic,slots_recovered,5710.2951016949155
+Typical trust,Recommended,optimistic,clinic_hours_recovered,2129.766667078127
+Typical trust,Recommended,optimistic,benefit_gbp,913647.2162711865
+Typical trust,Recommended,optimistic,call_staff_cost_gbp,73251.88347457627
+Typical trust,Recommended,optimistic,sms_cost_gbp,3364.2122033898304
+Typical trust,Recommended,optimistic,licence_gbp,18000.0
+Typical trust,Recommended,optimistic,running_cost_gbp,94616.0956779661
+Typical trust,Recommended,optimistic,implementation_gbp,20000.0
+Typical trust,Recommended,optimistic,net_benefit_per_year_gbp,819031.1205932203
+Typical trust,Recommended,optimistic,year1_net_gbp,799031.1205932203
+Typical trust,Recommended,optimistic,roi_steady_state,8.656361422699813
+Typical trust,Recommended,optimistic,roi_year1,6.971369211862159
+Typical trust,Recommended,optimistic,benefit_cost_ratio,9.656361422699813
+Typical trust,Recommended,optimistic,payback_months,0.29302915843560273
+Typical trust,Recommended,optimistic,npv_3yr_gbp,2274627.8759731157
+Typical trust,Recommended,optimistic,staff_hours_on_calls,3855.3622881355936
+Typical trust,Recommended,optimistic,model_lift_vs_random,2.4184892650458703
+Typical trust,Recommended,optimistic,random_targeting_benefit_gbp,174275.24512230218
+Typical trust,Recommended,optimistic,benefit_from_targeting_gbp,247207.56436922328
+Typical trust,Recommended,optimistic,max_affordable_licence_gbp,837031.1205932203
+Typical trust,Recommended,optimistic,break_even_risk,0.030048076923076913
+This trust,Phone High band,conservative,appointments_per_year,90940.09433962264
+This trust,Phone High band,conservative,dnas_per_year,6501.132075471698
+This trust,Phone High band,conservative,high_band_appointments,7926.698113207547
+This trust,Phone High band,conservative,dnas_in_high_band,1370.4716981132074
+This trust,Phone High band,conservative,medium_texts,9286.83962264151
+This trust,Phone High band,conservative,share_of_dnas_in_high_band,0.21080508474576268
+This trust,Phone High band,conservative,dnas_averted,153.05896226415092
+This trust,Phone High band,conservative,dnas_averted_by_calls,102.78537735849055
+This trust,Phone High band,conservative,dnas_averted_by_texts,50.27358490566038
+This trust,Phone High band,conservative,dna_rate_before,0.07148807269973495
+This trust,Phone High band,conservative,dna_rate_after,0.06980499810677773
+This trust,Phone High band,conservative,slots_recovered,107.14127358490563
+This trust,Phone High band,conservative,clinic_hours_recovered,39.96044146329681
+This trust,Phone High band,conservative,benefit_gbp,11571.25754716981
+This trust,Phone High band,conservative,call_staff_cost_gbp,39633.49056603774
+This trust,Phone High band,conservative,sms_cost_gbp,123.46098113207547
+This trust,Phone High band,conservative,licence_gbp,30000.0
+This trust,Phone High band,conservative,running_cost_gbp,69756.95154716983
+This trust,Phone High band,conservative,implementation_gbp,45000.0
+This trust,Phone High band,conservative,net_benefit_per_year_gbp,-58185.69400000002
+This trust,Phone High band,conservative,year1_net_gbp,-103185.69400000002
+This trust,Phone High band,conservative,roi_steady_state,-0.8341203666369323
+This trust,Phone High band,conservative,roi_year1,-0.8991672627133743
+This trust,Phone High band,conservative,benefit_cost_ratio,0.1658796333630677
+This trust,Phone High band,conservative,payback_months,
+This trust,Phone High band,conservative,npv_3yr_gbp,-208015.19207052566
+This trust,Phone High band,conservative,staff_hours_on_calls,1585.3396226415095
+This trust,Phone High band,conservative,model_lift_vs_random,2.41848926504587
+This trust,Phone High band,conservative,random_targeting_benefit_gbp,3212.9869834896726
+This trust,Phone High band,conservative,benefit_from_targeting_gbp,4557.587544812212
+This trust,Phone High band,conservative,max_affordable_licence_gbp,-28185.69400000001
+This trust,Phone High band,conservative,break_even_risk,0.9282465422816301
+This trust,Phone High band,central,appointments_per_year,90940.09433962264
+This trust,Phone High band,central,dnas_per_year,6501.132075471698
+This trust,Phone High band,central,high_band_appointments,7926.698113207547
+This trust,Phone High band,central,dnas_in_high_band,1370.4716981132074
+This trust,Phone High band,central,medium_texts,9286.83962264151
+This trust,Phone High band,central,share_of_dnas_in_high_band,0.21080508474576268
+This trust,Phone High band,central,dnas_averted,323.248820754717
+This trust,Phone High band,central,dnas_averted_by_calls,222.7016509433962
+This trust,Phone High band,central,dnas_averted_by_texts,100.54716981132076
+This trust,Phone High band,central,dna_rate_before,0.07148807269973495
+This trust,Phone High band,central,dna_rate_after,0.0679335478985233
+This trust,Phone High band,central,slots_recovered,271.52900943396224
+This trust,Phone High band,central,clinic_hours_recovered,101.27207493454189
+This trust,Phone High band,central,benefit_gbp,32583.48113207547
+This trust,Phone High band,central,call_staff_cost_gbp,17121.667924528305
+This trust,Phone High band,central,sms_cost_gbp,123.46098113207547
+This trust,Phone High band,central,licence_gbp,24000.0
+This trust,Phone High band,central,running_cost_gbp,41245.128905660385
+This trust,Phone High band,central,implementation_gbp,30000.0
+This trust,Phone High band,central,net_benefit_per_year_gbp,-8661.647773584915
+This trust,Phone High band,central,year1_net_gbp,-38661.64777358492
+This trust,Phone High band,central,roi_steady_state,-0.2100041387528846
+This trust,Phone High band,central,roi_year1,-0.5426567172722635
+This trust,Phone High band,central,benefit_cost_ratio,0.7899958612471154
+This trust,Phone High band,central,payback_months,
+This trust,Phone High band,central,npv_3yr_gbp,-54266.7927181239
+This trust,Phone High band,central,staff_hours_on_calls,792.6698113207548
+This trust,Phone High band,central,model_lift_vs_random,2.41848926504587
+This trust,Phone High band,central,random_targeting_benefit_gbp,9281.962396747946
+This trust,Phone High band,central,benefit_from_targeting_gbp,13166.364018346394
+This trust,Phone High band,central,max_affordable_licence_gbp,15338.35222641509
+This trust,Phone High band,central,break_even_risk,0.14652014652014653
+This trust,Phone High band,optimistic,appointments_per_year,90940.09433962264
+This trust,Phone High band,optimistic,dnas_per_year,6501.132075471698
+This trust,Phone High band,optimistic,high_band_appointments,7926.698113207547
+This trust,Phone High band,optimistic,dnas_in_high_band,1370.4716981132074
+This trust,Phone High band,optimistic,medium_texts,9286.83962264151
+This trust,Phone High band,optimistic,share_of_dnas_in_high_band,0.21080508474576268
+This trust,Phone High band,optimistic,dnas_averted,628.6815094339623
+This trust,Phone High band,optimistic,dnas_averted_by_calls,427.5871698113208
+This trust,Phone High band,optimistic,dnas_averted_by_texts,201.0943396226415
+This trust,Phone High band,optimistic,dna_rate_before,0.07148807269973495
+This trust,Phone High band,optimistic,dna_rate_after,0.06457493373722074
+This trust,Phone High band,optimistic,slots_recovered,597.2474339622642
+This trust,Phone High band,optimistic,clinic_hours_recovered,222.75515611675195
+This trust,Phone High band,optimistic,benefit_gbp,95559.58943396226
+This trust,Phone High band,optimistic,call_staff_cost_gbp,9036.435849056605
+This trust,Phone High band,optimistic,sms_cost_gbp,123.46098113207547
+This trust,Phone High band,optimistic,licence_gbp,18000.0
+This trust,Phone High band,optimistic,running_cost_gbp,27159.896830188678
+This trust,Phone High band,optimistic,implementation_gbp,20000.0
+This trust,Phone High band,optimistic,net_benefit_per_year_gbp,68399.69260377358
+This trust,Phone High band,optimistic,year1_net_gbp,48399.69260377358
+This trust,Phone High band,optimistic,roi_steady_state,2.5184076740581056
+This trust,Phone High band,optimistic,roi_year1,1.0262891960525085
+This trust,Phone High band,optimistic,benefit_cost_ratio,3.5184076740581056
+This trust,Phone High band,optimistic,payback_months,3.508787698656402
+This trust,Phone High band,optimistic,npv_3yr_gbp,171631.10828185812
+This trust,Phone High band,optimistic,staff_hours_on_calls,475.60188679245283
+This trust,Phone High band,optimistic,model_lift_vs_random,2.41848926504587
+This trust,Phone High band,optimistic,random_targeting_benefit_gbp,26873.491129632148
+This trust,Phone High band,optimistic,benefit_from_targeting_gbp,38119.7586816886
+This trust,Phone High band,optimistic,max_affordable_licence_gbp,86399.69260377358
+This trust,Phone High band,optimistic,break_even_risk,0.030048076923076913
+Typical trust,Phone High band,conservative,appointments_per_year,737185.9110169492
+Typical trust,Phone High band,conservative,dnas_per_year,52700.00000000001
+Typical trust,Phone High band,conservative,high_band_appointments,64256.038135593226
+Typical trust,Phone High band,conservative,dnas_in_high_band,11109.427966101695
+Typical trust,Phone High band,conservative,medium_texts,75281.72669491527
+Typical trust,Phone High band,conservative,share_of_dnas_in_high_band,0.21080508474576268
+Typical trust,Phone High band,conservative,dnas_averted,1240.7388771186443
+Typical trust,Phone High band,conservative,dnas_averted_by_calls,833.2070974576271
+Typical trust,Phone High band,conservative,dnas_averted_by_texts,407.531779661017
+Typical trust,Phone High band,conservative,dna_rate_before,0.07148807269973495
+Typical trust,Phone High band,conservative,dna_rate_after,0.06980499810677773
+Typical trust,Phone High band,conservative,slots_recovered,868.517213983051
+Typical trust,Phone High band,conservative,clinic_hours_recovered,323.930546352259
+Typical trust,Phone High band,conservative,benefit_gbp,93799.8591101695
+Typical trust,Phone High band,conservative,call_staff_cost_gbp,321280.1906779661
+Typical trust,Phone High band,conservative,sms_cost_gbp,2024.1137288135596
+Typical trust,Phone High band,conservative,licence_gbp,30000.0
+Typical trust,Phone High band,conservative,running_cost_gbp,353304.30440677964
+Typical trust,Phone High band,conservative,implementation_gbp,45000.0
+Typical trust,Phone High band,conservative,net_benefit_per_year_gbp,-259504.44529661012
+Typical trust,Phone High band,conservative,year1_net_gbp,-304504.4452966101
+Typical trust,Phone High band,conservative,roi_steady_state,-0.7345068884239454
+Typical trust,Phone High band,conservative,roi_year1,-0.7645020200073617
+Typical trust,Phone High band,conservative,benefit_cost_ratio,0.2654931115760546
+Typical trust,Phone High band,conservative,payback_months,
+Typical trust,Phone High band,conservative,npv_3yr_gbp,-772037.2506544668
+Typical trust,Phone High band,conservative,staff_hours_on_calls,12851.207627118645
+Typical trust,Phone High band,conservative,model_lift_vs_random,2.4184892650458703
+Typical trust,Phone High band,conservative,random_targeting_benefit_gbp,26045.37364634608
+Typical trust,Phone High band,conservative,benefit_from_targeting_gbp,36945.082921450536
+Typical trust,Phone High band,conservative,max_affordable_licence_gbp,-229504.44529661015
+Typical trust,Phone High band,conservative,break_even_risk,0.9282465422816301
+Typical trust,Phone High band,central,appointments_per_year,737185.9110169492
+Typical trust,Phone High band,central,dnas_per_year,52700.00000000001
+Typical trust,Phone High band,central,high_band_appointments,64256.038135593226
+Typical trust,Phone High band,central,dnas_in_high_band,11109.427966101695
+Typical trust,Phone High band,central,medium_texts,75281.72669491527
+Typical trust,Phone High band,central,share_of_dnas_in_high_band,0.21080508474576268
+Typical trust,Phone High band,central,dnas_averted,2620.3456038135596
+Typical trust,Phone High band,central,dnas_averted_by_calls,1805.2820444915255
+Typical trust,Phone High band,central,dnas_averted_by_texts,815.063559322034
+Typical trust,Phone High band,central,dna_rate_before,0.07148807269973495
+Typical trust,Phone High band,central,dna_rate_after,0.0679335478985233
+Typical trust,Phone High band,central,slots_recovered,2201.09030720339
+Typical trust,Phone High band,central,clinic_hours_recovered,820.9398435676485
+Typical trust,Phone High band,central,benefit_gbp,264130.83686440677
+Typical trust,Phone High band,central,call_staff_cost_gbp,138793.04237288138
+Typical trust,Phone High band,central,sms_cost_gbp,2024.1137288135596
+Typical trust,Phone High band,central,licence_gbp,24000.0
+Typical trust,Phone High band,central,running_cost_gbp,164817.15610169494
+Typical trust,Phone High band,central,implementation_gbp,30000.0
+Typical trust,Phone High band,central,net_benefit_per_year_gbp,99313.68076271183
+Typical trust,Phone High band,central,year1_net_gbp,69313.68076271183
+Typical trust,Phone High band,central,roi_steady_state,0.6025688290691876
+Typical trust,Phone High band,central,roi_year1,0.35578838203823254
+Typical trust,Phone High band,central,benefit_cost_ratio,1.6025688290691875
+Typical trust,Phone High band,central,payback_months,3.624878236666515
+Typical trust,Phone High band,central,npv_3yr_gbp,248240.88073546626
+Typical trust,Phone High band,central,staff_hours_on_calls,6425.603813559323
+Typical trust,Phone High band,central,model_lift_vs_random,2.4184892650458703
+Typical trust,Phone High band,central,random_targeting_benefit_gbp,75242.19053388869
+Typical trust,Phone High band,central,benefit_from_targeting_gbp,106730.23955085706
+Typical trust,Phone High band,central,max_affordable_licence_gbp,123313.68076271183
+Typical trust,Phone High band,central,break_even_risk,0.14652014652014653
+Typical trust,Phone High band,optimistic,appointments_per_year,737185.9110169492
+Typical trust,Phone High band,optimistic,dnas_per_year,52700.00000000001
+Typical trust,Phone High band,optimistic,high_band_appointments,64256.038135593226
+Typical trust,Phone High band,optimistic,dnas_in_high_band,11109.427966101695
+Typical trust,Phone High band,optimistic,medium_texts,75281.72669491527
+Typical trust,Phone High band,optimistic,share_of_dnas_in_high_band,0.21080508474576268
+Typical trust,Phone High band,optimistic,dnas_averted,5096.268644067797
+Typical trust,Phone High band,optimistic,dnas_averted_by_calls,3466.1415254237295
+Typical trust,Phone High band,optimistic,dnas_averted_by_texts,1630.127118644068
+Typical trust,Phone High band,optimistic,dna_rate_before,0.07148807269973495
+Typical trust,Phone High band,optimistic,dna_rate_after,0.06457493373722074
+Typical trust,Phone High band,optimistic,slots_recovered,4841.455211864407
+Typical trust,Phone High band,optimistic,clinic_hours_recovered,1805.7157724335382
+Typical trust,Phone High band,optimistic,benefit_gbp,774632.8338983051
+Typical trust,Phone High band,optimistic,call_staff_cost_gbp,73251.88347457627
+Typical trust,Phone High band,optimistic,sms_cost_gbp,2024.1137288135596
+Typical trust,Phone High band,optimistic,licence_gbp,18000.0
+Typical trust,Phone High band,optimistic,running_cost_gbp,93275.99720338984
+Typical trust,Phone High band,optimistic,implementation_gbp,20000.0
+Typical trust,Phone High band,optimistic,net_benefit_per_year_gbp,681356.8366949152
+Typical trust,Phone High band,optimistic,year1_net_gbp,661356.8366949152
+Typical trust,Phone High band,optimistic,roi_steady_state,7.304739237568326
+Typical trust,Phone High band,optimistic,roi_year1,5.83845521578091
+Typical trust,Phone High band,optimistic,benefit_cost_ratio,8.304739237568327
+Typical trust,Phone High band,optimistic,payback_months,0.3522383383781361
+Typical trust,Phone High band,optimistic,npv_3yr_gbp,1888914.5108828186
+Typical trust,Phone High band,optimistic,staff_hours_on_calls,3855.3622881355936
+Typical trust,Phone High band,optimistic,model_lift_vs_random,2.4184892650458703
+Typical trust,Phone High band,optimistic,random_targeting_benefit_gbp,217844.05640287776
+Typical trust,Phone High band,optimistic,benefit_from_targeting_gbp,309009.45546152897
+Typical trust,Phone High band,optimistic,max_affordable_licence_gbp,699356.8366949152
+Typical trust,Phone High band,optimistic,break_even_risk,0.030048076923076913

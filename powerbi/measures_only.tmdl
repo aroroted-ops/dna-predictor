@@ -1,0 +1,570 @@
+createOrReplace
+
+	table 'Value per slot'
+		lineageTag: bb39a1be-1eb0-4c29-9fad-6e18f8f654f6
+
+		measure 'Value per slot Value' = SELECTEDVALUE('Value per slot'[Value per slot], 120)
+			formatString: £#,0
+			lineageTag: c2e40cd5-e077-4aed-9771-4e596f90cc20
+
+		column 'Value per slot'
+			dataType: double
+			formatString: £#,0
+			lineageTag: cbd64e28-6e56-4db4-8c6b-486aeb2b61db
+			summarizeBy: none
+			sourceColumn: [Value per slot]
+
+		partition 'Value per slot' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(60, 200, 5), "Value per slot", [Value])
+
+	table 'Call effect'
+		lineageTag: dbbcd9f5-e0e1-4080-9a35-08feeb51b9a0
+
+		measure 'Call effect Value' = SELECTEDVALUE('Call effect'[Call effect], 0.25)
+			formatString: 0%
+			lineageTag: eaaf7d96-c4d5-47b6-acae-2dbac0d9b364
+
+		column 'Call effect'
+			dataType: double
+			formatString: 0%
+			lineageTag: 745d22e2-f5db-4b9e-a7ff-05242c19e86f
+			summarizeBy: none
+			sourceColumn: [Call effect]
+
+		partition 'Call effect' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 0.5, 0.01), "Call effect", [Value])
+
+	table 'Reach rate'
+		lineageTag: d9378067-b0ec-4801-85a4-317ce1c5be9a
+
+		measure 'Reach rate Value' = SELECTEDVALUE('Reach rate'[Reach rate], 0.65)
+			formatString: 0%
+			lineageTag: ec32876c-79dd-4b6c-b279-256eb47f98dd
+
+		column 'Reach rate'
+			dataType: double
+			formatString: 0%
+			lineageTag: 6bed398a-a456-4949-85cb-3ee21e769418
+			summarizeBy: none
+			sourceColumn: [Reach rate]
+
+		partition 'Reach rate' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0.3, 1, 0.05), "Reach rate", [Value])
+
+	table 'Extra text effect'
+		lineageTag: e514779e-9235-4c84-9585-45a3f154c840
+
+		measure 'Extra text effect Value' = SELECTEDVALUE('Extra text effect'[Extra text effect], 0.1)
+			formatString: 0%
+			lineageTag: 1cd304d7-cb98-46c9-ac50-3586efd154aa
+
+		column 'Extra text effect'
+			dataType: double
+			formatString: 0%
+			lineageTag: 24f23c1f-4323-4439-a276-a85555e3930f
+			summarizeBy: none
+			sourceColumn: [Extra text effect]
+
+		partition 'Extra text effect' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 0.3, 0.01), "Extra text effect", [Value])
+
+	table 'Slot refill rate'
+		lineageTag: 4cadb242-4391-4b6e-8639-da6e67419858
+
+		measure 'Slot refill rate Value' = SELECTEDVALUE('Slot refill rate'[Slot refill rate], 0.6)
+			formatString: 0%
+			lineageTag: b710c91a-1386-4412-a385-1c5d8e2f6cad
+
+		column 'Slot refill rate'
+			dataType: double
+			formatString: 0%
+			lineageTag: 9ed7f7de-8f3a-470b-a492-39b158fd742f
+			summarizeBy: none
+			sourceColumn: [Slot refill rate]
+
+		partition 'Slot refill rate' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 1, 0.05), "Slot refill rate", [Value])
+
+	table 'Attend share'
+		lineageTag: f13d6ed5-a2e2-4dbb-869c-cfbe61a22fbb
+
+		measure 'Attend share Value' = SELECTEDVALUE('Attend share'[Attend share], 0.6)
+			formatString: 0%
+			lineageTag: 786f5d72-ac0f-47c0-ba58-44230cc0e1e4
+
+		column 'Attend share'
+			dataType: double
+			formatString: 0%
+			lineageTag: 41b8f275-e5dc-44eb-a521-7c07e3e1ee47
+			summarizeBy: none
+			sourceColumn: [Attend share]
+
+		partition 'Attend share' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 1, 0.05), "Attend share", [Value])
+
+	table 'Minutes per call attempt'
+		lineageTag: 360ab6d5-bc16-481c-bfdb-5c9539d076db
+
+		measure 'Minutes per call attempt Value' = SELECTEDVALUE('Minutes per call attempt'[Minutes per call attempt], 4)
+			formatString: 0.0
+			lineageTag: 724e7c1d-c41a-4e3f-9956-d5026fcd0aa2
+
+		column 'Minutes per call attempt'
+			dataType: double
+			formatString: 0.0
+			lineageTag: 27dcdcf0-45bd-4e53-909d-166039678267
+			summarizeBy: none
+			sourceColumn: [Minutes per call attempt]
+
+		partition 'Minutes per call attempt' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(2, 10, 0.5), "Minutes per call attempt", [Value])
+
+	table 'Call attempts'
+		lineageTag: bc9adf47-c71f-4978-8476-bd9bbb156cf9
+
+		measure 'Call attempts Value' = SELECTEDVALUE('Call attempts'[Call attempts], 1.5)
+			formatString: 0.0
+			lineageTag: fed2b23b-5149-4ba1-9968-0cbef18c06bd
+
+		column 'Call attempts'
+			dataType: double
+			formatString: 0.0
+			lineageTag: e38e50cc-61fd-4ab0-afd1-bb8310b1ec3f
+			summarizeBy: none
+			sourceColumn: [Call attempts]
+
+		partition 'Call attempts' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(1, 3, 0.1), "Call attempts", [Value])
+
+	table 'Staff cost per hour'
+		lineageTag: 5cbce134-9d60-4be5-8efb-3ab0465fca58
+
+		measure 'Staff cost per hour Value' = SELECTEDVALUE('Staff cost per hour'[Staff cost per hour], 21.6)
+			formatString: £#,0.00
+			lineageTag: 1d452d0e-11f0-47e1-868e-e2da39add026
+
+		column 'Staff cost per hour'
+			dataType: double
+			formatString: £#,0.00
+			lineageTag: b870f7b6-5d8a-4873-9a82-b281afdcac59
+			summarizeBy: none
+			sourceColumn: [Staff cost per hour]
+
+		partition 'Staff cost per hour' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(15, 35, 0.5), "Staff cost per hour", [Value])
+
+	table 'Annual licence'
+		lineageTag: 10fff162-21b8-43dd-8565-23b81c1ed6d0
+
+		measure 'Annual licence Value' = SELECTEDVALUE('Annual licence'[Annual licence], 24000)
+			formatString: £#,0
+			lineageTag: 9250dc0c-b1f8-41be-b726-f13252de0def
+
+		column 'Annual licence'
+			dataType: double
+			formatString: £#,0
+			lineageTag: ce38e6c8-4309-4017-a35a-f8c4ba61ac36
+			summarizeBy: none
+			sourceColumn: [Annual licence]
+
+		partition 'Annual licence' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 100000, 1000), "Annual licence", [Value])
+
+	table 'Implementation cost'
+		lineageTag: 1c692110-26f2-491b-9327-9ccf516406c0
+
+		measure 'Implementation cost Value' = SELECTEDVALUE('Implementation cost'[Implementation cost], 30000)
+			formatString: £#,0
+			lineageTag: 5c3c7fa1-0cb0-404a-8551-ae06040bb444
+
+		column 'Implementation cost'
+			dataType: double
+			formatString: £#,0
+			lineageTag: d73ab425-fcf6-40ba-9ad1-d8606ce6c400
+			summarizeBy: none
+			sourceColumn: [Implementation cost]
+
+		partition 'Implementation cost' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 100000, 5000), "Implementation cost", [Value])
+
+	table 'Scale to DNAs per year'
+		lineageTag: 5a4f3f08-56f9-4aa9-8cf4-0a80d4735ea0
+
+		measure 'Scale to DNAs per year Value' = SELECTEDVALUE('Scale to DNAs per year'[Scale to DNAs per year], 0)
+			formatString: #,0
+			lineageTag: e9fddba8-ee3e-41dd-9a5e-212536a28818
+
+		column 'Scale to DNAs per year'
+			dataType: double
+			formatString: #,0
+			lineageTag: c52bbde3-8088-4770-ad8a-6f056aa82718
+			summarizeBy: none
+			sourceColumn: [Scale to DNAs per year]
+
+		partition 'Scale to DNAs per year' = calculated
+			mode: import
+			source = SELECTCOLUMNS(GENERATESERIES(0, 100000, 2500), "Scale to DNAs per year", [Value])
+
+	table _Measures
+		lineageTag: 5f0906be-fa72-4c01-a547-3d270432fc26
+
+		measure Appointments = COUNTROWS(fact_appointment)
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: 318e813e-b791-4a6f-b9cc-9ee0a0bd43ba
+
+		measure 'Actual DNAs' = SUM(fact_appointment[actual_dna])
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: eb6ea2da-4443-4d72-8cbb-b8c5655a76a4
+
+		measure 'Predicted DNAs' = SUM(fact_appointment[risk_score])
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: 91d8fd24-8738-4d41-a040-2639780f1039
+
+		measure 'Actual DNA rate' = DIVIDE([Actual DNAs], [Appointments])
+			formatString: 0.0%
+			displayFolder: 1 Model
+			lineageTag: 89c6ebe5-6f92-425f-be30-1028e63f29f8
+
+		measure 'Predicted DNA rate' = DIVIDE([Predicted DNAs], [Appointments])
+			formatString: 0.0%
+			displayFolder: 1 Model
+			lineageTag: dd5d4f85-c2d4-47c5-9256-f9b8b164c86c
+
+		measure 'Calibration gap (pts)' = ([Predicted DNA rate] - [Actual DNA rate]) * 100
+			formatString: +0.0;-0.0;0.0
+			displayFolder: 1 Model
+			lineageTag: ffcf4435-52de-4abc-992e-f09da0d9817f
+
+		measure 'High-risk appointments' = CALCULATE([Appointments], fact_appointment[risk_band] = "High")
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: de589ae2-9d29-4530-86e2-1ca0b18b41a1
+
+		measure 'DNAs in High band' = CALCULATE([Actual DNAs], fact_appointment[risk_band] = "High")
+			formatString: #,0
+			displayFolder: 1 Model
+			lineageTag: 302d03e9-0e58-4e9c-9815-80e5b0bc2b33
+
+		measure 'Share of DNAs flagged High' = DIVIDE([DNAs in High band], [Actual DNAs])
+			formatString: 0%
+			displayFolder: 1 Model
+			lineageTag: d083fa61-805f-4624-8c05-4aeaa6f0690c
+
+		measure 'High band precision' = DIVIDE([DNAs in High band], [High-risk appointments])
+			formatString: 0%
+			displayFolder: 1 Model
+			lineageTag: 2082b8fd-fa4c-412f-8b37-672496347b75
+
+		measure 'Lift vs random' = DIVIDE([High band precision], [Actual DNA rate])
+			formatString: 0.0x
+			displayFolder: 1 Model
+			lineageTag: 14d70262-7d5c-4416-a656-8daf01bd3d06
+
+		measure 'Days in period' = DATEDIFF(MIN(fact_appointment[appointment_date]), MAX(fact_appointment[appointment_date]), DAY) + 1
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: b6ecf7ee-6445-4089-b404-21732ebcb0a6
+
+		measure Annualise = DIVIDE(365, [Days in period])
+			formatString: 0.00
+			displayFolder: 2 Value
+			lineageTag: f923a23f-05d9-40aa-9992-ddae79c05f8e
+
+		measure 'Scale factor' =
+				VAR target = [Scale to DNAs per year Value]
+				VAR own = [Actual DNAs] * [Annualise]
+				RETURN IF(target > 0, DIVIDE(target, own), 1)
+			formatString: 0.00
+			displayFolder: 2 Value
+			lineageTag: fa8573ef-e59f-4ae6-b12b-3ea7e035e800
+
+		measure 'Recovery share' = [Attend share Value] + (1 - [Attend share Value]) * [Slot refill rate Value]
+			formatString: 0%
+			displayFolder: 2 Value
+			lineageTag: 51168909-83f5-43f4-b12c-a369781ea32d
+
+		measure 'Cost per call' = [Call attempts Value] * [Minutes per call attempt Value] / 60 * [Staff cost per hour Value]
+			formatString: £#,0.00
+			displayFolder: 2 Value
+			lineageTag: 825a8966-a655-41eb-a37a-cb521d95bae5
+
+		measure 'Call effect on top of text' = [Reach rate Value] * [Call effect Value] * (1 - [Extra text effect Value])
+			formatString: 0.0%
+			displayFolder: 2 Value
+			lineageTag: c145aa57-8697-4695-99d7-9aa59b5d305d
+
+		measure 'Break-even risk for a call' = DIVIDE([Cost per call], [Call effect on top of text] * [Recovery share] * [Value per slot Value])
+			formatString: 0.0%
+			displayFolder: 2 Value
+			lineageTag: 467d8763-3c50-4387-a08d-baff49a2cc3b
+
+		measure 'Appointments phoned' =
+				VAR be = [Break-even risk for a call]
+				RETURN CALCULATE(COUNTROWS(fact_appointment), fact_appointment[risk_band] = "High", fact_appointment[risk_score] >= be)
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 4764aacc-66f6-4362-80e5-f9949c307a66
+
+		measure 'DNAs among phoned' =
+				VAR be = [Break-even risk for a call]
+				RETURN CALCULATE(SUM(fact_appointment[actual_dna]), fact_appointment[risk_band] = "High", fact_appointment[risk_score] >= be)
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 14366187-7a86-4d48-8c6a-3db7a6b6c796
+
+		measure 'Appointments texted' = CALCULATE(COUNTROWS(fact_appointment), fact_appointment[risk_band] IN {"High", "Medium"}, fact_appointment[has_mobile] = 1)
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 7d349aec-b1d4-4348-b9f5-5fbdbc029f62
+
+		measure 'DNAs among texted' = CALCULATE(SUM(fact_appointment[actual_dna]), fact_appointment[risk_band] IN {"High", "Medium"}, fact_appointment[has_mobile] = 1)
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 15bd1ea6-b2ce-4e03-a4a0-cf5d963c4b9e
+
+		measure 'DNAs averted (period)' = [DNAs among phoned] * [Call effect on top of text] + [DNAs among texted] * [Extra text effect Value]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: daa2b9b0-8c19-489e-9cd5-b3bc361bec3c
+
+		measure 'DNA rate after' = [Actual DNA rate] * (1 - DIVIDE([DNAs averted (period)], [Actual DNAs]))
+			formatString: 0.00%
+			displayFolder: 2 Value
+			lineageTag: 42573a82-c256-4c2a-956d-d3a373d35261
+
+		measure 'Annual DNAs' = [Actual DNAs] * [Annualise] * [Scale factor]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: dd319221-4e67-422c-8b92-c9971d571bab
+
+		measure 'Annual DNAs averted' = [DNAs averted (period)] * [Annualise] * [Scale factor]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: d3e55b64-e4b3-4980-bc91-27201c7e6203
+
+		measure 'Annual slots recovered' = [Annual DNAs averted] * [Recovery share]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: b0b9b9ee-056f-4a14-ae28-e1430d1b1ad1
+
+		measure 'Average DNA slot minutes' = CALCULATE(AVERAGE(fact_appointment[slot_minutes]), fact_appointment[actual_dna] = 1)
+			formatString: 0.0
+			displayFolder: 2 Value
+			lineageTag: 618bae3b-2379-4b2e-8e3b-c2b2a211d9f3
+
+		measure 'Annual clinic hours recovered' = [Annual slots recovered] * [Average DNA slot minutes] / 60
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 8c77d73f-50b0-46e2-8122-a9725295eb32
+
+		measure 'Annual value recovered' = [Annual slots recovered] * [Value per slot Value]
+			formatString: £#,0
+			displayFolder: 2 Value
+			lineageTag: c497179e-6932-44f7-9bef-5acdd5ccb416
+
+		measure 'Annual calls' = [Appointments phoned] * [Annualise] * [Scale factor]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 6eb0c300-83f9-4be2-b0b1-f2fa483e09c9
+
+		measure 'Annual staff hours on calls' = [Annual calls] * [Call attempts Value] * [Minutes per call attempt Value] / 60
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 7536bc18-16df-4b6e-b5af-e42193bb47f5
+
+		measure 'Annual call cost' = [Annual calls] * [Cost per call]
+			formatString: £#,0
+			displayFolder: 2 Value
+			lineageTag: b51ee2a5-32b0-423a-8e57-08c34636d568
+
+		measure 'Annual texts' = [Appointments texted] * [Annualise] * [Scale factor]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: 115797fb-a1fe-468b-9764-5a3e5dc91d34
+
+		measure 'Annual text cost' = MAX(0, [Annual texts] - 5000) * 0.0288
+			formatString: £#,0
+			displayFolder: 2 Value
+			lineageTag: f1d2372a-db63-4d1d-be44-47b8fc876b27
+
+		measure 'Annual running cost' = [Annual call cost] + [Annual text cost] + [Annual licence Value]
+			formatString: £#,0
+			displayFolder: 2 Value
+			lineageTag: 6b7ccee6-c1ab-44fd-ac87-bbf03ee2f512
+
+		measure 'Annual net benefit' = [Annual value recovered] - [Annual running cost]
+			formatString: £#,0;-£#,0
+			displayFolder: 2 Value
+			lineageTag: c5e4ad15-a848-4468-ab34-fdbb20b34904
+
+		measure ROI = DIVIDE([Annual net benefit], [Annual running cost])
+			formatString: 0%;-0%
+			displayFolder: 2 Value
+			lineageTag: ddf66036-e298-43ef-8de8-cb10ece52825
+
+		measure 'Payback months' = IF([Annual net benefit] > 0, DIVIDE([Implementation cost Value], [Annual net benefit] / 12))
+			formatString: 0.0
+			displayFolder: 2 Value
+			lineageTag: 23ef1cd4-a42f-4380-bc0f-fc58af7a54c3
+
+		measure 'NPV 3 years' =
+				VAR n = [Annual net benefit]
+				RETURN -[Implementation cost Value] + n / 1.035 + n / 1.035 ^ 2 + n / 1.035 ^ 3
+			formatString: £#,0;-£#,0
+			displayFolder: 2 Value
+			lineageTag: 2d973d7f-f904-4c40-a82c-530041406875
+
+		measure 'DNAs reached by random calls' = [Appointments phoned] * [Actual DNA rate]
+			formatString: #,0
+			displayFolder: 2 Value
+			lineageTag: e8eef47b-cb7e-4086-bf36-a9bf393b8193
+
+		measure 'Upcoming appointments' = COUNTROWS(fact_upcoming)
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: f9c14739-2c3f-44e6-9fc8-55546ef896c4
+
+		measure 'Upcoming High' = CALCULATE(COUNTROWS(fact_upcoming), fact_upcoming[risk_band] = "High")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 9b5cdf2a-6f66-4ad7-9b78-19510f67d059
+
+		measure 'Upcoming Medium' = CALCULATE(COUNTROWS(fact_upcoming), fact_upcoming[risk_band] = "Medium")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: a9b82354-861c-403d-80cd-cb7410a12967
+
+		measure 'Expected DNAs (upcoming)' = SUM(fact_upcoming[risk_score])
+			formatString: #,0.0
+			displayFolder: 3 Operations
+			lineageTag: 3b9a55bf-ce46-46ba-90f4-751fbe120d62
+
+		measure 'Calls logged' = CALCULATE(COUNTROWS(fact_actions), LEFT(fact_actions[action_type], 5) = "call_")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 4e6e7238-1646-4dd0-bd3d-955cdea98cd8
+
+		measure 'Patients reached' = CALCULATE(COUNTROWS(fact_actions), LEFT(fact_actions[action_type], 5) = "call_", fact_actions[action_type] <> "call_no_answer")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 7ece1512-958d-4ab0-b217-190b8a47a347
+
+		measure 'Reach rate (actual)' = DIVIDE([Patients reached], [Calls logged])
+			formatString: 0%
+			displayFolder: 3 Operations
+			lineageTag: e0996d40-5f41-4764-bff6-b04abf16c05e
+
+		measure 'Slots released' = CALCULATE(COUNTROWS(fact_actions), fact_actions[action_type] IN {"call_rebooked", "call_cancelled"})
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: c3746af6-55e6-4988-b633-6e016cb9bfcd
+
+		measure 'Slots offered to waiting list' = CALCULATE(COUNTROWS(fact_actions), fact_actions[action_type] = "slot_offered")
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: fbb08f8c-df2a-44a1-9b42-5256175ba5d6
+
+		measure 'Extra reminders sent' = COUNTROWS(fact_reminders)
+			formatString: #,0
+			displayFolder: 3 Operations
+			lineageTag: 7e5c2fc2-d71f-4e86-bedf-5249dced3896
+
+		measure 'Reminder delivery rate' = DIVIDE(CALCULATE(COUNTROWS(fact_reminders), fact_reminders[status] = "delivered"), [Extra reminders sent])
+			formatString: 0%
+			displayFolder: 3 Operations
+			lineageTag: a43d338d-4809-47c4-b0f1-c4c772ce1435
+
+		measure 'High-risk actioned' = DIVIDE(CALCULATE(DISTINCTCOUNT(fact_actions[appointment_id])), [Upcoming High])
+			formatString: 0%
+			displayFolder: 3 Operations
+			lineageTag: ca405935-4a5e-4a30-99af-8e62787815dd
+
+		measure 'Booked (daily)' = SUM(fact_clinic_daily[booked])
+			formatString: #,0
+			displayFolder: 4 Clinics
+			lineageTag: 25d82ae4-381b-4a11-9710-e7feb409002d
+
+		measure 'DNAs (daily)' = SUM(fact_clinic_daily[dna])
+			formatString: #,0
+			displayFolder: 4 Clinics
+			lineageTag: 6c33c01e-9733-461f-97ed-80acb7a92048
+
+		measure 'DNA rate (daily)' = DIVIDE([DNAs (daily)], SUM(fact_clinic_daily[attended]) + [DNAs (daily)])
+			formatString: 0.0%
+			displayFolder: 4 Clinics
+			lineageTag: 4a8f77d2-bf68-4ab5-8a1d-eee0ede8f0de
+
+		measure 'Clinic minutes lost' = SUM(fact_clinic_daily[dna_minutes_lost])
+			formatString: #,0
+			displayFolder: 4 Clinics
+			lineageTag: 6dd89b6a-ca1e-4924-89f4-dece7f8a414f
+
+		measure 'Clinic hours lost' = [Clinic minutes lost] / 60
+			formatString: #,0
+			displayFolder: 4 Clinics
+			lineageTag: b06eeccd-0d89-495d-9f29-25fc9c11175e
+
+		measure 'Cost of DNAs' = [DNAs (daily)] * [Value per slot Value]
+			formatString: £#,0
+			displayFolder: 4 Clinics
+			lineageTag: 7d5e5ada-cdd3-4dae-a6da-cdf06f41aa36
+
+		measure 'Area appointments' = SUM(fact_area[appointments])
+			formatString: #,0
+			displayFolder: 7 Location
+			lineageTag: 050e8145-dc26-4cd1-8503-04a8a5f1f903
+
+		measure 'Area DNAs (unsuppressed cells)' = SUM(fact_area[dnas])
+			formatString: #,0
+			displayFolder: 7 Location
+			lineageTag: 2e0ff18b-e891-423e-93ea-64bd977f45ab
+
+		measure 'Area DNA rate' = DIVIDE([Area DNAs (unsuppressed cells)], CALCULATE(SUM(fact_area[appointments]), fact_area[suppressed] = 0))
+			formatString: 0.0%
+			displayFolder: 7 Location
+			lineageTag: 0385eb7c-3f0d-4c29-ab50-d3e2480c98b5
+
+		measure 'Median distance (km)' = MEDIAN(fact_area[median_distance_km])
+			formatString: 0.0
+			displayFolder: 7 Location
+			lineageTag: 0dbaaad5-087d-4728-abfc-7098e4c53a7e
+
+		measure 'Suppressed area cells' = SUM(fact_area[suppressed])
+			formatString: #,0
+			displayFolder: 7 Location
+			lineageTag: 7f190ff9-b2ab-4df4-a54d-e287b508920e
+
+		measure 'DNA rate by distance band' = [Actual DNA rate]
+			formatString: 0.0%
+			displayFolder: 7 Location
+			lineageTag: 110cfb36-8b42-492b-8d2d-678e51fd1e1d
+
+		measure 'Scenario value' = SUM(roi_scenarios[value])
+			formatString: #,0.00
+			displayFolder: 5 Value case
+			lineageTag: 34b1ad29-5eab-48ab-8473-a51843338a46
+
+		column Placeholder
+			dataType: string
+			isHidden
+			lineageTag: d22609d8-427c-48c4-b521-d2f6b4c82aa4
+			summarizeBy: none
+			sourceColumn: [Placeholder]
+
+		partition _Measures = calculated
+			mode: import
+			source = ROW("Placeholder", BLANK())

@@ -1,0 +1,10 @@
+file,record_id,outlier_type,detail,expected_behaviour
+clinics,MHAD01,unseen_category,treatment_function_code 710 / site RXX04 not in training data,Loads; model handles unseen category (no crash); flagged in drift report
+clinics,MHAD02,unseen_category,treatment_function_code 710 / site RXX04 not in training data,Loads; model handles unseen category (no crash); flagged in drift report
+clinics,PHYS01,unseen_category,treatment_function_code 650 / site RXX04 not in training data,Loads; model handles unseen category (no crash); flagged in drift report
+clinics,PHYS02,unseen_category,treatment_function_code 650 / site RXX02 not in training data,Loads; model handles unseen category (no crash); flagged in drift report
+clinics,DIAB01,unseen_category,treatment_function_code 307 / site RXX04 not in training data,Loads; model handles unseen category (no crash); flagged in drift report
+appointments,ALL,dna_rate_shift,DNA rate 21.3% vs 7.5% in training,Monthly drift check fires: calibration off by >5 points; retrain recommended
+appointments,ALL,medium_shift,45% video vs ~3% in training,Drift report flags consultation_medium distribution change
+sms_reminders,ALL,reminder_coverage_drop,Reminders sent for ~55% of eligible,reminder_delivered share drops; Power BI shows it
+patients,ALL,case_mix_shift,Ages 16-60 only; 48% in deciles 1-3,Fairness ratios recomputed; age/deprivation PSI above 0.25

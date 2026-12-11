@@ -1,0 +1,36 @@
+{
+  "name": "DNA Predictor (THE DISTINCT 5)",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  "foreground": "#191919",
+  "foregroundNeutralSecondary": "#666666",
+  "foregroundNeutralTertiary": "#8a8a8a",
+  "background": "#ffffff",
+  "backgroundLight": "#f6f6f4",
+  "backgroundNeutral": "#e6e6e6",
+  "tableAccent": "#257de0",
+  "good": "#1b7a36",
+  "neutral": "#8a5a00",
+  "bad": "#9b2219",
+  "maximum": "#1d5fa8",
+  "center": "#e6e6e6",
+  "minimum": "#f47230",
+  "textClasses": {
+    "callout": {"fontSize": 26, "fontFace": "Segoe UI Semibold", "color": "#191919"},
+    "title": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#191919"},
+    "header": {"fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#191919"},
+    "label": {"fontSize": 10, "fontFace": "Segoe UI", "color": "#5c5c5c"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": true, "color": {"solid": {"color": "#ffffff"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#e4e4e0"}}, "radius": 8}],
+        "dropShadow": [{"show": false}],
+        "title": [{"show": true, "fontColor": {"solid": {"color": "#191919"}}, "fontSize": 12, "alignment": "left"}],
+        "valueAxis": [{"gridlineColor": {"solid": {"color": "#e6e6e6"}}, "gridlineThickness": 1, "labelColor": {"solid": {"color": "#666666"}}}],
+        "categoryAxis": [{"labelColor": {"solid": {"color": "#666666"}}}]
+      }
+    },
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#f6f6f4"}}, "transparency": 0}]}}
+  }
+}

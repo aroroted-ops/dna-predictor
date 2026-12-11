@@ -1,0 +1,42 @@
+clinic_code,clinic_name,treatment_function_code,specialty_name,site_code,site_name,slot_minutes
+GSUR01,General Surgery Clinic 1,100,General Surgery,RXX03,Riverside Treatment Centre,30
+GSUR02,General Surgery Clinic 2,100,General Surgery,RXX01,City General Hospital,15
+GSUR03,General Surgery Clinic 3,100,General Surgery,RXX02,Northside Community Hospital,15
+UROL01,Urology Clinic 1,101,Urology,RXX01,City General Hospital,20
+UROL02,Urology Clinic 2,101,Urology,RXX02,Northside Community Hospital,20
+UROL03,Urology Clinic 3,101,Urology,RXX03,Riverside Treatment Centre,20
+TRAU01,Trauma and Orthopaedics Clinic 1,110,Trauma and Orthopaedics,RXX01,City General Hospital,15
+TRAU02,Trauma and Orthopaedics Clinic 2,110,Trauma and Orthopaedics,RXX02,Northside Community Hospital,20
+TRAU03,Trauma and Orthopaedics Clinic 3,110,Trauma and Orthopaedics,RXX03,Riverside Treatment Centre,20
+ENTS01,ENT Clinic 1,120,ENT,RXX02,Northside Community Hospital,20
+ENTS02,ENT Clinic 2,120,ENT,RXX03,Riverside Treatment Centre,30
+ENTS03,ENT Clinic 3,120,ENT,RXX01,City General Hospital,30
+OPHT01,Ophthalmology Clinic 1,130,Ophthalmology,RXX03,Riverside Treatment Centre,30
+OPHT02,Ophthalmology Clinic 2,130,Ophthalmology,RXX01,City General Hospital,30
+OPHT03,Ophthalmology Clinic 3,130,Ophthalmology,RXX02,Northside Community Hospital,30
+GIMD01,General Internal Medicine Clinic 1,300,General Internal Medicine,RXX02,Northside Community Hospital,15
+GIMD02,General Internal Medicine Clinic 2,300,General Internal Medicine,RXX03,Riverside Treatment Centre,30
+GIMD03,General Internal Medicine Clinic 3,300,General Internal Medicine,RXX01,City General Hospital,20
+GAST01,Gastroenterology Clinic 1,301,Gastroenterology,RXX03,Riverside Treatment Centre,15
+GAST02,Gastroenterology Clinic 2,301,Gastroenterology,RXX01,City General Hospital,15
+GAST03,Gastroenterology Clinic 3,301,Gastroenterology,RXX02,Northside Community Hospital,15
+CARD01,Cardiology Clinic 1,320,Cardiology,RXX01,City General Hospital,30
+CARD02,Cardiology Clinic 2,320,Cardiology,RXX02,Northside Community Hospital,30
+CARD03,Cardiology Clinic 3,320,Cardiology,RXX03,Riverside Treatment Centre,30
+DERM01,Dermatology Clinic 1,330,Dermatology,RXX02,Northside Community Hospital,15
+DERM02,Dermatology Clinic 2,330,Dermatology,RXX03,Riverside Treatment Centre,20
+DERM03,Dermatology Clinic 3,330,Dermatology,RXX01,City General Hospital,20
+RESP01,Respiratory Medicine Clinic 1,340,Respiratory Medicine,RXX03,Riverside Treatment Centre,30
+RESP02,Respiratory Medicine Clinic 2,340,Respiratory Medicine,RXX01,City General Hospital,15
+RESP03,Respiratory Medicine Clinic 3,340,Respiratory Medicine,RXX02,Northside Community Hospital,20
+PAED01,Paediatrics Clinic 1,420,Paediatrics,RXX02,Northside Community Hospital,20
+PAED02,Paediatrics Clinic 2,420,Paediatrics,RXX03,Riverside Treatment Centre,30
+PAED03,Paediatrics Clinic 3,420,Paediatrics,RXX01,City General Hospital,20
+GYNA01,Gynaecology Clinic 1,502,Gynaecology,RXX03,Riverside Treatment Centre,20
+GYNA02,Gynaecology Clinic 2,502,Gynaecology,RXX01,City General Hospital,20
+GYNA03,Gynaecology Clinic 3,502,Gynaecology,RXX02,Northside Community Hospital,20
+ONCO01,Clinical Oncology Clinic 1,800,Clinical Oncology,RXX01,City General Hospital,15
+ONCO02,Clinical Oncology Clinic 2,800,Clinical Oncology,RXX02,Northside Community Hospital,15
+ONCO03,Clinical Oncology Clinic 3,800,Clinical Oncology,RXX03,Riverside Treatment Centre,15
+DERM90,Dermatology Rapid Check,330,Dermatology,RXX01,City General Hospital,5
+ONCO90,Oncology New Patient Extended,800,Clinical Oncology,RXX02,Northside Community Hospital,120

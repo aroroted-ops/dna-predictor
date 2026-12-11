@@ -1,0 +1,15 @@
+{
+  "_readme": "Create each template in GOV.UK Notify with exactly this body, then paste its template ID into notify_template_id (or set env DNA_NOTIFY_TEMPLATE_<KEY>). Placeholders use Notify's ((name)) syntax. Wording must never mention risk scores or predictions.",
+  "templates": {
+    "standard_reminder": {
+      "label": "Standard reminder",
+      "notify_template_id": "",
+      "body": "Reminder: you have an appointment at ((clinic_name)), ((site_name)) on ((appointment_date)) at ((appointment_time)). If you cannot attend, please call ((rebook_phone)) so we can offer your appointment to someone else."
+    },
+    "extra_reminder": {
+      "label": "Extra reminder (asks the patient to confirm)",
+      "notify_template_id": "",
+      "body": "Your hospital appointment is on ((appointment_date)) at ((appointment_time)) at ((site_name)), ((clinic_name)). Can you still come? If not, or if a phone or video appointment would suit you better, please call ((rebook_phone)). Thank you."
+    }
+  }
+}

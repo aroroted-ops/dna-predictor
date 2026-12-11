@@ -1,0 +1,50 @@
+file,record_id,outlier_type,detail,expected_behaviour
+patients,PAT8000001,nhs_spaces,nhs_number: '9992416297' -> '999 241 6297',"Normalised (spaces stripped) and kept, not rejected"
+patients,PAT8000002,nhs_hyphens,nhs_number: '9998286093' -> '999-828-6093',Normalised and kept
+patients,PAT8000003,excel_scientific_notation,nhs_number: '9994064436' -> '9.99123E+09',"nhs_number_valid = 0 (value nulled), row kept"
+patients,PAT8000004,nhs_all_zeros,nhs_number: '9991012443' -> '0000000000',nhs_number_valid = 0
+patients,PAT8000005,nhs_9_digits,nhs_number: '9994222619' -> '999422261',nhs_number_valid = 0
+patients,PAT8000006,us_date_format,date_of_birth: '1964-06-04' -> '07/23/1984',Rejected or nulled: month 23 is invalid in UK format
+patients,PAT8000007,sentinel_dob,date_of_birth: '1985-08-06' -> '1900-01-01',WARN: placeholder DOB (age 126)
+patients,PAT8000008,iso_with_timezone,date_of_birth: '1976-08-25' -> '1984-07-23T00:00:00Z',"Parsed or rejected, never silently wrong"
+patients,PAT8000009,decile_out_of_range,deprivation_decile: '2' -> '0',Quarantined to audit.dq_rejects with a reason
+patients,PAT8000010,decile_out_of_range,deprivation_decile: '1' -> '11',Quarantined to audit.dq_rejects with a reason
+patients,PAT8000011,decile_non_integer,deprivation_decile: '7' -> '3.5',Quarantined to audit.dq_rejects with a reason
+patients,PAT8000012,negative_distance,distance_km: '4.3' -> '-12.4',Nulled or rejected
+patients,PAT8000013,comma_decimal,"distance_km: '14.3' -> '12,4'",Nulled or rejected (European decimal)
+patients,PAT8000014,unmapped_flag,has_mobile: 'Y' -> 'Maybe',DQ check fails or value nulled
+patients,PAT8000015,invalid_ethnic_code,ethnic_category: 'A' -> '99',Mapped to Z (not stated) or flagged
+patients,PAT8000016,ethnic_free_text,ethnic_category: 'A' -> 'Not stated',Mapped to Z or flagged
+patients,PAT8000017,unmapped_sex,sex: '2' -> 'Other',Gate stops on unmapped code (as in the SUS test)
+patients,PAT8000018,non_geographic_postcode,postcode: 'ZZ5 8UZ' -> 'BFPO 105',Postcode format check WARN; row kept
+patients,PAT8000019,postcode_with_junk,postcode: 'ZZ22 3TR' -> 'SW1A 1AA; flat 2',Postcode nulled; row kept
+patients,  PAT8000020 ,whitespace_padded_id,local_patient_id: 'PAT8000020' -> '  PAT8000020 ',Trimmed so the join to appointments still works
+patients,PAT8000021,mostly_empty_row,"DOB, sex and NHS number all blank",Quarantined to audit.dq_rejects with a reason
+patients,PAT8000022,nhs_on_two_patients,nhs_number: '9991479880' -> '9995952467',"Flagged: one NHS number, two local IDs"
+patients,PAT8000024,non_breaking_space,postcode: 'ZZ23 0NR' -> 'ZZ23 0NR',Normalised to the AA9 9AA format
+appointments,OAP00000001,us_date_format,appointment_date: '2026-07-01' -> '09/15/2026',Rejected (month 15) - never parsed as 9 Mar
+appointments,OAP00000002,impossible_date,appointment_date: '2026-07-01' -> '2026-02-30',Quarantined to audit.dq_rejects with a reason
+appointments,OAP00000003,sentinel_future_date,appointment_date: '2026-07-01' -> '2099-12-31',Excluded from model population (no outcome)
+appointments,OAP00000004,sentinel_past_date,appointment_date: '2026-07-01' -> '1900-01-01',Quarantined to audit.dq_rejects with a reason
+appointments,OAP00000005,invalid_time,appointment_time: '10:30' -> '25:15',Quarantined to audit.dq_rejects with a reason
+appointments,OAP00000006,free_text_time,appointment_time: '10:45' -> '9.30am',Parsed to 09:30 or rejected
+appointments,OAP00000007,unknown_cds_code,attendance_status: '5' -> '8',Rejected: 8 is not a valid attended/DNA code
+appointments,OAP00000008,not_yet_happened_code,attendance_status: '5' -> '0',Excluded from model population (code 0)
+appointments,OAP00000009,not_known_code,attendance_status: '5' -> '9',Excluded from model population
+appointments,OAP00000010,free_text_status,attendance_status: '6' -> 'DNA - patient rang after',Unmapped -> gate stops or reject
+appointments,OAP00000011,invalid_first_attendance,first_attendance: '1' -> '5',Quarantined to audit.dq_rejects with a reason
+appointments,OAP00000012,ambiguous_medium,consultation_medium: 'Telephone' -> 'Telephone/Video',Unmapped value flagged
+appointments,OAP00000013,cancel_before_booking,cancellation_date: '' -> '2020-01-01',Consistency check flags it
+appointments,OAP00000014,cancel_on_attended,cancellation_date: '' -> '2026-07-01',Flagged: cancellation date on an attended/DNA appointment
+appointments,OAP00000015,invalid_timestamp,extract_timestamp: '2026-07-03 02:00:00' -> '2026-13-01 25:61:00',Quarantined to audit.dq_rejects with a reason
+appointments,OAP00000016,lowercase_clinic_code,clinic_code: 'UROL02' -> 'gsur01',"Upper-cased and matched, or rejected as orphan"
+appointments,OAP00000017,nhs_mismatch_with_master,nhs_number: '9993714534' -> '9991234560',Consistency check: NHS number does not match patient master
+appointments,OAP00000018,missing_booking_date,booking_date: '2026-06-21' -> '',Quarantined to audit.dq_rejects with a reason
+appointments,OAP00000019,missing_patient_id,local_patient_id: 'PAT8000072' -> '',Quarantined to audit.dq_rejects with a reason
+appointments,OAP00000020,conflicting_duplicate_id,"Same ID and extract_timestamp, different patient and outcome",Both rows rejected or flagged - cannot tell which is right
+appointments,date=2026-09-14,day_delivered_twice,32 rows for 2026-09-14 repeated exactly,Exact-duplicate check removes them
+appointments,OAP00000021,outcome_before_event,extract_timestamp: '2026-07-03 02:00:00' -> '2026-06-28 00:00:00',Flagged: attendance recorded in an extract taken before the appointment
+sms_reminders,OAP99999999,orphan_reminder,No such appointment,Referential check
+sms_reminders,OAP00000101,reminder_after_appointment,Sent 2 days after the appointment,Not counted as reminder_delivered
+sms_reminders,OAP00000002,unknown_channel,channel = Carrier pigeon,Flagged
+sms_reminders,OAP00000003,unknown_delivery_status,Pending,Flagged

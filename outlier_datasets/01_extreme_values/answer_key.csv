@@ -1,0 +1,22 @@
+file,record_id,outlier_type,detail,expected_behaviour
+patients,PAT8001201,very_old,age 107,Passes DQ; model scores it (outside training range - check no NaN/inf score)
+patients,PAT8001202,very_old,age 106,Passes DQ; model scores it (outside training range - check no NaN/inf score)
+patients,PAT8001203,very_old,age 105,Passes DQ; model scores it (outside training range - check no NaN/inf score)
+patients,PAT8001204,newborn,"born 20 Jul 2026, seen days later",Passes DQ; model scores it (outside training range - check no NaN/inf score)
+patients,PAT8001205,extreme_distance,412.6 km,Passes DQ; model scores it (outside training range - check no NaN/inf score)
+patients,PAT8001206,extreme_distance,688.0 km,Passes DQ; model scores it (outside training range - check no NaN/inf score)
+patients,PAT8001207,zero_distance,0.0 km,Passes DQ; model scores it (outside training range - check no NaN/inf score)
+patients,PAT8001209,serial_non_attender,"45 appointments, every one a DNA",Top risk band; prior_dna_rate near 1.0; reason text should say 'N previous missed appointments'
+patients,PAT8001210,hyper_frequent_attender,"60 oncology appointments, all attended",Lowest risk band; history features not capped wrongly
+appointments,OAP00004116,same_day_booking,lead_time_days = 0,Loads; feature values outside training range - model must still return a score
+appointments,OAP00004117,same_day_booking,lead_time_days = 0,Loads; feature values outside training range - model must still return a score
+appointments,OAP00004118,very_long_lead,booked 540 days ahead,Loads; feature values outside training range - model must still return a score
+appointments,OAP00004119,very_long_lead,booked 2 years ahead,Loads; feature values outside training range - model must still return a score
+appointments,OAP00004120,weekend,Saturday clinic (none in training data),Loads; feature values outside training range - model must still return a score
+appointments,OAP00004121,weekend,Sunday clinic (none in training data),Loads; feature values outside training range - model must still return a score
+appointments,OAP00004122,out_of_hours,07:00 start (training 08:30-16:45),Loads; feature values outside training range - model must still return a score
+appointments,OAP00004123,out_of_hours,19:45 evening clinic,Loads; feature values outside training range - model must still return a score
+appointments,OAP00004124,bank_holiday,Summer bank holiday (England),Loads; feature values outside training range - model must still return a score
+appointments,OAP00004125,midnight,"time 00:00 - likely a default, not real",Loads; feature values outside training range - model must still return a score
+appointments,OAP00004126,extreme_slot_length,5-minute slot,Loads; clinic_daily minutes-lost shows a spike for 120-min DNAs
+appointments,OAP00004127,extreme_slot_length,120-minute slot,Loads; clinic_daily minutes-lost shows a spike for 120-min DNAs

@@ -1,0 +1,12 @@
+assumption,key,conservative_value,optimistic_value,npv_if_conservative,npv_if_optimistic,npv_central,swing
+Relative reduction in DNA risk from an extra text for Medium-risk patients,extra_reminder_effect,0.05,0.2,224716.0441092847,845939.1281259318,423117.9076050404,621223.0840166472
+Value of one outpatient slot (cost of a DNA),cost_per_dna_gbp,108.0,160.0,343004.35392131313,725876.4354840836,423117.9076050404,382872.0815627705
+Relative reduction in DNA risk when a High-risk patient is reached by phone,call_effect,0.15,0.39,356456.3679430721,677478.8769206736,423117.9076050404,321022.50897760154
+Share of slots released early that are refilled from the waiting list,slot_refill_rate,0.4,0.8,342999.9433018398,508957.9468526187,423117.9076050404,165958.0035507789
+Share of High-risk patients actually reached by phone,reach_rate,0.5,0.8,361729.122758976,526415.0848850557,423117.9076050404,164685.96212607966
+Staff minutes per call attempt including logging,call_minutes,6.0,3.0,356429.34116842697,517741.1793974162,423117.9076050404,161311.83822898922
+Call attempts per High-risk appointment,call_attempts,2.0,1.2,359893.55431433447,498298.79338714713,423117.9076050404,138405.23907281266
+Share of averted DNAs where the patient attends (the rest cancel or rebook early),attend_share,0.5,0.75,379188.606865601,492284.6322063716,423117.9076050404,113096.0253407706
+Booking clerk cost per productive hour,staff_cost_per_hour,25.0,19.0,391765.91058712965,467334.9934448669,423117.9076050404,75569.08285773726
+"Annual licence, hosting, support and monitoring",licence_gbp_per_year,30000.0,18000.0,406308.08571955847,439927.7294905223,423117.9076050404,33619.64377096383
+"One-off implementation: integration, IG/DPIA, clinical safety, training",implementation_gbp,45000.0,20000.0,408117.9076050404,433117.9076050404,423117.9076050404,25000.0

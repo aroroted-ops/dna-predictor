@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic list · missed appointment risk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f6fc9%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <h1>Clinic list · missed appointment risk</h1>
+  <span class="meta" id="meta">Loading…</span>
+</header>
+<main>
+  <div class="controls" role="search">
+    <label>Clinic date <select id="date"></select></label>
+    <label>Site <select id="site"><option value="">All sites</option></select></label>
+    <label>Clinic <select id="clinic"><option value="">All clinics</option></select></label>
+    <label>Risk band
+      <span class="seg" id="band" role="group" aria-label="Filter by risk band">
+        <button data-v="" aria-pressed="true">All</button><button data-v="High" aria-pressed="false">▲ High</button>
+        <button data-v="Medium" aria-pressed="false">● Medium</button><button data-v="Low" aria-pressed="false">○ Low</button>
+      </span>
+    </label>
+    <label>Find patient <input id="q" type="search" placeholder="Patient ID or last 4 of NHS no."></label>
+  </div>
+
+  <section class="tiles" aria-label="Summary">
+    <div class="tile"><div class="k">Appointments</div><div class="v" id="t-appts">–</div><div class="s" id="t-appts-s">&nbsp;</div></div>
+    <div class="tile"><div class="k">▲ High risk: phone</div><div class="v" id="t-high">–</div><div class="s">call to confirm or rebook</div></div>
+    <div class="tile"><div class="k">● Medium risk: remind</div><div class="v" id="t-med">–</div><div class="s">extra reminder</div></div>
+    <div class="tile"><div class="k">Expected missed appointments</div><div class="v" id="t-exp">–</div><div class="s" id="t-exp-s">&nbsp;</div></div>
+    <div class="tile"><div class="k">High/Medium actioned</div><div class="v" id="t-done">–</div><div class="s" id="t-done-s">&nbsp;</div></div>
+  </section>
+
+  <div class="bulk">
+    <span class="hint" id="bulk-hint"></span>
+    <button class="btn primary" id="bulk">Send extra reminder to Medium-risk patients</button>
+  </div>
+
+  <div class="card">
+    <table aria-describedby="meta">
+      <thead><tr>
+        <th>Time</th><th>Patient</th><th>Visit</th><th>Risk</th><th>Why flagged</th><th>Suggested action</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <strong>For supportive contact only.</strong> The score estimates the chance an appointment is missed. Use it to decide
+    who to call or remind, never to deny, delay or deprioritise care. Offer a slot to someone else only after the patient has
+    cancelled or rebooked. Expected missed appointments is a clinic-level planning figure. Any overbooking needs clinical agreement.
+    All data shown is synthetic.
+  </footer>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Appointment details" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

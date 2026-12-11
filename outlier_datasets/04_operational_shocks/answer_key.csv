@@ -1,0 +1,7 @@
+file,record_id,outlier_type,detail,expected_behaviour
+appointments,date=2026-11-24,snow_day,~80% of face-to-face appointments DNA (day rate 63%),clinic_daily spike; should NOT be learned as patient behaviour - exclude or flag the day before retraining
+appointments,date=2026-10-14,it_outage_no_outcomes,148 appointments with blank attendance_status,Excluded from model population; DQ completeness WARN for that day
+appointments,dates=2026-09-21..23,industrial_action,All appointments cancelled by provider (code 4),Zero DNAs those days; capacity chart dips
+clinics,CARD02,clinic_closed_for_month,All October appointments provider-cancelled,Clinic shows 0 attended / 0 DNA in October
+appointments,DERM01 2026-08-19,booking_surge,"60 extra appointments in one clinic-day, all booked the day before, 40% DNA",clinic_daily outlier; plausibility on slots per session
+sms_reminders,2026-10-26..31,reminders_sent_at_3am,All reminders that week at 03:00,Reminders still count as delivered; worth a WARN on send-time distribution

@@ -1,0 +1,42 @@
+# Tests and security checks on every push and pull request. Deployment stays manual (deploy/azure).
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements-runtime.txt pytest httpx bandit pip-audit
+      - name: Unit and integration tests
+        run: python -m pytest -q
+      - name: Static analysis (fails on medium or high)
+        run: bandit -r src run_*.py -ll
+      - name: Known-vulnerability check on pinned dependencies
+        run: pip-audit -r requirements-runtime.txt
+  image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (bakes synthetic demo data and model)
+        run: docker build -t dna-predictor:ci .
+      - name: Smoke test
+        run: |
+          docker run -d --name dna -p 8000:8000 --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges:true -e DNA_API_KEY=ci-test-key-0123456789abcdef dna-predictor:ci
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8000/api/health && break; sleep 2; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/clinic-list)" = 401
+          curl -fs -H "X-API-Key: ci-test-key-0123456789abcdef" http://127.0.0.1:8000/api/clinic-list > /dev/null
+      - name: Image vulnerability scan (fails on CRITICAL or HIGH findings that have a fix)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: dna-predictor:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"

@@ -1,0 +1,15 @@
+key,label,conservative,central,optimistic,unit,source
+cost_per_dna_gbp,Value of one outpatient slot (cost of a DNA),108.0,120.0,160.0,GBP,"Central: London Outpatients LIN Reducing DNAs Toolkit v7.4 (Nov 2025), about £120 per DNA (range £100-£120 in its section 2). Low: NHS England (2014), £108 average in 2012/13. High: £160, widely cited (Warwick Business School; Esendex FOI 2024)."
+call_effect,Relative reduction in DNA risk when a High-risk patient is reached by phone,0.15,0.25,0.39,share,"Hasvold & Wootton (2011) systematic review: manual phone calls cut non-attendance by 39% of baseline vs no reminder. Central 25% because patients already get a standard text, so the extra effect of a call is smaller. Pilot must measure this."
+reach_rate,Share of High-risk patients actually reached by phone,0.5,0.65,0.8,share,Assumption; set from the pilot's call log (app.actions).
+extra_reminder_effect,Relative reduction in DNA risk from an extra text for Medium-risk patients,0.05,0.1,0.2,share,"Assumption, below the 29% for automated reminders vs none (Hasvold & Wootton 2011), because a standard reminder is already sent."
+attend_share,Share of averted DNAs where the patient attends (the rest cancel or rebook early),0.5,0.6,0.75,share,Assumption; pilot measures it from call outcomes.
+slot_refill_rate,Share of slots released early that are refilled from the waiting list,0.4,0.6,0.8,share,Assumption; depends on the trust's partial booking process.
+call_minutes,Staff minutes per call attempt including logging,6.0,4.0,3.0,minutes,Assumption.
+call_attempts,Call attempts per High-risk appointment,2.0,1.5,1.2,count,Assumption.
+staff_cost_per_hour,Booking clerk cost per productive hour,25.0,21.6,19.0,GBP,"Agenda for Change 2026/27 England Band 3 top point £27,476 (NHS Employers), +30% employer on-costs, / 1,650 productive hours."
+sms_cost_gbp,Cost per extra text after the free allowance,0.0288,0.0288,0.0288,GBP,"GOV.UK Notify pricing page (checked Dec 2026): 2.4p + VAT per 160-character text after the free allowance (5,000 a year for most organisations)."
+sms_free_allowance,Free texts a year (GOV.UK Notify),5000.0,5000.0,5000.0,texts,GOV.UK Notify pricing (other organisations).
+implementation_gbp,"One-off implementation: integration, IG/DPIA, clinical safety, training",45000.0,30000.0,20000.0,GBP,THE DISTINCT 5 pricing assumption; replace with the quoted price.
+licence_gbp_per_year,"Annual licence, hosting, support and monitoring",30000.0,24000.0,18000.0,GBP,THE DISTINCT 5 pricing assumption; replace with the quoted price.
+discount_rate,Discount rate for NPV,0.035,0.035,0.035,share,HM Treasury Green Book social time preference rate.
