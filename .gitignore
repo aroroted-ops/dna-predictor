@@ -9,3 +9,11 @@ reports/*.md
 models/
 reports/model/
 data/truth/
+
+.venv/
+data/
+models/
+reports/
+__pycache__/
+*.db
+.env
