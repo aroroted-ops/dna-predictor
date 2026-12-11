@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-.venv/
+sat_app/
 data/raw/*.csv
 data/*.db
 reports/*.md
@@ -10,7 +10,7 @@ models/
 reports/model/
 data/truth/
 
-.venv/
+sat_app/
 data/
 models/
 reports/
