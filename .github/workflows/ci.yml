@@ -33,6 +33,9 @@ jobs:
           for i in $(seq 1 30); do curl -fs http://127.0.0.1:8000/api/health && break; sleep 2; done
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/clinic-list)" = 401
           curl -fs -H "X-API-Key: ci-test-key-0123456789abcdef" http://127.0.0.1:8000/api/clinic-list > /dev/null
+      - name: Show container log on failure
+        if: failure()
+        run: docker logs dna
       - name: Image vulnerability scan (fails on CRITICAL or HIGH findings that have a fix)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
