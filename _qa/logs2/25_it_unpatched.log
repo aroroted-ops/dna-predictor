@@ -1,0 +1,29 @@
+FAILED tests/integration/test_live_api.py::test_clinic_list_contract_and_internal_consistency
+FAILED tests/integration/test_live_api.py::test_clinic_list_filters - Asserti...
+FAILED tests/integration/test_live_api.py::test_clinic_list_bad_and_edge_inputs[params0-ok0]
+FAILED tests/integration/test_live_api.py::test_clinic_list_bad_and_edge_inputs[params1-ok1]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override3-expected3]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override4-expected4]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override5-expected5]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override6-expected6]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override9-expected9]
+FAILED tests/integration/test_live_api.py::test_duplicate_ids_in_one_reminder_request_send_once
+FAILED tests/integration/test_live_api.py::test_reminder_log_limit_validation
+FAILED tests/integration/test_live_api.py::test_latency_budget - assert 4.836...
+FAILED tests/integration/test_notify_contract.py::test_retry_of_same_reminder_is_idempotent
+FAILED tests/integration/test_notify_contract.py::test_delivery_status_is_followed_up
+14 failed, 33 passed, 1 skipped in 64.60s (0:01:04)
+FAILED tests/integration/test_live_api.py::test_clinic_list_contract_and_internal_consistency
+FAILED tests/integration/test_live_api.py::test_clinic_list_bad_and_edge_inputs[params0-ok0]
+FAILED tests/integration/test_live_api.py::test_clinic_list_bad_and_edge_inputs[params1-ok1]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override3-expected3]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override4-expected4]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override5-expected5]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override6-expected6]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override9-expected9]
+FAILED tests/integration/test_live_api.py::test_duplicate_ids_in_one_reminder_request_send_once
+FAILED tests/integration/test_live_api.py::test_reminder_log_limit_validation
+FAILED tests/integration/test_live_api.py::test_latency_budget - assert 4.900...
+FAILED tests/integration/test_notify_contract.py::test_retry_of_same_reminder_is_idempotent
+FAILED tests/integration/test_notify_contract.py::test_delivery_status_is_followed_up
+13 failed, 34 passed, 1 skipped in 71.49s (0:01:11)

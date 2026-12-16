@@ -38,6 +38,10 @@ class ModelConfig:
     extra_dbs: list = field(default_factory=list)  # more warehouses to train on (e.g. a new site's data)
 
 
+ACTIONS_LATE = {
+    "High": "Phone: advise arriving 15 min early; give travel and parking info",
+    "Medium": "Send a reminder with travel and parking info; ask to arrive 15 min early",
+}
 ACTIONS = {
     "High": "Phone the patient to confirm; offer to rebook or switch to telephone/video",
     "Medium": "Send an extra reminder (text, or letter if no mobile)",
@@ -85,6 +89,12 @@ def run(cfg: ModelConfig, log=print) -> dict:
     train, valid, test = (df[df["dataset_split"] == s].copy() for s in ("train", "valid", "test"))
     log(f"  rows: train {len(train):,} | valid {len(valid):,} | test {len(test):,} | DNA rate {df.target_dna.mean():.2%}")
     num, cat = dd.feature_list(cfg.exclude)
+    # a feed the trust does not send (for example check-in times) leaves a feature blank everywhere:
+    # leave it out rather than give the trees a column with nothing in it
+    empty = [c for c in num if c in train and pd.to_numeric(train[c], errors="coerce").notna().sum() == 0]
+    if empty:
+        log(f"  left out (no data in training): {', '.join(empty)}")
+        num = [c for c in num if c not in empty]
     y_te = test["target_dna"].to_numpy()
 
     # ---------------- 6. baseline, then LightGBM ----------------
@@ -141,11 +151,15 @@ def run(cfg: ModelConfig, log=print) -> dict:
     imp = ex.global_importance(shap_all.loc[test.index])
 
     band = np.where(p_all >= thr, "High", np.where(p_all >= thr_med, "Medium", "Low"))
+    from dna.scoring import history_floor
+    band = np.where(history_floor(df), "High", band)   # same rule as live scoring
     preds = pd.DataFrame({
         "appointment_id": df["appointment_id"], "model_version": version,
         "scored_at": pd.Timestamp.now().floor("s"), "dataset_split": df["dataset_split"],
         "risk_score": np.round(p_all, 5), "risk_band": band, "flagged": (band == "High").astype(int),
-        "suggested_action": pd.Series(band, index=df.index).map(ACTIONS),
+        "suggested_action": np.where(df.get("prior_turned_away", pd.Series(0, index=df.index)).fillna(0).gt(0)
+                                     & (band != "Low"), pd.Series(band, index=df.index).map(ACTIONS_LATE),
+                                     pd.Series(band, index=df.index).map(ACTIONS)),
         "actual_dna": df["target_dna"],
     }).join(reasons.drop(columns="appointment_id"))
 
@@ -283,9 +297,13 @@ def _report_md(version, cfg, best, grid, mtab, calib, fair, abl, imp, value, ex_
     if len(reviews):
         calib_bad = reviews[reviews["status"].str.contains("calibration")]
         s.append("**Findings needing review.**\n")
+        # overall recall is the same for every row (recall / recall_ratio); take it from a row where the
+        # ratio is not zero, so a group with no DNAs flagged cannot cause a division by zero
+        nz = fair[fair["recall_ratio"] > 0]
+        overall_recall = float((nz["recall"] / nz["recall_ratio"]).iloc[0]) if len(nz) else 0.0
         for _, r in reviews.iterrows():
             s.append(f"- *{fa.AUDIT_DIMENSIONS.get(r['dimension'], r['dimension'])}: {r['group']}*: {r['status'][8:]}. "
-                     f"{r['recall']:.0%} of this group's DNAs are flagged, against {r.recall / r.recall_ratio:.0%} overall "
+                     f"{r['recall']:.0%} of this group's DNAs are flagged, against {overall_recall:.0%} overall "
                      f"(ratio {r.recall_ratio:.2f}, 95% CI {r.recall_ratio_lo:.2f}–{r.recall_ratio_hi:.2f}). "
                      f"Real DNA rate {r.dna_rate:.1%}, calibration {r.calib_ratio:.2f}.")
         watch = rep[rep["status"].str.startswith("WATCH")]

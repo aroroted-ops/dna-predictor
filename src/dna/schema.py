@@ -42,6 +42,7 @@ TABLES: dict[tuple[str, str], dict] = {
     ("raw", "reminders"): {"columns": [(c, "text", True) for c in [
         "appointment_id", "sent_datetime", "channel", "delivery_status"]]},
     ("raw", "sites"): {"columns": [(c, "text", True) for c in ["site_code", "site_name", "postcode"]]},
+    ("raw", "arrivals"): {"columns": [(c, "text", True) for c in ["appointment_id", "arrival_datetime", "seen_datetime"]]},
 
     # ---------------- REF ----------------
     ("ref", "known_incidents"): {"columns": [
@@ -76,7 +77,9 @@ TABLES: dict[tuple[str, str], dict] = {
         ("cancellation_date", "date", True), ("attendance_code", "code", False), ("outcome_group", "code", False),
         ("is_first_attendance", "flag", False), ("consultation_medium", "code", False),
         ("lead_time_days", "int", False), ("is_dna", "flag", False), ("is_attended", "flag", False),
-        ("is_cancelled", "flag", False), ("cancelled_by", "code", True), ("extract_timestamp", "datetime", True)],
+        ("is_cancelled", "flag", False), ("cancelled_by", "code", True), ("extract_timestamp", "datetime", True),
+        # from the optional arrivals feed (check-in kiosk / reception): minutes after the slot start
+        ("arrival_datetime", "datetime", True), ("seen_datetime", "datetime", True), ("minutes_late", "real", True)],
         "pk": ["appointment_id"],
         "indexes": [["patient_id", "appointment_datetime"], ["clinic_code", "appointment_datetime"]]},
     ("clean", "reminders"): {"columns": [
@@ -94,6 +97,7 @@ TABLES: dict[tuple[str, str], dict] = {
         ("is_first_attendance", "flag", False), ("consultation_medium", "code", False),
         ("lead_time_days", "int", False), ("day_of_week", "int", False), ("hour_of_day", "int", False),
         ("month", "int", False), ("prior_appointments", "int", False), ("prior_dnas", "int", False),
+        ("prior_late_seen", "int", True), ("prior_turned_away", "int", True), ("prior_avg_minutes_late", "real", True),
         ("prior_dna_rate", "real", False), ("prior_patient_cancellations", "int", False),
         ("days_since_last_appointment", "int", True), ("clinic_dna_rate_90d", "real", True),
         # context only, NOT model features

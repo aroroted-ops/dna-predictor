@@ -157,8 +157,10 @@ def clean_patients(raw: pd.DataFrame, dq: DQLog, maps: dict, date_formats: list[
     raw_dec = df["deprivation_decile"].fillna("").astype(str).str.strip()
     dec = pd.to_numeric(raw_dec, errors="coerce")
     good = dec.notna() & (dec == dec.round()) & dec.between(1, 10)
-    dq.check(df, raw_dec.eq(""), table=t, name="deprivation_decile present", dimension="completeness",
-             action="flag", threshold=0.05, key=K)
+    # blanks are expected for patients new to the area; they are filled from the postcode later
+    # (add_geography), and the hard limit is checked after that fill
+    dq.check(df, raw_dec.eq(""), table=t, name="deprivation_decile present in extract", dimension="completeness",
+             action="flag", threshold=0.05, key=K, warn_only=True)
     dq.check(df, ~good & raw_dec.ne(""), table=t, name="deprivation_decile is a whole number 1–10 (nulled)",
              dimension="validity", action="fix", threshold=0.01, key=K)
     df["deprivation_decile"] = dec.where(good).astype("Int64")
@@ -380,6 +382,7 @@ def add_geography(patients: pd.DataFrame, clinics: pd.DataFrame, sites: pd.DataF
     p["lsoa_code"] = None
     c["site_postcode"] = None
     if lookup is None or lookup.empty:
+        _deprivation_gate(p, dq)
         return p, c
     lk = lookup.set_index("postcode")
 
@@ -399,6 +402,7 @@ def add_geography(patients: pd.DataFrame, clinics: pd.DataFrame, sites: pd.DataF
         p["deprivation_decile"] = p["deprivation_decile"].astype("Int64").where(~fill, imd.astype("Int64"))
         p.loc[fill, "deprivation_source"] = "postcode"
 
+    _deprivation_gate(p, dq)
     if sites is not None and len(sites):
         s = sites.set_index("site_code")
         sc = c["site_code"].astype(str).str.upper()
@@ -409,3 +413,67 @@ def add_geography(patients: pd.DataFrame, clinics: pd.DataFrame, sites: pd.DataF
                  dimension="consistency", action="flag", threshold=0.0, key="clinic_code", warn_only=True,
                  detail="not located: distance for this clinic falls back to the extract's own figure")
     return p, c
+
+
+def _deprivation_gate(p: pd.DataFrame, dq: DQLog) -> None:
+    """After any postcode fill: warn above 5% blank, stop the run above 25% (a broken extract)."""
+    blank = p["deprivation_decile"].isna()
+    dq.check(p, blank, table="clean.patients", name="deprivation_decile known (after postcode fill)",
+             dimension="completeness", action="flag", threshold=0.05, key="patient_id", warn_only=True,
+             detail="the model treats a blank decile as unknown")
+    dq.check(p, blank, table="clean.patients", name="deprivation_decile blank on more than 25% of patients",
+             dimension="completeness", action="flag", threshold=0.25, key=None)
+
+
+# --------------------------------------------------------------------------- arrivals (optional)
+LATE_CLOCK_MINUTES = 30   # an "on time" code with a check-in this late is probably miscoded
+
+
+def add_arrivals(appts: pd.DataFrame, raw: pd.DataFrame | None, dq: DQLog, datetime_formats: list[str],
+                 clinics: pd.DataFrame) -> pd.DataFrame:
+    """Join check-in (arrival) and called-in (seen) times onto appointments and work out minutes late.
+
+    The attendance code stays the official record; the clock is used for the minutes-late history
+    feature and for checks that the two agree. Without an arrivals feed the columns stay empty.
+    """
+    a = appts.copy()
+    a["arrival_datetime"] = pd.NaT
+    a["seen_datetime"] = pd.NaT
+    a["minutes_late"] = np.nan
+    if raw is None or raw.empty:
+        return a
+    t, K = "clean.arrivals", "appointment_id"
+    df = raw.copy()
+    df["appointment_id"] = df["appointment_id"].fillna("").astype(str).str.strip()
+    arr = parse_dates(df["arrival_datetime"], datetime_formats)
+    seen = parse_dates(df["seen_datetime"].fillna(""), datetime_formats)
+    df = dq.check(df.assign(_arr=arr, _seen=seen), arr.isna(), table=t, name="arrival_datetime parseable",
+                  dimension="validity", threshold=0.02, key=K)
+    dup = df.duplicated(K, keep="last")
+    dq.check(df, dup, table=t, name="one arrival per appointment (kept last)", dimension="uniqueness",
+             action="fix", threshold=0.02)
+    df = df.loc[~dup]
+    known = df[K].isin(set(a["appointment_id"]))
+    df = dq.check(df, ~known, table=t, name="arrival matches an appointment", dimension="integrity",
+                  threshold=0.02, key=K)
+    dq.check(df, df["_seen"].notna() & (df["_seen"] < df["_arr"]), table=t,
+             name="seen_datetime not before arrival", dimension="consistency", action="flag",
+             threshold=0.02, key=K, warn_only=True, detail="clock error or miscoded visit")
+
+    a = a.drop(columns=["arrival_datetime", "seen_datetime"]).merge(
+        df[[K, "_arr", "_seen"]].rename(columns={"_arr": "arrival_datetime", "_seen": "seen_datetime"}),
+        on=K, how="left")
+    a["minutes_late"] = ((a["arrival_datetime"] - a["appointment_datetime"]).dt.total_seconds() / 60).round(1)
+
+    code, mins = a["attendance_code"].astype(str), a["minutes_late"]
+    face = a["consultation_medium"].astype(str).str.lower().str.startswith("face")
+    dq.check(a, code.eq("5") & (mins > LATE_CLOCK_MINUTES), table="clean.appointments",
+             name=f"code 5 (on time) but checked in over {LATE_CLOCK_MINUTES} min late", dimension="consistency",
+             action="flag", threshold=0.01, key=K, warn_only=True, detail="the code is kept; check the PAS entry")
+    dq.check(a, code.eq("7") & (mins <= 0), table="clean.appointments",
+             name="code 7 (late, not seen) but checked in on time", dimension="consistency", action="flag",
+             threshold=0.01, key=K, warn_only=True, detail="the code is kept; check the PAS entry")
+    dq.check(a, code.eq("6") & face & mins.isna(), table="clean.appointments",
+             name="code 6 (late, seen) with no check-in record", dimension="completeness", action="flag",
+             threshold=0.01, key=K, warn_only=True)
+    return a

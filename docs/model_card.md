@@ -1,6 +1,6 @@
 # Model card: DNA (missed appointment) risk model
 
-*THE DISTINCT 5 Ltd, demonstrator. Version `dna-lgbm-20261210-161634` (10 December 2026; replaces `dna-lgbm-20261209-215904`, kept for rollback), trained on synthetic data: the original 2-year warehouse plus the new-site (pack 02) and operational-shock (pack 04) data from Jul–Nov 2026, with incident days excluded. See `docs/outlier_validation.md`.*
+*THE DISTINCT 5 Ltd, demonstrator. Version `dna-lgbm-20261215-031637` (15 December 2026; replaces `dna-lgbm-20261210-161634`, kept for rollback), trained on synthetic data: the original 2-year warehouse plus the new-site (pack 02) and operational-shock (pack 04) data from Jul–Nov 2026, with incident days excluded. See `docs/outlier_validation.md`.*
 
 ## What it does
 For each outpatient appointment, 7 days before it is due, the model estimates the probability that the patient will not attend (CDS attendance code 3 or 7). It then gives:
@@ -27,6 +27,44 @@ For each outpatient appointment, 7 days before it is due, the model estimates th
 | Explanations | Exact TreeSHAP from LightGBM (`pred_contrib`). Values add up to the score. Age and deprivation are shown to staff only as a neutral "patient and area profile" reason |
 | Call thresholds | Set on the scored site's own validation data (top 10% High, next 15% Medium), so a higher-DNA site does not take another site's call capacity |
 | Out-of-range flag | Every score lists any input outside the training range, or any category not seen in training |
+
+## Change on 15 December 2026: late arrivals and first-time patients
+Trained on the main data, packs 02 and 04, plus two new datasets: 2,500 patients who often arrive late
+(`data/late_patients`) and 6,000 patients on their first visit (`data/first_time_patients`).
+
+- **Missed appointment = codes 3 and 7.** "Arrived late and could not be seen" (7) counts as a missed appointment, as
+  it already did, and `prior_dnas` counts the same codes. This matches NHS England's activity return, which counts
+  patients who gave no warning and those who arrived too late to be seen. Code 6 (late but seen) is not a DNA.
+- **New features:** `prior_late_seen` (earlier code 6), `prior_turned_away` (earlier code 7, monotone: never lowers
+  risk), and `prior_avg_minutes_late` from the optional check-in feed. A feature with no data in training (a trust
+  without the feed) is left out automatically.
+- **New reasons and action:** "turned away for arriving late twice", "usually arrives about 12 min late". A
+  High or Medium patient who has been turned away before gets "advise arriving 15 min early; give travel and parking
+  info" instead of a confirm call. First visits say "first appointment – no attendance history".
+- **History floor:** a patient who missed at least half of 4 or more past appointments is always High (the score is
+  unchanged). Trees cannot extrapolate past training data, so an extreme history could otherwise land in Medium.
+  It raised 0.1% of the main test set.
+
+Same held-out rows, old (10 Dec) vs new (15 Dec) model:
+
+| Rows | n | ROC AUC old | ROC AUC new | DNAs reached, top 10% old | new |
+|---|---|---|---|---|---|
+| All test rows | 34,291 | 0.679 | 0.682 | 26.3% | 26.5% |
+| Main data | 26,410 | 0.649 | 0.649 | 23.3% | 22.7% |
+| Late-arrival patients | 1,895 | 0.641 | **0.683** | 24.4% | **31.9%** |
+| First-time patients | 899 | 0.635 | 0.640 | 22.8% | 19.0% |
+| 02 new site | 3,000 | 0.625 | 0.622 | 18.1% | 17.9% |
+| 04 operational shocks | 2,087 | 0.580 | 0.594 | 17.5% | 17.5% |
+
+Training on the late-arrival data without the three new features gave 0.648 on the late rows, so most of that gain
+comes from the features. On late-arrival patients the average predicted risk now matches reality (11.8% vs 11.2%,
+from 9.1%), and patients who are often turned away score 0.29-0.31 against 0.14-0.16 before (actual 0.39-0.44).
+
+First-time patients remain hard: ROC AUC 0.64 against a best possible 0.77. The missing signal is the referral
+pathway (2-week-wait 2.9% DNA, routine 11.2%), which the extract does not carry. Adding referral priority to the
+trust extract is the next improvement. Calibration for new patients is within 0.8-1.25 for every age band and
+deprivation group except age 80+ (1.29, 38 DNAs, wide interval) and blank deprivation (0.78, patients new to the area;
+the postcode lookup fills most of these at a real trust).
 
 ## Change on 10 December 2026: distance per appointment
 `distance_km` is now worked out for each appointment, from the patient's postcode to the site of the clinic booked,

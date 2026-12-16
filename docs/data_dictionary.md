@@ -32,6 +32,12 @@ site_code, site_name, postcode: one row per hospital site. Needed for per-appoin
   index rank. Postcodes with no grid reference (99.999999) count as not found.
 - `travel_times` (optional): `postcode_district`, `site_code`, `drive_minutes`, `public_transport_minutes`.
 
+### arrivals (optional source)
+appointment_id, arrival_datetime (check-in), seen_datetime (called in; blank if turned away). From a check-in kiosk
+or reception system. `minutes_late` = check-in minus slot start. Checks (WARN, the attendance code is kept as the
+official record): code 5 but checked in over 30 minutes late; code 7 but checked in on time; code 6 with no check-in
+record; seen before check-in.
+
 ### appointments
 | Field | Notes |
 |---|---|
@@ -67,6 +73,8 @@ Every feature is knowable at the **prediction cutoff**, which is 7 days before t
 |---|---|
 | age_at_appointment, age_band | Age on the appointment date |
 | sex, deprivation_decile, has_mobile | From the patient record |
+| prior_late_seen, prior_turned_away | Earlier visits coded 6 (late, seen) and 7 (late, not seen) before the cutoff. Code 7 is also counted in prior_dnas, like the target |
+| prior_avg_minutes_late | Mean minutes late over earlier visits with a check-in time (early = 0). Blank without the arrivals feed |
 | distance_km | Straight-line km from the patient's postcode to the site of the clinic booked (per appointment). Falls back to the extract's figure when either postcode is not in the lookup |
 | treatment_function_code, site_code, slot_minutes | From the clinic |
 | is_first_attendance, consultation_medium, lead_time_days | From the booking |
@@ -81,6 +89,7 @@ Context-only columns, which are **not** model inputs: `clinic_code`, `reminder_d
 - `clean.patients` gains `latitude`, `longitude` (the postcode centroid, as sensitive as the postcode itself), `lsoa_code` and `deprivation_source`.
 - `clean.sites` holds each site's postcode; `clean.clinics` gains `site_postcode`, `site_latitude`, `site_longitude`.
 - `ref.travel_times` holds the optional trust journey times, so live scoring uses them too.
+- Deprivation: a blank decile in the extract is a WARN (expected for patients new to the area); after the postcode fill, more than 5% blank is a WARN and more than 25% stops the run.
 - Data quality checks: site postcode valid, every clinic site has a postcode, patient postcode found in the lookup (WARN above 5% not found), deprivation filled from postcode, clinic site located.
 - Power BI `fact_area`: postcode district x site, at least 10 appointments per row, DNA counts of 1-7 blanked.
 

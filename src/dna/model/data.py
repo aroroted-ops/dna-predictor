@@ -11,6 +11,7 @@ NUMERIC = [
     "is_first_attendance", "lead_time_days", "day_of_week", "hour_of_day", "month",
     "prior_appointments", "prior_dnas", "prior_dna_rate", "prior_patient_cancellations",
     "days_since_last_appointment", "clinic_dna_rate_90d",
+    "prior_late_seen", "prior_turned_away", "prior_avg_minutes_late",
 ]
 CATEGORICAL = ["treatment_function_code", "site_code", "consultation_medium", "sex"]
 

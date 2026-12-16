@@ -1,0 +1,58 @@
+...s...FF......F....FFFF..F......F.clinic-list p95 4535 ms
+F
+=================================== FAILURES ===================================
+E   AssertionError: ({'date': '2031-01-01'}, 500, 'Internal Server Error')
+    assert 500 in {200}
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+/home/claude/dna/tests/integration/test_live_api.py:135: AssertionError: ({'date': '2031-01-01'}, 500, 'Internal Server Error')
+E   httpcore.ReadError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+E   httpx.ReadError: [Errno 104] Connection reset by peer
+/usr/local/lib/python3.13/site-packages/httpx/_transports/default.py:118: httpx.ReadError: [Errno 104] Connection reset by peer
+E   AssertionError: assert ('Standard reminder only' and False)
+     +  where False = isinstance(None, (<class 'str'>, <class 'list'>))
+     +    where None = <built-in method get of dict object at 0x7f2addac9a00>('reasons')
+     +      where <built-in method get of dict object at 0x7f2addac9a00> = {'appointment_id': 'ADHOC-82f99d43', 'patient_id': 'PAT0018337', 'clinic_code': 'CARD01', 'clinic_name': 'Cardiology Clinic 1', ...}.get
+/home/claude/dna/tests/integration/test_live_api.py:169: AssertionError: assert ('Standard reminder only' and False)
+E   AssertionError: ({'appointment_datetime': 'garbage'}, 500, 'Internal Server Error')
+    assert 500 in {422}
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+/home/claude/dna/tests/integration/test_live_api.py:193: AssertionError: ({'appointment_datetime': 'garbage'}, 500, 'Internal Server Error')
+E   httpcore.ReadError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+E   httpx.ReadError: [Errno 104] Connection reset by peer
+/usr/local/lib/python3.13/site-packages/httpx/_transports/default.py:118: httpx.ReadError: [Errno 104] Connection reset by peer
+E   AssertionError: ({'appointment_datetime': '2026-07-06T09:30:00+01:00'}, 500, 'Internal Server Error')
+    assert 500 in {200, 422}
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+/home/claude/dna/tests/integration/test_live_api.py:193: AssertionError: ({'appointment_datetime': '2026-07-06T09:30:00+01:00'}, 500, 'Internal Server Error')
+E   httpcore.ReadError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+E   httpx.ReadError: [Errno 104] Connection reset by peer
+/usr/local/lib/python3.13/site-packages/httpx/_transports/default.py:118: httpx.ReadError: [Errno 104] Connection reset by peer
+E   AssertionError: ({'appointment_datetime': '2099-07-06T09:30'}, 200, '{"appointment_id":"ADHOC-e3984d6e","patient_id":"PAT0018337","cli...ogy","slot_minutes":15,"appointment_datetime":"2099-07-06T09:30","age_band":"80+","is_first_attendance":0,"consultati')
+    assert 200 in {422}
+     +  where 200 = <Response [200 OK]>.status_code
+/home/claude/dna/tests/integration/test_live_api.py:193: AssertionError: ({'appointment_datetime': '2099-07-06T09:30'}, 200, '{"appointment_id":"ADHOC-e3984d6e","patient_id":"PAT0018337","cli...ogy","slot_minutes":15,"appointment_datetime":"2099-07-06T09:30","age_band":"80+","is_first_attendance":0,"consultati')
+E   AssertionError: assert 200 == 422
+     +  where 200 = <Response [200 OK]>.status_code
+     +    where <Response [200 OK]> = get('/api/reminders/log', params={'limit': -5})
+     +      where get = <httpx.Client object at 0x7f2ade24c050>.get
+/home/claude/dna/tests/integration/test_live_api.py:255: AssertionError: assert 200 == 422
+E   assert 4.535047857350037 < 2.0
+/home/claude/dna/tests/integration/test_live_api.py:285: assert 4.535047857350037 < 2.0
+=========================== short test summary info ============================
+FAILED tests/integration/test_live_api.py::test_clinic_list_bad_and_edge_inputs[params0-ok0]
+FAILED tests/integration/test_live_api.py::test_clinic_list_bad_and_edge_inputs[params1-ok1]
+FAILED tests/integration/test_live_api.py::test_pas_score_happy_path - Assert...
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override3-expected3]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override4-expected4]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override5-expected5]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override6-expected6]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override9-expected9]
+FAILED tests/integration/test_live_api.py::test_reminder_log_limit_validation
+FAILED tests/integration/test_live_api.py::test_latency_budget - assert 4.535...
+10 failed, 25 passed, 1 skipped in 61.88s (0:01:01)

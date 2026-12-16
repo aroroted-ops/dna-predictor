@@ -1,0 +1,14 @@
+OK   clean.appointments: 207,396 rows identical
+OK   clean.clinics: 45 rows identical
+OK   clean.patients: 60,000 rows identical
+OK   clean.reminders: 115,811 rows identical
+OK   clean.sites: 3 rows identical
+OK   mart.clinic_daily: 23,406 rows identical
+OK   mart.daily_incidents: 0 rows identical
+OK   mart.dna_features: 176,071 rows identical
+FAIL mart.dna_predictions: rows 176071 vs 0, cols diff set()
+FAIL mart.fairness_metrics: rows 21 vs 0, cols diff set()
+OK   ref.attendance_codes: 7 rows identical
+OK   ref.known_incidents: 0 rows identical
+OK   ref.travel_times: 0 rows identical
+PARITY FAILED 2

@@ -1,0 +1,16 @@
+run 20261215-034441-39f525 | db=sqlite | mapping=synthetic
+  raw.patients          6,000 rows
+  raw.clinics              39 rows
+  raw.sites                 0 rows
+  raw.appointments      6,625 rows
+  raw.reminders         4,309 rows
+  raw.arrivals              0 rows
+  postcode lookup      not found (data/first_time_patients/postcode_lookup.csv); using the extract's distance figures
+  clean.clinics             39 rows
+  clean.patients         6,000 rows
+  clean.appointments     6,625 rows
+  clean.reminders        4,309 rows
+  mart.dna_features        6,000 rows (DNA rate 8.95%; 0 excluded from training by incidents)
+  mart.clinic_daily        3,473 rows
+  distance per appointment: 0.0% from postcodes, 100.0% from the extract, 0.0% unknown
+  SUCCESS in 0.9s | 0 rows quarantined, 698 fixed/flagged rows logged | report: reports/dq_report_20261215-034441-39f525.md

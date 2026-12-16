@@ -1,0 +1,8 @@
+Value case (typical trust, central, recommended policy): 2,625 DNAs prevented, net £151,895/yr, ROI 135%, 3-yr NPV £395,553 -> reports/value/
+Exported: fact_appointment 176,071, dim_clinic 45, dim_site 3, fact_area 90, fact_clinic_daily 23,406, fact_upcoming 4,232, fact_actions 28, fact_reminders 6, fact_fairness 21, fact_incidents 0, model_runs 1, roi_assumptions 14, roi_scenarios 384, roi_cashflow 24, roi_sensitivity 11, dim_date 745
+TMDL: 16 tables, 12 what-if parameters, 66 measures -> powerbi/model.tmdl (data folder /home/claude/dna/powerbi/data/)
+Previews: /home/claude/dna/powerbi/preview_value.png, /home/claude/dna/powerbi/preview_model.png, /home/claude/dna/powerbi/preview_location.png
+
+real	0m7.358s
+user	0m6.713s
+sys	0m0.479s

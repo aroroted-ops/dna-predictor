@@ -1,0 +1,2 @@
+sqlite:   test: baseline AUC 0.6467 | LightGBM AUC 0.6486, PR-AUC 0.1324, top-10% recall 20.0%, precision 17.3%
+postgresql+psycopg2:   test: baseline AUC 0.6467 | LightGBM AUC 0.6486, PR-AUC 0.1324, top-10% recall 20.0%, precision 17.3%

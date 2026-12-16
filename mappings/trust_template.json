@@ -80,6 +80,15 @@
                 "channel": "CHANNEL",
                 "delivery_status": "STATUS"
             }
+        },
+        "arrivals": {
+            "file": "arrivals.csv",
+            "required": false,
+            "columns": {
+                "appointment_id": "APPOINTMENT_ID",
+                "arrival_datetime": "ARRIVAL_DATETIME",
+                "seen_datetime": "SEEN_DATETIME"
+            }
         }
     },
     "value_maps": {
@@ -136,5 +145,6 @@
             "sites file: one row per hospital site with its postcode. Without it, distance falls back to distance_km from the extract.",
             "travel_times (optional): CSV with postcode_district, site_code, drive_minutes, public_transport_minutes, for example from the DfT journey time statistics or the trust's routing tool. Without it, drive time is estimated from distance."
         ]
-    }
+    },
+    "_notes_arrivals": "arrivals (optional): one row per face-to-face visit with the check-in time and the time the patient was called in, for example from the check-in kiosk or reception system. Enables 'usually arrives X minutes late' and checks that late-arrival codes match the clock."
 }

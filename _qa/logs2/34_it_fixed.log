@@ -1,0 +1,16 @@
+/home/claude/dna2_fixed/tests/integration/test_live_api.py:288: assert 4.649019140199971 < 2.0
+/home/claude/dna2_fixed/tests/integration/test_notify_contract.py:147: AssertionError: two texts sent with different references ['APT0000001-a92d565cae4349a4', 'APT0000001-d8d7c482712e417f']
+/home/claude/dna2_fixed/tests/integration/test_notify_contract.py:157: AssertionError: no delivery-status update path: reminder_log stays at 'created' forever
+FAILED tests/integration/test_live_api.py::test_latency_budget - assert 4.649...
+FAILED tests/integration/test_notify_contract.py::test_retry_of_same_reminder_is_idempotent
+FAILED tests/integration/test_notify_contract.py::test_delivery_status_is_followed_up
+3 failed, 43 passed, 2 skipped in 35.57s
+/home/claude/dna2_fixed/tests/integration/test_live_api.py:288: assert 4.578043617300011 < 2.0
+/home/claude/dna2_fixed/tests/integration/test_notify_contract.py:147: AssertionError: two texts sent with different references ['APT0000001-13f6d43365294444', 'APT0000001-a7e619b48cea4a49']
+/home/claude/dna2_fixed/tests/integration/test_notify_contract.py:157: AssertionError: no delivery-status update path: reminder_log stays at 'created' forever
+FAILED tests/integration/test_live_api.py::test_latency_budget - assert 4.578...
+FAILED tests/integration/test_notify_contract.py::test_retry_of_same_reminder_is_idempotent
+FAILED tests/integration/test_notify_contract.py::test_delivery_status_is_followed_up
+3 failed, 44 passed, 1 skipped in 31.53s
+after connection drop 1: 200
+after connection drop 2: 200

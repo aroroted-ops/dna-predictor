@@ -1,0 +1,161 @@
+diff -ru dna2/src/dna/api/app.py dna2_fixed/src/dna/api/app.py
+--- dna2/src/dna/api/app.py	2026-12-10 19:21:11.000000000 +0000
++++ dna2_fixed/src/dna/api/app.py	2026-12-15 03:56:29.236724165 +0000
+@@ -29,7 +29,7 @@
+ import numpy as np
+ import pandas as pd
+ from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+-from fastapi.responses import FileResponse
++from fastapi.responses import FileResponse, JSONResponse
+ from fastapi.staticfiles import StaticFiles
+ from pydantic import BaseModel, Field
+ 
+@@ -75,6 +75,22 @@
+     consultation_medium: Literal["Face to face", "Telephone", "Video"] = "Face to face"
+ 
+ 
++MAX_HORIZON_DAYS = 730
++
++
++def _parse_local(value: str, field: str) -> pd.Timestamp:
++    """ISO date/time from a PAS. Offsets (Z, +01:00) are converted to UK local time; anything unparseable is a 422."""
++    try:
++        ts = pd.Timestamp(value)
++    except (ValueError, TypeError):
++        raise HTTPException(422, f"{field} must be an ISO date or date-time, e.g. 2026-07-06T09:30")
++    if pd.isna(ts):
++        raise HTTPException(422, f"{field} is empty")
++    if ts.tzinfo is not None:
++        ts = ts.tz_convert("Europe/London").tz_localize(None)
++    return ts
++
++
+ def _records(df: pd.DataFrame) -> list[dict]:
+     df = df.copy()
+     for c in df.columns:
+@@ -127,7 +143,11 @@
+     @app.middleware("http")
+     async def security_and_logging(request: Request, call_next):
+         t0 = time.perf_counter()
+-        response = await call_next(request)
++        try:
++            response = await call_next(request)
++        except Exception:
++            logging.getLogger("dna.errors").exception("unhandled error on %s %s", request.method, request.url.path)
++            response = JSONResponse({"detail": "Internal error. It has been logged."}, status_code=500)
+         path = request.url.path
+         for k, v in SECURITY_HEADERS.items():
+             response.headers.setdefault(k, v)
+@@ -226,7 +246,8 @@
+                 "medium": int((summary_src["risk_band"] == "Medium").sum()),
+                 "expected_dnas": round(float(summary_src["risk_score"].sum()), 1),
+                 "minutes_at_risk": int(round((summary_src["risk_score"] * summary_src["slot_minutes"]).sum())),
+-                "actioned": int(s.loc[s["risk_band"] != "Low", "status_code"].notna().sum()),
++                "actioned": int(actions_df(summary_src.loc[summary_src["risk_band"] != "Low", "appointment_id"].tolist())
++                                ["appointment_id"].nunique()),
+             },
+             "clinics": _records(by_clinic),
+             "appointments": _records(s.drop(columns=["patient_id"]).assign(patient_ref=s["patient_id"])),
+@@ -238,9 +259,12 @@
+             raise HTTPException(404, f"Unknown patient {appt.patient_id}")
+         if appt.clinic_code not in set(scorer.clinics["clinic_code"]):
+             raise HTTPException(404, f"Unknown clinic {appt.clinic_code}")
++        when = _parse_local(appt.appointment_datetime, "appointment_datetime")
++        booked = _parse_local(appt.booking_date, "booking_date").normalize()
++        if when > scorer.as_of + pd.Timedelta(days=MAX_HORIZON_DAYS):
++            raise HTTPException(422, f"appointment_datetime is more than {MAX_HORIZON_DAYS} days ahead")
+         t = pd.DataFrame([{**appt.model_dump(), "is_first_attendance": int(appt.is_first_attendance),
+-                           "appointment_datetime": pd.Timestamp(appt.appointment_datetime),
+-                           "booking_date": pd.Timestamp(appt.booking_date)}])
++                           "appointment_datetime": when, "booking_date": booked}])
+         if t["booking_date"].iloc[0] > t["appointment_datetime"].iloc[0]:
+             raise HTTPException(422, "booking_date is after appointment_datetime")
+         return _records(scorer.score(t))[0]
+@@ -297,6 +321,7 @@
+         if body.template_key not in reminders.templates:
+             raise HTTPException(422, f"Unknown template. Options: {list(reminders.templates)}")
+         a = scorer.appts.set_index("appointment_id")
++        body.appointment_ids = list(dict.fromkeys(body.appointment_ids))  # a double-click or retry never texts twice
+         missing = [i for i in body.appointment_ids if i not in a.index]
+         if missing:
+             raise HTTPException(404, f"Unknown appointments: {missing[:5]}")
+@@ -325,7 +350,7 @@
+                                                                for r in results), "results": results}
+ 
+     @app.get("/api/reminders/log", dependencies=[Depends(api_key)])
+-    def reminder_log(limit: int = Query(100, le=1000)):
++    def reminder_log(limit: int = Query(100, ge=1, le=1000)):
+         r = reminders_df().sort_values("requested_at", ascending=False).head(limit)
+         return _records(r)
+ 
+diff -ru dna2/src/dna/db.py dna2_fixed/src/dna/db.py
+--- dna2/src/dna/db.py	2026-12-10 19:21:11.000000000 +0000
++++ dna2_fixed/src/dna/db.py	2026-12-15 03:56:29.236858625 +0000
+@@ -16,6 +16,9 @@
+ class Warehouse:
+     def __init__(self, url: str):
+         kwargs = {"fast_executemany": True} if url.startswith("mssql") else {}
++        if not url.startswith("sqlite"):
++            # serverless Postgres (Neon) and Azure SQL drop idle connections: test before use, recycle every 5 min
++            kwargs.update(pool_pre_ping=True, pool_recycle=300)
+         self.engine = create_engine(url, **kwargs)
+         self.dialect = self.engine.dialect.name  # sqlite | mssql | postgresql
+ 
+diff -ru dna2/src/dna/model/data.py dna2_fixed/src/dna/model/data.py
+--- dna2/src/dna/model/data.py	2026-12-15 03:35:03.000000000 +0000
++++ dna2_fixed/src/dna/model/data.py	2026-12-15 03:56:29.248175541 +0000
+@@ -44,7 +44,9 @@
+         if f.empty:
+             raise RuntimeError(f"mart.dna_features is empty in {url}. Run the pipeline first.")
+         frames.append(f.assign(source=("main" if i == 0 else url.split("///")[-1])))
+-    df = prepare(pd.concat(frames, ignore_index=True))
++    # databases return SELECT * rows in no fixed order, and LightGBM results depend on row order
++    df = prepare(pd.concat(frames, ignore_index=True).sort_values(["source", "appointment_id"], kind="stable")
++                 .reset_index(drop=True))
+     if extra_dbs:  # split each source by its own dates, so every source has a train, valid and latest test period
+         keep = df["exclude_from_training"].fillna(0).astype(int).eq(0) if "exclude_from_training" in df \
+             else pd.Series(True, index=df.index)
+diff -ru dna2/src/dna/scoring.py dna2_fixed/src/dna/scoring.py
+--- dna2/src/dna/scoring.py	2026-12-15 03:35:04.000000000 +0000
++++ dna2_fixed/src/dna/scoring.py	2026-12-15 03:56:29.248117730 +0000
+@@ -159,12 +159,13 @@
+         """Score appointments. `targets` needs: appointment_id, patient_id, clinic_code,
+         appointment_datetime, booking_date, is_first_attendance, consultation_medium."""
+         if targets.empty:
+-            return pd.DataFrame()
++            return pd.DataFrame(columns=SCORE_COLUMNS)
+         t = targets[["appointment_id", "patient_id", "clinic_code", "appointment_datetime", "booking_date",
+                      "is_first_attendance", "consultation_medium"]].copy()
+         t["lead_time_days"] = (t["appointment_datetime"].dt.normalize() - pd.to_datetime(t["booking_date"])).dt.days
+         t["prediction_cutoff"] = self.as_of
+-        t = features.assemble_features(t, self.appts, self.patients, self.clinics, self.travel)
++        hist = self.appts[self.appts["patient_id"].isin(t["patient_id"]) | self.appts["clinic_code"].isin(t["clinic_code"])]
++        t = features.assemble_features(t, hist, self.patients, self.clinics, self.travel)
+         t = dd.prepare(t)
+         sc = score_features(self.bundle, t)
+         risk, band, reasons = sc["risk_score"], sc["risk_band"].to_numpy(), sc[["appointment_id", "reason_1", "reason_2",
+@@ -185,7 +186,8 @@
+             "prior_turned_away": t.get("prior_turned_away"), "prior_late_seen": t.get("prior_late_seen"),
+             "distance_km": t["distance_km"], "distance_source": t["distance_source"],
+             "travel_minutes": t["travel_minutes"], "public_transport_minutes": t["public_transport_minutes"],
+-            "risk_score": np.round(risk.to_numpy(), 4), "risk_band": band, "suggested_action": action,
++            "risk_score": np.round(risk.to_numpy(), 4), "risk_band": band,
++            "history_floor": sc["history_floor"].to_numpy(), "suggested_action": action,
+             "out_of_range": sc["out_of_range"],
+         }).join(reasons.drop(columns="appointment_id"))
+         out["model_version"] = self.version
+@@ -210,6 +212,13 @@
+         return s
+ 
+ 
++SCORE_COLUMNS = ["appointment_id", "patient_id", "clinic_code", "clinic_name", "site_name", "specialty", "slot_minutes",
++                 "appointment_datetime", "age_band", "is_first_attendance", "consultation_medium", "lead_time_days",
++                 "has_mobile", "prior_dnas", "prior_appointments", "prior_turned_away", "prior_late_seen", "distance_km", "distance_source", "travel_minutes",
++                 "public_transport_minutes", "risk_score", "risk_band", "history_floor", "suggested_action", "out_of_range",
++                 "reason_1", "reason_2", "reason_3", "reason_text", "model_version"]
++
++
+ def mask_nhs(n) -> str:
+     s = str(n or "")
+     return f"*** *** {s[-4:]}" if len(s) == 10 else "not recorded"
+Only in dna2_fixed/src/dna: scoring.py.orig

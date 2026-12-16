@@ -1,0 +1,483 @@
+......................................................./usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad115c220>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad115c8b0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1083c40>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da2890>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+                  [100%]
+=============================== warnings summary ===============================
+tests/test_api.py::test_booked_appointments_are_loaded_and_not_trained_on
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/cursor.py:1315: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad164f880>
+    rows = dbapi_cursor.fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_api.py::test_booked_appointments_are_loaded_and_not_trained_on
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/cursor.py:1315: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad21522f0>
+    rows = dbapi_cursor.fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_geo.py::test_pipeline_without_lookup_falls_back
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/sql/compiler.py:2064: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da0e50>
+    pd[escaped_name] = params[bindparam.key]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_geo.py::test_pipeline_without_lookup_falls_back
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad161fb50>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_geo.py::test_pipeline_without_lookup_falls_back
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad150bd30>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_geo.py::test_pipeline_without_lookup_falls_back
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad150ba60>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_geo.py::test_pipeline_without_lookup_falls_back
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1865030>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_geo.py::test_pipeline_without_lookup_falls_back
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1867880>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_geo.py::test_pipeline_without_lookup_falls_back
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1865d50>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_geo.py::test_area_export_suppresses_small_numbers
+  /usr/local/lib/python3.13/re/__init__.py:167: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad150b6a0>
+    return _compile(pattern, flags).match(string)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_model.py::test_model_beats_random_and_is_calibrated
+  /usr/local/lib/python3.13/site-packages/pandas/core/strings/object_array.py:388: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da0a90>
+    f = lambda x: x.split(pat, n)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_model.py::test_model_beats_random_and_is_calibrated
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da1210>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_model.py::test_model_beats_random_and_is_calibrated
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da1f30>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_model.py::test_model_beats_random_and_is_calibrated
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad161f3d0>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_model.py::test_model_beats_random_and_is_calibrated
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1750: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da17b0>
+    flattened_processors[key](compiled_params[key])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_model.py::test_model_beats_random_and_is_calibrated
+  <frozen abc>:117: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1866890>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:645: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1867b50>
+    values = values.copy()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:645: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da1c60>
+    values = values.copy()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:2272: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da3d30>
+    return klass(values, ndim=ndim, placement=placement, refs=refs)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:2272: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1082020>
+    return klass(values, ndim=ndim, placement=placement, refs=refs)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:2272: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1867e20>
+    return klass(values, ndim=ndim, placement=placement, refs=refs)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:2272: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad18645e0>
+    return klass(values, ndim=ndim, placement=placement, refs=refs)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/core/arrays/datetimelike.py:474: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da35b0>
+    converted = ints_to_pydatetime(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/sqlalchemy/sql/compiler.py:2064: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad10823e0>
+    pd[escaped_name] = params[bindparam.key]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da0b80>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1080e50>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da25c0>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da3e20>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da32e0>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da23e0>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad10825c0>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1082890>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1080d60>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da2110>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da2020>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1081a80>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_outliers.py::test_outlier_packs_all_pass
+  /usr/local/lib/python3.13/site-packages/pandas/core/dtypes/inference.py:445: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da18a0>
+    hash(obj)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_production_refuses_weak_or_missing_key
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad10807c0>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_production_refuses_weak_or_missing_key
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad10835b0>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_production_refuses_weak_or_missing_key
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad10832e0>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_production_refuses_weak_or_missing_key
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1081e40>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_production_refuses_weak_or_missing_key
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da1990>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_production_refuses_weak_or_missing_key
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad1082110>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_production_refuses_weak_or_missing_key
+  /usr/local/lib/python3.13/site-packages/pandas/io/sql.py:1013: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad10808b0>
+    data = [dict(zip(keys, row, strict=True)) for row in data_iter]
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_production_refuses_weak_or_missing_key
+  <frozen abc>:117: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4ad0da1030>
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____________________________ test_health_and_meta _____________________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/health", "status": 200, "ms": 4.3}
+{"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/meta", "status": 200, "ms": 9.3}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/health", "status": 200, "ms": 4.3}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/meta", "status": 200, "ms": 9.3}
+_______________________________ test_clinic_list _______________________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 148.9}
+{"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 133.8}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 148.9}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 133.8}
+___________________ test_slot_offer_needs_cancellation_first ___________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 134.0}
+{"ts": "2026-12-15T02:56:37", "method": "POST", "path": "/api/appointments/APT10000599/actions", "status": 409, "ms": 7.1}
+{"ts": "2026-12-15T02:56:37", "method": "POST", "path": "/api/appointments/APT10000599/actions", "status": 200, "ms": 109.7}
+{"ts": "2026-12-15T02:56:37", "method": "POST", "path": "/api/appointments/APT10000599/actions", "status": 200, "ms": 121.6}
+{"ts": "2026-12-15T02:56:37", "method": "POST", "path": "/api/appointments/APT10000599/actions", "status": 422, "ms": 2.3}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 134.0}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "POST", "path": "/api/appointments/APT10000599/actions", "status": 409, "ms": 7.1}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "POST", "path": "/api/appointments/APT10000599/actions", "status": 200, "ms": 109.7}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "POST", "path": "/api/appointments/APT10000599/actions", "status": 200, "ms": 121.6}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:37", "method": "POST", "path": "/api/appointments/APT10000599/actions", "status": 422, "ms": 2.3}
+_______________ test_reminders_simulated_and_never_mention_risk ________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 215.1}
+{"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/reminders/send", "status": 200, "ms": 53.6}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 215.1}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/reminders/send", "status": 200, "ms": 53.6}
+__________________________ test_no_mobile_is_not_sent __________________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 182.0}
+{"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/reminders/send", "status": 200, "ms": 15.6}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 182.0}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/reminders/send", "status": 200, "ms": 15.6}
+___________________________ test_score_adhoc_booking ___________________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/score", "status": 200, "ms": 116.2}
+{"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/score", "status": 404, "ms": 7.4}
+{"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/score", "status": 422, "ms": 6.8}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/score", "status": 200, "ms": 116.2}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/score", "status": 404, "ms": 7.4}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/score", "status": 422, "ms": 6.8}
+_________________________ test_batch_scoring_persists __________________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/score/batch", "status": 200, "ms": 150.2}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "POST", "path": "/api/score/batch", "status": 200, "ms": 150.2}
+_________________________________ test_api_key _________________________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/meta", "status": 401, "ms": 1.9}
+{"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/meta", "status": 200, "ms": 7.4}
+{"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/health", "status": 200, "ms": 0.8}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/meta", "status": 401, "ms": 1.9}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/meta", "status": 200, "ms": 7.4}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:56:38", "method": "GET", "path": "/api/health", "status": 200, "ms": 0.8}
+___________________ test_production_headers_key_and_no_docs ____________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/api/health", "status": 200, "ms": 1.8}
+{"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/api/clinic-list", "status": 401, "ms": 1.9}
+{"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/api/clinic-list", "status": 401, "ms": 1.5}
+{"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 115.6}
+{"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/docs", "status": 404, "ms": 0.5}
+{"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/openapi.json", "status": 404, "ms": 0.4}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/api/health", "status": 200, "ms": 1.8}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/api/clinic-list", "status": 401, "ms": 1.9}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/api/clinic-list", "status": 401, "ms": 1.5}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 115.6}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/docs", "status": 404, "ms": 0.5}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/openapi.json", "status": 404, "ms": 0.4}
+_______________________ test_screen_has_no_inline_script _______________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/", "status": 200, "ms": 21.9}
+{"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/static/app.js", "status": 200, "ms": 1.6}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/", "status": 200, "ms": 21.9}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:13", "method": "GET", "path": "/static/app.js", "status": 200, "ms": 1.6}
+_____________________ test_access_log_has_no_query_or_body _____________________
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-15T02:57:14", "method": "GET", "path": "/api/health", "status": 200, "ms": 1.2}
+------------------------------ Captured log call -------------------------------
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:14", "method": "GET", "path": "/api/health", "status": 200, "ms": 1.2}
+INFO     dna.access:app.py:140 {"ts": "2026-12-15T02:57:14", "method": "GET", "path": "/api/health", "status": 200, "ms": 1.2}
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                  Stmts   Miss  Cover
+---------------------------------------------------------
+src/dna/__init__.py                       0      0   100%
+src/dna/api/__init__.py                   0      0   100%
+src/dna/api/app.py                      196     19    90%
+src/dna/dashboard/__init__.py             0      0   100%
+src/dna/dashboard/export.py             114     79    31%
+src/dna/dashboard/preview.py            189    189     0%
+src/dna/dashboard/tmdl.py                82      0   100%
+src/dna/db.py                            61      4    93%
+src/dna/dq.py                            40      0   100%
+src/dna/extract.py                       39      2    95%
+src/dna/features.py                      94      2    98%
+src/dna/generate_synthetic.py           235     11    95%
+src/dna/geo.py                          109     12    89%
+src/dna/incidents.py                     57      5    91%
+src/dna/model/__init__.py                 0      0   100%
+src/dna/model/compare.py                 59     59     0%
+src/dna/model/data.py                    45      5    89%
+src/dna/model/drift.py                   95      8    92%
+src/dna/model/explain.py                 81      1    99%
+src/dna/model/fairness.py                75     25    67%
+src/dna/model/metrics.py                 36      0   100%
+src/dna/model/report.py                 129      0   100%
+src/dna/model/run.py                    169     20    88%
+src/dna/model/train.py                   45      0   100%
+src/dna/nhs_number.py                    31      1    97%
+src/dna/pipeline.py                     111      2    98%
+src/dna/reminders.py                     85     14    84%
+src/dna/schema.py                        46     13    72%
+src/dna/scoring.py                      118     10    92%
+src/dna/transform.py                    260      2    99%
+src/dna/validation/__init__.py            0      0   100%
+src/dna/validation/outlier_suite.py     310     61    80%
+src/dna/value/__init__.py                 0      0   100%
+src/dna/value/roi.py                    101     46    54%
+---------------------------------------------------------
+TOTAL                                  3012    590    80%
+============================= slowest 8 durations ==============================
+9.97s call     tests/test_outliers.py::test_outlier_packs_all_pass
+8.50s setup    tests/test_api.py::test_booked_appointments_are_loaded_and_not_trained_on
+7.80s setup    tests/test_outliers.py::test_outlier_packs_all_pass
+5.87s setup    tests/test_model.py::test_model_beats_random_and_is_calibrated
+4.44s setup    tests/test_security.py::test_production_refuses_weak_or_missing_key
+2.25s setup    tests/test_pipeline.py::test_e2e_succeeds
+1.36s call     tests/test_geo.py::test_pipeline_geography_end_to_end
+1.09s call     tests/test_geo.py::test_pipeline_without_lookup_falls_back
+=========================== short test summary info ============================
+PASSED tests/test_api.py::test_booked_appointments_are_loaded_and_not_trained_on
+PASSED tests/test_api.py::test_health_and_meta
+PASSED tests/test_api.py::test_clinic_list
+PASSED tests/test_api.py::test_slot_offer_needs_cancellation_first
+PASSED tests/test_api.py::test_reminders_simulated_and_never_mention_risk
+PASSED tests/test_api.py::test_no_mobile_is_not_sent
+PASSED tests/test_api.py::test_score_adhoc_booking
+PASSED tests/test_api.py::test_scores_match_model_scoring_path
+PASSED tests/test_api.py::test_batch_scoring_persists
+PASSED tests/test_api.py::test_api_key
+PASSED tests/test_api.py::test_history_ties_are_order_independent
+PASSED tests/test_geo.py::test_normalise_postcode
+PASSED tests/test_geo.py::test_haversine_known_distance
+PASSED tests/test_geo.py::test_drive_estimate_rises_with_distance
+PASSED tests/test_geo.py::test_onspd_format_deciles_per_nation
+PASSED tests/test_geo.py::test_only_wanted_postcodes_kept
+PASSED tests/test_geo.py::test_wrong_lookup_format_is_explained
+PASSED tests/test_geo.py::test_distance_per_appointment_and_fallback
+PASSED tests/test_geo.py::test_trust_travel_times_win
+PASSED tests/test_geo.py::test_reason_names_site_and_time
+PASSED tests/test_geo.py::test_pipeline_geography_end_to_end
+PASSED tests/test_geo.py::test_pipeline_without_lookup_falls_back
+PASSED tests/test_geo.py::test_area_export_suppresses_small_numbers
+PASSED tests/test_model.py::test_model_beats_random_and_is_calibrated
+PASSED tests/test_model.py::test_ethnicity_and_reminders_never_features
+PASSED tests/test_model.py::test_shap_values_add_up_to_prediction
+PASSED tests/test_model.py::test_predictions_written_with_reasons
+PASSED tests/test_model.py::test_fairness_and_audit_tables
+PASSED tests/test_model.py::test_report_files
+PASSED tests/test_model.py::test_reason_text_examples
+PASSED tests/test_model.py::test_fairness_wilson_and_status
+PASSED tests/test_outliers.py::test_outlier_packs_all_pass
+PASSED tests/test_outliers.py::test_parsers_reject_silent_errors
+PASSED tests/test_outliers.py::test_incident_detection_has_no_false_alarms_on_normal_days
+PASSED tests/test_pipeline.py::test_nhs_number_checksum
+PASSED tests/test_pipeline.py::test_parse_dates_mixed_formats
+PASSED tests/test_pipeline.py::test_dq_reject_quarantines_rows
+PASSED tests/test_pipeline.py::test_dq_fail_over_threshold
+PASSED tests/test_pipeline.py::test_history_features_do_not_leak
+PASSED tests/test_pipeline.py::test_e2e_succeeds
+PASSED tests/test_pipeline.py::test_e2e_clean_is_unique_and_valid
+PASSED tests/test_pipeline.py::test_e2e_mart_ready_for_modelling
+PASSED tests/test_pipeline.py::test_e2e_rejects_logged
+PASSED tests/test_pipeline.py::test_missing_required_column_gives_clear_error
+PASSED tests/test_security.py::test_production_refuses_weak_or_missing_key
+PASSED tests/test_security.py::test_production_headers_key_and_no_docs
+PASSED tests/test_security.py::test_screen_has_no_inline_script
+PASSED tests/test_security.py::test_access_log_has_no_query_or_body
+PASSED tests/test_value_dashboard.py::test_assumptions_have_sources_and_sane_direction
+PASSED tests/test_value_dashboard.py::test_value_policy_calls_only_above_break_even
+PASSED tests/test_value_dashboard.py::test_scaling_is_linear_in_volume_but_not_in_fixed_costs
+PASSED tests/test_value_dashboard.py::test_npv_and_payback_consistent
+PASSED tests/test_value_dashboard.py::test_better_targeting_beats_random
+PASSED tests/test_value_dashboard.py::test_every_dax_reference_resolves
+PASSED tests/test_value_dashboard.py::test_tmdl_script_structure
+55 passed, 45 warnings in 48.50s

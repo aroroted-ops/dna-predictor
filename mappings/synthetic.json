@@ -79,6 +79,15 @@
                 "channel": "channel",
                 "delivery_status": "delivery_status"
             }
+        },
+        "arrivals": {
+            "file": "arrivals_raw.csv",
+            "required": false,
+            "columns": {
+                "appointment_id": "appointment_id",
+                "arrival_datetime": "arrival_datetime",
+                "seen_datetime": "seen_datetime"
+            }
         }
     },
     "value_maps": {

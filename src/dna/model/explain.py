@@ -18,6 +18,7 @@ from dna.model.data import to_lgb_frame
 REASON_GROUPS = {
     "history": ["prior_dnas", "prior_dna_rate", "prior_appointments", "days_since_last_appointment",
                 "prior_patient_cancellations"],
+    "lateness": ["prior_late_seen", "prior_turned_away", "prior_avg_minutes_late"],
     "lead_time": ["lead_time_days"],
     # Demographic contributions are pooled and shown neutrally, so that staff see actionable
     # reasons rather than labels such as "age 16-29" or "deprived area". The individual SHAP
@@ -45,19 +46,36 @@ def _plural(n, word):
     return f"{n} {word}{'' if n == 1 else 's'}"
 
 
+def _times(n):
+    n = int(n)
+    return {1: "once", 2: "twice"}.get(n, f"{n} times")
+
+
 def reason_text(group: str, r: pd.Series) -> str:
     """One short phrase per reason group, written for booking clerks and clinic managers."""
     if group == "history":
         if r["prior_dnas"] > 0:
+            away = r.get("prior_turned_away", 0) or 0
+            incl = f", {int(away)} turned away for lateness" if 0 < away <= r["prior_dnas"] else ""
             return (f"{_plural(r['prior_dnas'], 'previous missed appointment')} "
-                    f"({r['prior_dnas'] / max(r['prior_appointments'], 1):.0%} of past visits)")
+                    f"({r['prior_dnas'] / max(r['prior_appointments'], 1):.0%} of past visits{incl})")
         if r["prior_patient_cancellations"] >= 2:
             return f"{_plural(r['prior_patient_cancellations'], 'previous cancellation')} by the patient"
         if r["prior_appointments"] == 0:
-            return "no previous appointments on record"
+            return "first appointment – no attendance history"
         if pd.notna(r["days_since_last_appointment"]) and r["days_since_last_appointment"] > 365:
             return "not seen for over a year"
         return "limited appointment history"
+    if group == "lateness":
+        away, late = r.get("prior_turned_away", 0) or 0, r.get("prior_late_seen", 0) or 0
+        if away > 0:
+            return f"turned away for arriving late {_times(away)}"
+        if late > 0:
+            return f"arrived late {_times(late)} before"
+        mins = r.get("prior_avg_minutes_late")
+        if pd.notna(mins) and mins >= 5:
+            return f"usually arrives about {mins:.0f} min late"
+        return "arrival history"
     if group == "lead_time":
         d = int(r["lead_time_days"])
         return f"booked {d // 7} weeks ahead" if d >= 14 else f"booked {d} days ahead"

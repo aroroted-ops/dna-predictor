@@ -42,7 +42,8 @@ GRID = {
 }
 
 
-MONOTONE_UP = ["prior_dnas", "prior_dna_rate", "clinic_dna_rate_90d"]  # more past DNAs never lowers risk
+# more past DNAs, or more times turned away for lateness, never lowers risk
+MONOTONE_UP = ["prior_dnas", "prior_dna_rate", "clinic_dna_rate_90d", "prior_turned_away"]
 
 
 def train_lightgbm(train, valid, num, cat, grid: dict | None = None, log=print, monotone: bool = False):

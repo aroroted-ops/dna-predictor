@@ -1,0 +1,21 @@
+run 20261215-034817-0cb031 | db=postgresql | mapping=synthetic
+  raw.patients         60,120 rows
+  raw.clinics              45 rows
+  raw.sites                 3 rows
+  raw.appointments    209,369 rows
+  raw.reminders       116,359 rows
+  raw.arrivals              0 rows
+  postcode lookup         44,092 of 44,300 postcodes found (postcode_lookup.csv)
+  clean.clinics             45 rows
+  clean.patients        60,000 rows
+  clean.appointments   207,396 rows
+  clean.reminders      115,811 rows
+  clean.sites                3 rows
+  mart.dna_features      176,071 rows (DNA rate 7.52%; 0 excluded from training by incidents)
+  mart.clinic_daily       23,406 rows
+  distance per appointment: 99.6% from postcodes, 0.4% from the extract, 0.0% unknown
+  SUCCESS in 74.8s | 889 rows quarantined, 1,792 fixed/flagged rows logged | report: reports/dq_report_20261215-034817-0cb031.md
+
+real	1m15.424s
+user	0m47.795s
+sys	0m0.532s

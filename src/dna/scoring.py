@@ -28,6 +28,13 @@ ACTIONS = {
     "Medium": "Send an extra reminder",
     "Low": "Standard reminder only",
 }
+# Patients turned away before for arriving late: the risk is lateness, so the contact is about getting
+# there on time, not "will you come?"
+ACTIONS_LATE = {
+    "High": "Phone: advise arriving 15 min early; give travel and parking info",
+    "Medium": "Send a reminder with travel and parking info; ask to arrive 15 min early",
+    "Low": "Standard reminder only",
+}
 ACTIONS_NO_MOBILE = {
     "High": ACTIONS["High"],
     "Medium": "No mobile on record: phone or send a letter",
@@ -52,6 +59,19 @@ def out_of_range(bundle: dict, t: pd.DataFrame) -> pd.Series:
     return notes.map(lambda x: "; ".join(x) if x else None)
 
 
+# History floor: a patient who missed at least half of 4 or more past appointments is always High.
+# Trees cannot extrapolate past the training data, so a patient far beyond anything seen in training
+# (for example 42 missed out of 43) would otherwise score like the most extreme training patient and
+# could fall to Medium once the booking details pull the score down. The score itself is unchanged.
+FLOOR_MIN_APPOINTMENTS, FLOOR_DNA_SHARE = 4, 0.5
+
+
+def history_floor(t: pd.DataFrame) -> np.ndarray:
+    n = pd.to_numeric(t.get("prior_appointments", 0), errors="coerce").fillna(0)
+    d = pd.to_numeric(t.get("prior_dnas", 0), errors="coerce").fillna(0)
+    return ((n >= FLOOR_MIN_APPOINTMENTS) & (d >= FLOOR_DNA_SHARE * n)).to_numpy()
+
+
 def score_features(bundle: dict, t: pd.DataFrame) -> pd.DataFrame:
     """Prepared feature frame -> the same frame plus risk_score, risk_band, reasons and out_of_range."""
     sv = explain.shap_values(bundle["model"], t, bundle["numeric"], bundle["categorical"], bundle["categories"])
@@ -64,6 +84,9 @@ def score_features(bundle: dict, t: pd.DataFrame) -> pd.DataFrame:
         from dna.model.fairness import apply_thresholds
         high = apply_thresholds(t, bundle["eo_thresholds"])
     out["risk_band"] = np.where(risk >= high, "High", np.where(risk >= bundle["threshold_medium"], "Medium", "Low"))
+    floor = history_floor(t)
+    out["history_floor"] = (floor & (out["risk_band"] != "High")).astype(int)
+    out.loc[floor, "risk_band"] = "High"
     out["out_of_range"] = out_of_range(bundle, t)
     return out
 
@@ -147,7 +170,9 @@ class Scorer:
         risk, band, reasons = sc["risk_score"], sc["risk_band"].to_numpy(), sc[["appointment_id", "reason_1", "reason_2",
                                                                              "reason_3", "reason_text"]]
         no_mobile = t["has_mobile"].fillna(1).eq(0).to_numpy()
-        action = [ACTIONS_NO_MOBILE[x] if nm else ACTIONS[x] for x, nm in zip(band, no_mobile)]
+        late = t["prior_turned_away"].fillna(0).gt(0).to_numpy() if "prior_turned_away" in t else np.zeros(len(t), bool)
+        action = [ACTIONS_LATE[x] if lt and x != "Low" else (ACTIONS_NO_MOBILE[x] if nm else ACTIONS[x])
+                  for x, nm, lt in zip(band, no_mobile, late)]
         clin = self.clinics.set_index("clinic_code")
         out = pd.DataFrame({
             "appointment_id": t["appointment_id"], "patient_id": t["patient_id"], "clinic_code": t["clinic_code"],
@@ -157,6 +182,7 @@ class Scorer:
             "is_first_attendance": t["is_first_attendance"], "consultation_medium": t["consultation_medium"],
             "lead_time_days": t["lead_time_days"], "has_mobile": t["has_mobile"],
             "prior_dnas": t["prior_dnas"], "prior_appointments": t["prior_appointments"],
+            "prior_turned_away": t.get("prior_turned_away"), "prior_late_seen": t.get("prior_late_seen"),
             "distance_km": t["distance_km"], "distance_source": t["distance_source"],
             "travel_minutes": t["travel_minutes"], "public_transport_minutes": t["public_transport_minutes"],
             "risk_score": np.round(risk.to_numpy(), 4), "risk_band": band, "suggested_action": action,

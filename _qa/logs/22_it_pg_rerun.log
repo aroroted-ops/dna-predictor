@@ -1,0 +1,14 @@
+...s..FFF...........FFFF..F..s.F.F.F                                     [100%]
+=========================== short test summary info ============================
+FAILED tests/integration/test_live_api.py::test_clinic_list_filters - Asserti...
+FAILED tests/integration/test_live_api.py::test_clinic_list_bad_and_edge_inputs[params0-ok0]
+FAILED tests/integration/test_live_api.py::test_clinic_list_bad_and_edge_inputs[params1-ok1]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override3-expected3]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override4-expected4]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override5-expected5]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override6-expected6]
+FAILED tests/integration/test_live_api.py::test_pas_score_rejects_bad_input_cleanly[override9-expected9]
+FAILED tests/integration/test_live_api.py::test_duplicate_ids_in_one_reminder_request_send_once
+FAILED tests/integration/test_live_api.py::test_reminder_log_limit_validation
+FAILED tests/integration/test_live_api.py::test_latency_budget - assert 4.568...
+11 failed, 23 passed, 2 skipped in 62.06s (0:01:02)

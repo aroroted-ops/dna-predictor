@@ -90,6 +90,9 @@ def run(cfg: Config, log=print) -> dict:
             travel = geo.load_travel_times(tp)
             log(f"  travel times         {len(travel):>9,} district-site pairs ({tp.name})")
         reminders = tr.clean_reminders(raw["reminders"], dq, dtfmt, appts)
+        appts = tr.add_arrivals(appts, raw.get("arrivals"), dq, dtfmt, clinics)
+        if appts["minutes_late"].notna().any():
+            log(f"  arrivals             {int(appts['minutes_late'].notna().sum()):>9,} visits with a check-in time")
 
         fails = dq.failures()
         if len(fails) and not cfg.force:

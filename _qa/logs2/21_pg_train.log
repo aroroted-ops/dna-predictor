@@ -1,0 +1,17 @@
+model dna-lgbm-20261215-034952
+  rows: train 123,251 | valid 26,410 | test 26,410 | DNA rate 7.52%
+  left out (no data in training): prior_avg_minutes_late
+  baseline: logistic regression
+  LightGBM grid search (early stopping on valid)
+    {'num_leaves': 15, 'min_child_samples': 50, 'learning_rate': 0.03} -> trees=199, valid AUC=0.6354, logloss=0.2608
+    {'num_leaves': 15, 'min_child_samples': 200, 'learning_rate': 0.03} -> trees=135, valid AUC=0.6369, logloss=0.2607
+    {'num_leaves': 31, 'min_child_samples': 50, 'learning_rate': 0.03} -> trees=128, valid AUC=0.6369, logloss=0.2607
+    {'num_leaves': 31, 'min_child_samples': 200, 'learning_rate': 0.03} -> trees=134, valid AUC=0.6372, logloss=0.2607
+    {'num_leaves': 63, 'min_child_samples': 50, 'learning_rate': 0.03} -> trees=100, valid AUC=0.6361, logloss=0.2609
+    {'num_leaves': 63, 'min_child_samples': 200, 'learning_rate': 0.03} -> trees=102, valid AUC=0.6356, logloss=0.2609
+  test: baseline AUC 0.6467 | LightGBM AUC 0.6475, PR-AUC 0.1317, top-10% recall 20.0%, precision 16.9%
+  synthetic ceiling: ROC AUC using the generator's true probabilities = 0.7441
+  fairness audit (test set)
+  SHAP explanations
+  fairness: 5 group(s) need review | report: reports/model/dna-lgbm-20261215-034952/model_report.md
+  done in 83s

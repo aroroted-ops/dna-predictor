@@ -1,0 +1,417 @@
+Clinic list:  http://127.0.0.1:8002/
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/health", "status": 200, "ms": 2.0}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/meta", "status": 401, "ms": 1.6}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/meta", "status": 401, "ms": 0.8}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/meta", "status": 401, "ms": 0.8}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/meta", "status": 401, "ms": 0.8}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/", "status": 200, "ms": 10.9}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/health", "status": 200, "ms": 1.0}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/meta", "status": 200, "ms": 39.5}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/meta", "status": 200, "ms": 38.7}
+{"ts": "2026-12-15T03:08:08", "method": "GET", "path": "/api/meta", "status": 200, "ms": 38.2}
+{"ts": "2026-12-15T03:08:09", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 794.3}
+{"ts": "2026-12-15T03:08:10", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 729.5}
+{"ts": "2026-12-15T03:08:10", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 895.0}
+{"ts": "2026-12-15T03:08:11", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 781.2}
+{"ts": "2026-12-15T03:08:12", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 796.1}
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/uvicorn/protocols/http/h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 197, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/dna/src/dna/api/app.py", line 130, in security_and_logging
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 173, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/routing.py", line 676, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/routing.py", line 282, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2706, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1100, in run
+    result = context.run(func, *args)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "/home/claude/dna/src/dna/api/app.py", line 206, in clinic_list
+    ids = s["appointment_id"].tolist()
+          ~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/frame.py", line 4378, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/indexes/range.py", line 525, in get_loc
+    raise KeyError(key)
+KeyError: 'appointment_id'
+{"ts": "2026-12-15T03:08:12", "method": "GET", "path": "/api/clinic-list", "status": 422, "ms": 0.9}
+{"ts": "2026-12-15T03:08:12", "method": "GET", "path": "/api/clinic-list", "status": 422, "ms": 0.7}
+{"ts": "2026-12-15T03:08:12", "method": "GET", "path": "/api/clinic-list", "status": 422, "ms": 0.5}
+{"ts": "2026-12-15T03:08:13", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 683.6}
+{"ts": "2026-12-15T03:08:13", "method": "GET", "path": "/api/appointments/APT10008678", "status": 200, "ms": 605.3}
+{"ts": "2026-12-15T03:08:13", "method": "GET", "path": "/api/appointments/DOES-NOT-EXIST", "status": 404, "ms": 24.1}
+{"ts": "2026-12-15T03:08:14", "method": "GET", "path": "/api/appointments/APT10008678", "status": 200, "ms": 611.5}
+{"ts": "2026-12-15T03:08:15", "method": "GET", "path": "/api/appointments/APT10000852", "status": 200, "ms": 622.9}
+{"ts": "2026-12-15T03:08:15", "method": "GET", "path": "/api/appointments/APT10001172", "status": 200, "ms": 621.2}
+{"ts": "2026-12-15T03:08:16", "method": "GET", "path": "/api/appointments/APT10001725", "status": 200, "ms": 594.6}
+{"ts": "2026-12-15T03:08:16", "method": "GET", "path": "/api/appointments/APT10000421", "status": 200, "ms": 617.3}
+{"ts": "2026-12-15T03:08:17", "method": "GET", "path": "/api/appointments/APT10006124", "status": 200, "ms": 602.1}
+{"ts": "2026-12-15T03:08:18", "method": "GET", "path": "/api/appointments/APT10000782", "status": 200, "ms": 584.1}
+{"ts": "2026-12-15T03:08:18", "method": "GET", "path": "/api/appointments/APT10002311", "status": 200, "ms": 578.0}
+{"ts": "2026-12-15T03:08:19", "method": "GET", "path": "/api/appointments/APT10003798", "status": 200, "ms": 569.2}
+{"ts": "2026-12-15T03:08:19", "method": "GET", "path": "/api/appointments/APT10003742", "status": 200, "ms": 587.1}
+{"ts": "2026-12-15T03:08:20", "method": "GET", "path": "/api/appointments/APT10004027", "status": 200, "ms": 677.0}
+{"ts": "2026-12-15T03:08:21", "method": "GET", "path": "/api/appointments/APT10005682", "status": 200, "ms": 652.8}
+{"ts": "2026-12-15T03:08:21", "method": "GET", "path": "/api/appointments/APT10002483", "status": 200, "ms": 621.0}
+{"ts": "2026-12-15T03:08:22", "method": "GET", "path": "/api/appointments/APT10008197", "status": 200, "ms": 690.8}
+{"ts": "2026-12-15T03:08:23", "method": "GET", "path": "/api/appointments/APT10003680", "status": 200, "ms": 704.1}
+{"ts": "2026-12-15T03:08:23", "method": "GET", "path": "/api/appointments/APT10006895", "status": 200, "ms": 722.2}
+{"ts": "2026-12-15T03:08:24", "method": "GET", "path": "/api/appointments/APT10004323", "status": 200, "ms": 611.7}
+{"ts": "2026-12-15T03:08:25", "method": "GET", "path": "/api/appointments/APT10006051", "status": 200, "ms": 651.5}
+{"ts": "2026-12-15T03:08:25", "method": "GET", "path": "/api/appointments/APT10003237", "status": 200, "ms": 629.1}
+{"ts": "2026-12-15T03:08:26", "method": "GET", "path": "/api/appointments/APT10003795", "status": 200, "ms": 591.1}
+{"ts": "2026-12-15T03:08:27", "method": "POST", "path": "/api/score", "status": 200, "ms": 578.1}
+{"ts": "2026-12-15T03:08:27", "method": "POST", "path": "/api/score", "status": 200, "ms": 581.5}
+{"ts": "2026-12-15T03:08:28", "method": "POST", "path": "/api/score", "status": 200, "ms": 587.4}
+{"ts": "2026-12-15T03:08:28", "method": "POST", "path": "/api/score", "status": 200, "ms": 557.9}
+{"ts": "2026-12-15T03:08:28", "method": "POST", "path": "/api/score", "status": 404, "ms": 13.1}
+{"ts": "2026-12-15T03:08:28", "method": "POST", "path": "/api/score", "status": 404, "ms": 12.3}
+{"ts": "2026-12-15T03:08:28", "method": "POST", "path": "/api/score", "status": 422, "ms": 1.1}
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/uvicorn/protocols/http/h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 197, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/dna/src/dna/api/app.py", line 130, in security_and_logging
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 173, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/routing.py", line 676, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/routing.py", line 282, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2706, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1100, in run
+    result = context.run(func, *args)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "/home/claude/dna/src/dna/api/app.py", line 242, in score_new
+    "appointment_datetime": pd.Timestamp(appt.appointment_datetime),
+                            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/tslibs/timestamps.pyx", line 2738, in pandas._libs.tslibs.timestamps.Timestamp.__new__
+  File "pandas/_libs/tslibs/conversion.pyx", line 367, in pandas._libs.tslibs.conversion.convert_to_tsobject
+  File "pandas/_libs/tslibs/conversion.pyx", line 658, in pandas._libs.tslibs.conversion.convert_str_to_tsobject
+  File "pandas/_libs/tslibs/parsing.pyx", line 321, in pandas._libs.tslibs.parsing.parse_datetime_string
+  File "pandas/_libs/tslibs/parsing.pyx", line 652, in pandas._libs.tslibs.parsing.dateutil_parse
+pandas._libs.tslibs.parsing.DateParseError: Unknown datetime string format, unable to parse: garbage
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/uvicorn/protocols/http/h11_impl.py", line 411, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 197, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/dna/src/dna/api/app.py", line 130, in security_and_logging
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 173, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/usr/local/lib/python3.13/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/routing.py", line 676, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/routing.py", line 282, in handle
+    await self.app(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/usr/local/lib/python3.13/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/fastapi/routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2706, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1100, in run
+    result = context.run(func, *args)
+  File "/usr/local/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+  File "/home/claude/dna/src/dna/api/app.py", line 244, in score_new
+    if t["booking_date"].iloc[0] > t["appointment_datetime"].iloc[0]:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/tslibs/timestamps.pyx", line 502, in pandas._libs.tslibs.timestamps._Timestamp.__richcmp__
+TypeError: Cannot compare tz-naive and tz-aware timestamps
+{"ts": "2026-12-15T03:08:28", "method": "POST", "path": "/api/score", "status": 422, "ms": 20.0}
+{"ts": "2026-12-15T03:08:28", "method": "POST", "path": "/api/score", "status": 422, "ms": 16.2}
+{"ts": "2026-12-15T03:08:29", "method": "POST", "path": "/api/score", "status": 200, "ms": 598.8}
+{"ts": "2026-12-15T03:08:29", "method": "POST", "path": "/api/score", "status": 422, "ms": 1.3}
+{"ts": "2026-12-15T03:08:29", "method": "POST", "path": "/api/score", "status": 422, "ms": 0.8}
+{"ts": "2026-12-15T03:08:29", "method": "POST", "path": "/api/score", "status": 422, "ms": 0.8}
+{"ts": "2026-12-15T03:08:29", "method": "POST", "path": "/api/appointments/APT10001725/actions", "status": 409, "ms": 26.5}
+{"ts": "2026-12-15T03:08:30", "method": "POST", "path": "/api/appointments/APT10001725/actions", "status": 200, "ms": 587.3}
+{"ts": "2026-12-15T03:08:30", "method": "POST", "path": "/api/appointments/APT10001725/actions", "status": 200, "ms": 700.3}
+{"ts": "2026-12-15T03:08:31", "method": "GET", "path": "/api/appointments/APT10001725", "status": 200, "ms": 842.5}
+{"ts": "2026-12-15T03:08:31", "method": "POST", "path": "/api/reminders/send", "status": 200, "ms": 112.3}
+{"ts": "2026-12-15T03:08:31", "method": "GET", "path": "/api/reminders/log", "status": 200, "ms": 5.1}
+{"ts": "2026-12-15T03:08:31", "method": "POST", "path": "/api/reminders/send", "status": 200, "ms": 83.9}
+{"ts": "2026-12-15T03:08:31", "method": "POST", "path": "/api/reminders/send", "status": 422, "ms": 1.2}
+{"ts": "2026-12-15T03:08:31", "method": "POST", "path": "/api/reminders/send", "status": 422, "ms": 0.9}
+{"ts": "2026-12-15T03:08:31", "method": "POST", "path": "/api/reminders/send", "status": 404, "ms": 31.3}
+{"ts": "2026-12-15T03:08:31", "method": "POST", "path": "/api/reminders/send", "status": 422, "ms": 1.4}
+{"ts": "2026-12-15T03:08:31", "method": "GET", "path": "/api/reminders/log", "status": 422, "ms": 0.9}
+{"ts": "2026-12-15T03:08:31", "method": "GET", "path": "/api/reminders/log", "status": 200, "ms": 3.6}
+{"ts": "2026-12-15T03:08:37", "method": "POST", "path": "/api/appointments/APT10004582/actions", "status": 200, "ms": 5519.9}
+{"ts": "2026-12-15T03:08:37", "method": "POST", "path": "/api/appointments/APT10002105/actions", "status": 200, "ms": 5585.4}
+{"ts": "2026-12-15T03:08:37", "method": "POST", "path": "/api/appointments/APT10008220/actions", "status": 200, "ms": 5587.7}
+{"ts": "2026-12-15T03:08:37", "method": "POST", "path": "/api/appointments/APT10006117/actions", "status": 200, "ms": 5779.5}
+{"ts": "2026-12-15T03:08:37", "method": "POST", "path": "/api/appointments/APT10005005/actions", "status": 200, "ms": 5721.9}
+{"ts": "2026-12-15T03:08:37", "method": "POST", "path": "/api/appointments/APT10003239/actions", "status": 200, "ms": 5970.7}
+{"ts": "2026-12-15T03:08:38", "method": "POST", "path": "/api/appointments/APT10007192/actions", "status": 200, "ms": 6119.1}
+{"ts": "2026-12-15T03:08:38", "method": "POST", "path": "/api/appointments/APT10007613/actions", "status": 200, "ms": 6191.1}
+{"ts": "2026-12-15T03:08:38", "method": "POST", "path": "/api/appointments/APT10003790/actions", "status": 200, "ms": 6775.6}
+{"ts": "2026-12-15T03:08:39", "method": "POST", "path": "/api/appointments/APT10002617/actions", "status": 200, "ms": 7116.4}
+{"ts": "2026-12-15T03:08:43", "method": "POST", "path": "/api/appointments/APT10005063/actions", "status": 200, "ms": 6176.9}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10005332/actions", "status": 200, "ms": 6515.8}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10004456/actions", "status": 200, "ms": 6221.2}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10007253/actions", "status": 200, "ms": 6227.7}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10004247/actions", "status": 200, "ms": 6614.4}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10000701/actions", "status": 200, "ms": 5977.1}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10008017/actions", "status": 200, "ms": 6097.5}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10008733/actions", "status": 200, "ms": 6462.6}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10003722/actions", "status": 200, "ms": 5526.9}
+{"ts": "2026-12-15T03:08:44", "method": "POST", "path": "/api/appointments/APT10006568/actions", "status": 200, "ms": 5025.6}
+{"ts": "2026-12-15T03:08:45", "method": "GET", "path": "/api/appointments/APT10003239", "status": 200, "ms": 827.7}
+{"ts": "2026-12-15T03:08:46", "method": "GET", "path": "/api/appointments/APT10004582", "status": 200, "ms": 892.6}
+{"ts": "2026-12-15T03:08:46", "method": "GET", "path": "/api/appointments/APT10008220", "status": 200, "ms": 679.2}
+{"ts": "2026-12-15T03:08:47", "method": "GET", "path": "/api/appointments/APT10006117", "status": 200, "ms": 634.8}
+{"ts": "2026-12-15T03:08:48", "method": "GET", "path": "/api/appointments/APT10005005", "status": 200, "ms": 708.4}
+{"ts": "2026-12-15T03:08:49", "method": "GET", "path": "/api/appointments/APT10002105", "status": 200, "ms": 908.9}
+{"ts": "2026-12-15T03:08:50", "method": "GET", "path": "/api/appointments/APT10002617", "status": 200, "ms": 911.1}
+{"ts": "2026-12-15T03:08:51", "method": "GET", "path": "/api/appointments/APT10003790", "status": 200, "ms": 921.4}
+{"ts": "2026-12-15T03:08:51", "method": "GET", "path": "/api/appointments/APT10007192", "status": 200, "ms": 899.9}
+{"ts": "2026-12-15T03:08:52", "method": "GET", "path": "/api/appointments/APT10007613", "status": 200, "ms": 853.3}
+{"ts": "2026-12-15T03:08:53", "method": "GET", "path": "/api/appointments/APT10005063", "status": 200, "ms": 703.2}
+{"ts": "2026-12-15T03:08:54", "method": "GET", "path": "/api/appointments/APT10004247", "status": 200, "ms": 664.7}
+{"ts": "2026-12-15T03:08:54", "method": "GET", "path": "/api/appointments/APT10005332", "status": 200, "ms": 742.3}
+{"ts": "2026-12-15T03:08:55", "method": "GET", "path": "/api/appointments/APT10008733", "status": 200, "ms": 745.6}
+{"ts": "2026-12-15T03:08:56", "method": "GET", "path": "/api/appointments/APT10004456", "status": 200, "ms": 827.2}
+{"ts": "2026-12-15T03:08:57", "method": "GET", "path": "/api/appointments/APT10007253", "status": 200, "ms": 860.3}
+{"ts": "2026-12-15T03:08:58", "method": "GET", "path": "/api/appointments/APT10008017", "status": 200, "ms": 819.0}
+{"ts": "2026-12-15T03:08:58", "method": "GET", "path": "/api/appointments/APT10000701", "status": 200, "ms": 823.8}
+{"ts": "2026-12-15T03:08:59", "method": "GET", "path": "/api/appointments/APT10003722", "status": 200, "ms": 725.8}
+{"ts": "2026-12-15T03:09:00", "method": "GET", "path": "/api/appointments/APT10006568", "status": 200, "ms": 628.8}
+{"ts": "2026-12-15T03:09:03", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3098.2}
+{"ts": "2026-12-15T03:09:03", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3276.3}
+{"ts": "2026-12-15T03:09:03", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3404.5}
+{"ts": "2026-12-15T03:09:03", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3422.4}
+{"ts": "2026-12-15T03:09:03", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3442.2}
+{"ts": "2026-12-15T03:09:06", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3121.3}
+{"ts": "2026-12-15T03:09:06", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 2984.2}
+{"ts": "2026-12-15T03:09:06", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 2984.8}
+{"ts": "2026-12-15T03:09:07", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3164.5}
+{"ts": "2026-12-15T03:09:07", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3231.2}
+{"ts": "2026-12-15T03:09:10", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3813.6}
+{"ts": "2026-12-15T03:09:10", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3752.9}
+{"ts": "2026-12-15T03:09:10", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3784.7}
+{"ts": "2026-12-15T03:09:10", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3586.6}
+{"ts": "2026-12-15T03:09:10", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3670.9}
+{"ts": "2026-12-15T03:09:14", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3521.6}
+{"ts": "2026-12-15T03:09:14", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3739.2}
+{"ts": "2026-12-15T03:09:14", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3493.3}
+{"ts": "2026-12-15T03:09:14", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3550.4}
+{"ts": "2026-12-15T03:09:14", "method": "GET", "path": "/api/clinic-list", "status": 200, "ms": 3539.6}

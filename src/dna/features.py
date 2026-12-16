@@ -35,33 +35,51 @@ def history_features(appts: pd.DataFrame, targets: pd.DataFrame, prior_rate: flo
                      smoothing: float = 2.0) -> pd.DataFrame:
     """For each target row (appointment_id, patient_id, prediction_cutoff) count the patient's
     appointments strictly before the cutoff."""
-    h = appts[["patient_id", "appointment_datetime", "is_dna", "is_attended", "cancelled_by"]].copy()
+    cols = ["patient_id", "appointment_datetime", "is_dna", "is_attended", "cancelled_by"]
+    h = appts[cols + [c for c in ("attendance_code", "minutes_late") if c in appts]].copy()
     h["occurred"] = (h["is_dna"] + h["is_attended"]).clip(upper=1)
     h["pcancel"] = (h["cancelled_by"] == "patient").astype(int)
+    code = h["attendance_code"].astype(str) if "attendance_code" in h else pd.Series("", index=h.index)
+    h["late_seen"] = code.eq("6").astype(int)        # arrived late, still seen
+    h["turned_away"] = code.eq("7").astype(int)      # arrived late, could not be seen (also counted as a DNA)
+    ml = pd.to_numeric(h["minutes_late"], errors="coerce") if "minutes_late" in h else pd.Series(np.nan, index=h.index)
+    h["late_known"] = ml.notna().astype(int)
+    h["late_mins"] = ml.clip(lower=0).fillna(0)      # early arrival counts as 0 minutes late
     h = h.sort_values(["patient_id", "appointment_datetime"], kind="stable")
     g = h.groupby("patient_id", sort=False)
     h["prior_appointments"] = g["occurred"].cumsum()
     h["prior_dnas"] = g["is_dna"].cumsum()
     h["prior_patient_cancellations"] = g["pcancel"].cumsum()
+    h["prior_late_seen"] = g["late_seen"].cumsum()
+    h["prior_turned_away"] = g["turned_away"].cumsum()
+    h["_late_n"] = g["late_known"].cumsum()
+    h["_late_sum"] = g["late_mins"].cumsum()
     h["last_seen"] = h["appointment_datetime"].where(h["occurred"] == 1)
     h["last_seen"] = h.groupby("patient_id", sort=False)["last_seen"].ffill()
     # two appointments at the same date/time: both must carry the totals including each other,
     # otherwise which one merge_asof picks (and so the counts) would depend on row order
     tie = h.groupby(["patient_id", "appointment_datetime"], sort=False)
-    for c in ["prior_appointments", "prior_dnas", "prior_patient_cancellations", "last_seen"]:
+    for c in ["prior_appointments", "prior_dnas", "prior_patient_cancellations", "last_seen", "prior_late_seen",
+              "prior_turned_away", "_late_n", "_late_sum"]:
         h[c] = tie[c].transform("max")
 
     left = targets[["appointment_id", "patient_id", "prediction_cutoff"]].sort_values("prediction_cutoff")
     right = h[["patient_id", "appointment_datetime", "prior_appointments", "prior_dnas",
-               "prior_patient_cancellations", "last_seen"]].sort_values("appointment_datetime")
+               "prior_patient_cancellations", "last_seen", "prior_late_seen", "prior_turned_away", "_late_n",
+               "_late_sum"]].sort_values("appointment_datetime")
     m = pd.merge_asof(left, right, left_on="prediction_cutoff", right_on="appointment_datetime",
                       by="patient_id", direction="backward", allow_exact_matches=False)
-    for c in ["prior_appointments", "prior_dnas", "prior_patient_cancellations"]:
+    for c in ["prior_appointments", "prior_dnas", "prior_patient_cancellations", "prior_late_seen",
+              "prior_turned_away"]:
         m[c] = m[c].fillna(0).astype(int)
+    # mean minutes late over earlier visits with a check-in time; blank when there are none (no feed,
+    # or no earlier visits), so the model can tell "unknown" from "always on time"
+    m["prior_avg_minutes_late"] = (m["_late_sum"] / m["_late_n"].where(m["_late_n"] > 0)).round(1)
     # smoothed rate: shrinks towards the population rate when history is thin
     m["prior_dna_rate"] = ((m["prior_dnas"] + smoothing * prior_rate) / (m["prior_appointments"] + smoothing)).round(4)
     m["days_since_last_appointment"] = (m["prediction_cutoff"] - m["last_seen"]).dt.days.astype("Int64")
-    return m.drop(columns=["appointment_datetime", "last_seen", "patient_id", "prediction_cutoff"])
+    return m.drop(columns=["appointment_datetime", "last_seen", "patient_id", "prediction_cutoff", "_late_n",
+                           "_late_sum"])
 
 
 def clinic_history(appts: pd.DataFrame, targets: pd.DataFrame, window_days: int = 90, smoothing: float = 20.0,

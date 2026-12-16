@@ -307,7 +307,40 @@ What it produces:
 
 On the synthetic data, 99.6% of appointments get a postcode-based distance. Accuracy is unchanged (ROC AUC 0.682 on
 the same held-out rows, before and after), because the generator's hidden DNA model only uses distance to the main
-site. The production model is now `dna-lgbm-20261210-161634`; the previous one is kept for rollback.
+site. (The production model has since been replaced; see the next section.)
+
+## Late arrivals and first-time patients
+
+Two extra training datasets live in `data/late_patients` (2,500 patients who often arrive late, with check-in times)
+and `data/first_time_patients` (6,000 patients on their first visit). To rebuild the production model:
+
+```powershell
+python run_pipeline.py etl --source data/late_patients --db sqlite:///data/packs/late_patients.db
+python run_pipeline.py etl --source data/first_time_patients --db sqlite:///data/packs/first_time_patients.db
+python run_pipeline.py etl --source outlier_datasets/02_distribution_drift --db sqlite:///data/packs/02.db --force
+python run_pipeline.py etl --source outlier_datasets/04_operational_shocks --db sqlite:///data/packs/04.db --force
+python run_model.py train --extra-db sqlite:///data/packs/02.db --extra-db sqlite:///data/packs/04.db `
+    --extra-db sqlite:///data/packs/late_patients.db --extra-db sqlite:///data/packs/first_time_patients.db
+```
+
+What changed:
+- **Code 7 ("arrived late, could not be seen") counts as a missed appointment**, in the target and in
+  `prior_dnas`, as NHS England's activity return does. Code 6 (late but seen) does not.
+- **New optional source `arrivals`** (check-in and called-in times). It gives `minutes_late` and four checks that the
+  code matches the clock; on the late-arrival data they caught all 30 planted contradictions (12 + 8 + 10).
+- **New features:** `prior_late_seen`, `prior_turned_away`, `prior_avg_minutes_late`. They come from attendance
+  codes, so they work for any trust; minutes late needs the arrivals feed.
+- **Reasons and action:** "turned away for arriving late twice"; patients turned away before are advised to arrive
+  15 minutes early, with travel and parking information. First visits say "first appointment – no attendance history".
+- **History floor:** missed at least half of 4+ past appointments = always High.
+- **Blank deprivation** is a warning, not a stop, unless more than 25% of patients are blank after the postcode fill.
+- **First-time dataset fix:** 151 cancelled bookings had a cancellation date before the booking date (a generator
+  bug, caught by the data quality gate). `make_first_time_patients.py` is fixed and `appointments_raw.csv`
+  regenerated; nothing else in the dataset changed.
+
+Results on the same held-out rows: late-arrival patients ROC AUC 0.641 to 0.683 and DNAs reached by calling the top
+10% from 24% to 32%; first-time patients 0.635 to 0.640 (best possible 0.77, limited by the missing referral pathway);
+main data unchanged at 0.649. Production model: `dna-lgbm-20261215-031637`. Details in `docs/model_card.md`.
 
 ## Project layout
 
@@ -365,6 +398,8 @@ deploy/azure/                deploy.sh / deploy.ps1 / teardown.* for Azure Conta
 docs/security/               scan summary, bandit report, image package list
 src/dna/geo.py               postcode lookup (ONSPD or slim), per-appointment distance, travel time
 tests/test_geo.py            location tests (ONSPD deciles per nation, distance per site, fallback, suppression)
+tests/test_lateness_first_visit.py  late-arrival features, check-in checks, first-visit reasons
+data/late_patients/, data/first_time_patients/  extra training datasets with their generators and answer keys
 tests/test_security.py       Phase 6 tests (production mode, headers, key check, docs off, log content)
 src/dna/api/static/app.js, app.css  screen script and styles (no inline script, for a strict CSP)
 ```

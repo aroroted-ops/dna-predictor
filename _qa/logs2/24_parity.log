@@ -1,0 +1,17 @@
+OK   clean.appointments: 207,396 rows identical
+OK   clean.clinics: 45 rows identical
+OK   clean.patients: 60,000 rows identical
+OK   clean.reminders: 115,811 rows identical
+OK   clean.sites: 3 rows identical
+OK   mart.clinic_daily: 23,406 rows identical
+OK   mart.daily_incidents: 0 rows identical
+OK   mart.dna_features: 176,071 rows identical
+FAIL mart.dna_predictions: 176,071 rows, differing columns ['flagged', 'model_version', 'reason_1', 'reason_2', 'reason_3', 'reason_text', 'risk_band', 'risk_score', 'scored_at', 'suggested_action']
+     e.g. flagged: sqlite='0.0' pg='1.0' (3802 cells)
+     e.g. model_version: sqlite='dna-lgbm-20261215-034519' pg='dna-lgbm-20261215-034952' (176071 cells)
+     e.g. reason_1: sqlite='booked 12 weeks ahead' pg='no mobile number for text reminders' (23588 cells)
+FAIL mart.fairness_metrics: rows 43 vs 42, cols diff set()
+OK   ref.attendance_codes: 7 rows identical
+OK   ref.known_incidents: 0 rows identical
+OK   ref.travel_times: 0 rows identical
+PARITY FAILED 2
